@@ -634,7 +634,7 @@ const EXP = { "0": "unter einem Jahr Erfahrung, erkläre Grundlagen", "1": "1 bi
 const profileText = () => { const p = P(), m = M(); return (p.prod ? `Verkäufer: ${p.name}. Verkauft: ${p.prod}. Ziel: ${p.goal}. Größte Schwäche: ${p.weak}. ${m.exp ? "Erfahrung: " + EXP[m.exp] + ". " : ""}${TYPES[m.typ || m.strength] ? "Verkäufertyp: " + TYPES[m.typ || m.strength].n + (TYPES[m.typ2] ? " mit Anteilen von " + TYPES[m.typ2].n : "") + ". " : ""}${m.channels && m.channels.length ? "Verkauft über: " + m.channels.map(c => CHAN[c]).join(", ") + ". " : ""}${m.market ? "Kunden: " + MARKET[m.market] + ". " : ""}${m.tone ? "Stil: " + TONE[m.tone] + " " : ""}` : "") + pipeText(); };
 
 /* ======================= Diktat ======================= */
-let dicta = null, dOn = false, debBase = "";
+let dicta = null, dOn = false, debBase = "", dTarget = "deb-t";
 function webSpeech() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
   let rec = null; const cb = {};
@@ -649,11 +649,11 @@ function webSpeech() {
 }
 function setupDictation(d) {
   dicta = d || webSpeech(); if (!dicta) return;
-  dicta.onState(({ state }) => { dOn = state === "listening"; $("mic").classList.toggle("on", dOn); $("micst").textContent = dOn ? "Hört zu … tippen zum Beenden" : "Tippen zum Sprechen"; if (dOn) debBase = $("deb-t").value.trim() ? $("deb-t").value.trim() + " " : ""; });
-  dicta.onPartial(({ text }) => { $("deb-t").value = debBase + text; });
-  dicta.onFinal(({ text }) => { debBase = debBase + text + " "; $("deb-t").value = debBase; });
+  dicta.onState(({ state }) => { dOn = state === "listening"; $("mic").classList.toggle("on", dOn); $("micst").textContent = dOn ? "Hört zu … tippen zum Beenden" : "Tippen zum Sprechen"; document.querySelectorAll("[data-mic]").forEach(b => { b.classList.toggle("on", dOn && b.dataset.mic === dTarget); b.textContent = dOn && b.dataset.mic === dTarget ? "■ Stopp" : "🎙 Sprechen"; }); if (dOn) { const t = $(dTarget); debBase = t && t.value.trim() ? t.value.trim() + " " : ""; } });
+  dicta.onPartial(({ text }) => { const t = $(dTarget); if (t) t.value = debBase + text; });
+  dicta.onFinal(({ text }) => { debBase = debBase + text + " "; const t = $(dTarget); if (t) t.value = debBase; });
 }
-$("mic").addEventListener("click", () => { if (!dicta) return; if (dOn) { dicta.stop().catch(() => { }); return; } try { dicta.start().catch(e => { $("micst").textContent = e && e.code === "not_granted" ? "Mikrofon nicht erlaubt. Tipp einfach." : "Aufnahme gerade nicht möglich."; }); } catch (e) { $("micst").textContent = "Aufnahme gerade nicht möglich."; } });
+$("mic").addEventListener("click", () => { if (!dicta) return; dTarget = "deb-t"; if (dOn) { dicta.stop().catch(() => { }); return; } try { dicta.start().catch(e => { $("micst").textContent = e && e.code === "not_granted" ? "Mikrofon nicht erlaubt. Tipp einfach." : "Aufnahme gerade nicht möglich."; }); } catch (e) { $("micst").textContent = "Aufnahme gerade nicht möglich."; } });
 
 /* ======================= Kopf, Toast ======================= */
 function header() {
@@ -858,12 +858,14 @@ $("recb").addEventListener("click", e => {
   if (a === "prep") makePrep(id); if (a === "train") trainReal(id); if (a === "deb") { closeRec(); openDeb(id); }
   if (a === "del") { if (b.textContent !== "Wirklich löschen?") { b.textContent = "Wirklich löschen?"; return; } del(k === "opp" ? "opportunities" : k === "acc" ? "accounts" : k === "con" ? "contacts" : "activities", id); closeRec(); refresh(); }
 });
-function setStage(o, k) {
+const GATED = ["kontakt", "bedarf", "angebot", "verh"];
+function setStage(o, k, force, notes) {
   if (!o || o.stage === k) return; if (k === "lost") return openForm("lost", o);
+  if (!force && GATED.includes(k) && (o.stage === "lost" || o.stage === "won" || STAGES.findIndex(x => x.k === k) > STAGES.findIndex(x => x.k === o.stage))) return openForm("stage", o, { to: k });
   const own = o.owner_id === ME.id; let closed = o.closed || null;
   if (k === "won") { closed = day(); if (own) bumpK("s", 1); } else { if (o.stage === "won" && own) bumpK("s", -1); closed = null; }
   if (o.stage === "lead" && k === "kontakt" && own) bumpK("t", 1);
-  add("activities", { type: "notiz", account_id: o.account_id, opportunity_id: o.id, title: "Phase: " + SG(k).n, day: day(), done: true });
+  add("activities", { type: "notiz", account_id: o.account_id, opportunity_id: o.id, title: "Phase: " + SG(k).n, res: notes || "", day: day(), done: true });
   upd("opportunities", o, { stage: k, closed, lost: null }); openRec("opp", o.id); refresh();
 }
 
@@ -876,7 +878,7 @@ const oppOpts = (acc, v) => `<option value="">Kein Deal</option>` + opt(D.opport
 const inp = (id, l, v, t = "text", x = "") => `<div class="f"><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v ?? "")}" ${x}></div>`;
 const ta = (id, l, v) => `<div class="f"><label for="${id}">${l}</label><textarea id="${id}" rows="2">${esc(v ?? "")}</textarea></div>`;
 function openForm(k, o, pre = {}) {
-  fk = k; fo = o; const v = Object.assign({}, pre, o || {}); let h = "";
+  fk = k; fo = o; if (k === "stage" && o) o._to = pre.to; const v = Object.assign({}, pre, o || {}); let h = "";
   if (k === "acc") { $("frmt").textContent = o ? "Firma bearbeiten" : "Neue Firma"; h = inp("f-name", "Firmenname", v.name, "text", "required") + `<div class="two">${inp("f-branche", "Branche", v.branche)}${inp("f-ort", "Ort", v.ort)}</div><div class="two">${inp("f-ma", "Mitarbeiter", v.ma, "text", 'inputmode="numeric"')}${inp("f-umsatz", "Umsatz", v.umsatz, "text", 'placeholder="z. B. 8 Mio. €"')}</div>` + inp("f-tel", "Telefon", v.tel, "tel") + inp("f-web", "Website", v.web) + ta("f-notiz", "Notiz", v.notiz); }
   else if (k === "con") { $("frmt").textContent = o ? "Kontakt bearbeiten" : "Neuer Kontakt"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc" required>${accOpts(v.account_id)}</select></div><div class="two">${inp("f-vor", "Vorname", v.vor, "text", "required")}${inp("f-nach", "Nachname", v.nach)}</div>` + inp("f-rolle", "Position", v.rolle, "text", 'placeholder="z. B. Geschäftsführer"') + `<div class="two">${inp("f-tel", "Telefon", v.tel, "tel")}${inp("f-mail", "E-Mail", v.mail, "email")}</div><div class="f"><label><input type="checkbox" id="f-dm" ${v.dm ? "checked" : ""} style="width:auto;margin-right:8px">Entscheider</label></div>`; }
   else if (k === "opp") { $("frmt").textContent = o ? "Deal bearbeiten" : "Neuer Deal"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc">${accOpts(v.account_id)}</select></div>` + (o ? "" : inp("f-newacc", "Oder neue Firma anlegen", "", "text", 'placeholder="Firmenname"')) + inp("f-name", "Deal-Name", v.name || "Neukunde", "text", "required") + `<div class="two">${inp("f-wert", "Wert in €", v.wert || "", "text", 'inputmode="numeric"')}${inp("f-close", "Abschluss geplant", v.close, "date")}</div><div class="f"><label for="f-con">Ansprechpartner</label><select id="f-con">${conOpts(v.account_id, v.contact_id)}</select></div>` + inp("f-next", "Nächster Schritt", v.next ?? (o ? "" : "Erstkontakt")) + inp("f-due", "Fällig am", v.due || (o ? "" : day()), "date") + ta("f-descr", "Beschreibung", v.descr); }
@@ -891,6 +893,17 @@ function openForm(k, o, pre = {}) {
       + `<div class="f"><label for="f-con">Ansprechpartner</label><select id="f-con">${conOpts(v.account_id, v.contact_id)}</select></div>` + (o ? "" : inp("f-newcon", "Ansprechpartner noch nicht drin? Vor- und Nachname", "", "text", 'placeholder="Neuer Ansprechpartner"'))
       + `<div class="f"><label for="f-opp">Zu welchem Deal? (optional)</label><select id="f-opp">${oppOpts(v.account_id, v.opportunity_id)}</select></div>`
       + `<div id="f-resw" ${done ? "" : "hidden"}>${ta("f-res", "Ergebnis", v.res)}</div>`;
+  }
+  else if (k === "stage") {
+    const to = v.to, S = STAGE_Q[to], an = (A(o.account_id) || {}).name || "";
+    $("frmt").textContent = "Weiter zu " + SG(to).n;
+    h = `<p class="sm mute" style="margin:-4px 0 6px">${esc(an)}. Kurz festhalten, dann wird der Kunde verschoben.</p>`
+      + `<div class="f"><label for="f-notes">${S.q}</label><textarea id="f-notes" rows="4" required placeholder="${S.ph}"></textarea></div>`
+      + (dicta ? `<button type="button" class="btn ghost" data-mic="f-notes" style="padding-left:0">🎙 Sprechen</button>` : `<p class="sm mute" style="margin:2px 0 0">Tipp: Mit dem Mikrofon auf der Tastatur kannst du auch diktieren.</p>`)
+      + (to === "bedarf" ? `<div class="f"><label for="f-sent">Angebot schon rausgeschickt?</label><select id="f-sent">${opt([["nein", "Nein, noch nicht"], ["ja", "Ja"]], "nein")}</select></div><div id="f-sentw" hidden>${inp("f-sentday", "Verschickt am", day(), "date")}</div>` : "")
+      + (to === "angebot" ? `<div class="two">${inp("f-sentday", "Angebot verschickt am", day(), "date", "required")}${inp("f-wert", "Angebotswert in €", o.wert || "", "text", 'required inputmode="numeric"')}</div>` : "")
+      + `<h3 style="margin-top:18px">${S.n}</h3><div class="f"><label for="f-type">Art</label><select id="f-type">${opt([["termin", "Termin"], ["anruf", "Anruf"], ["mail", "E-Mail"]], S.t)}</select></div>`
+      + `<div class="two">${inp("f-day", "Datum", "", "date", "required")}${inp("f-time", "Uhrzeit", "", "time", "required")}</div>` + inp("f-title", "Worum geht es?", S.d, "text", "required");
   }
   else if (k === "kunde") {
     $("frmt").textContent = "Neuer Kunde";
@@ -912,15 +925,23 @@ function openForm(k, o, pre = {}) {
   const fa = $("f-acc"); if (fa && (k === "opp" || k === "akt")) fa.onchange = () => { $("f-con").innerHTML = conOpts(fa.value, ""); if ($("f-opp")) $("f-opp").innerHTML = oppOpts(fa.value, ""); };
   if ($("f-status")) $("f-status").onchange = e => { const d = e.target.value === "done"; $("f-resw").hidden = !d; if (!fo) $("frmt").textContent = d ? "Gespräch eintragen" : "Termin planen"; };
   if (k === "lost") { const setD = () => { $("f-wvday").value = addMon(day(), parseInt($("f-mon").value, 10) || 0); }; $("f-pot").onchange = e => { const m = POTM[e.target.value]; $("f-potw").hidden = !m; if (m) { $("f-mon").value = m; setD(); } }; $("f-mon").oninput = setD; }
+  if ($("f-sent")) $("f-sent").onchange = e => { $("f-sentw").hidden = e.target.value !== "ja"; };
   if (k === "kunde") $("f-type").onchange = e => { $("f-nextw").hidden = !e.target.value; };
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
+const STAGE_Q = {
+  kontakt: { q: "Wie lief der Ersttermin? Was hast du erfahren?", ph: "Bedarf, Situation, wer entscheidet, Stimmung …", n: "Nächster Termin", t: "termin", d: "Follow-up-Termin" },
+  bedarf: { q: "Was wurde besprochen?", ph: "Bedarf, Preis genannt, offene Fragen …", n: "Follow-up", t: "termin", d: "Follow-up" },
+  angebot: { q: "Was steht im Angebot?", ph: "Leistung, Preis, Laufzeit, Besonderheiten …", n: "Nachfassen", t: "anruf", d: "Angebot nachfassen" },
+  verh: { q: "Was steht gerade im Raum?", ph: "Einwände, Preisvorstellung, Bedingungen, wer noch mitredet …", n: "Nächster Verhandlungstermin", t: "termin", d: "Verhandlung" }
+};
 const WV = "Wiedervorlage: ", POTM = { hoch: 3, mittel: 6, niedrig: 9 };
 function addMon(d, m) { const x = new Date(d + "T12:00"); const dd = x.getDate(); x.setMonth(x.getMonth() + m); if (x.getDate() < dd) x.setDate(0); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
 function findOrAddAcc(name, extra = {}) { const n = name.trim(), ex = D.accounts.find(a => a.name.trim().toLowerCase() === n.toLowerCase()); if (ex) return ex; const d = { name: n }; Object.entries(extra).forEach(([k, x]) => { if (x) d[k] = x; }); return add("accounts", d); }
 function openNew() { $("newsh").classList.add("on"); }
 $("newsh").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("newsh").classList.remove("on"); const n = b.dataset.n;
   if (n === "kunde") openForm("kunde"); else if (n === "plan") openForm("akt", null, { done: false, type: "termin" }); else if (n === "done") openForm("akt", null, { done: true, type: "anruf" }); else if (n === "opp") openForm("opp"); else if (n === "con") openForm("con"); });
+$("frmb").addEventListener("click", e => { const b = e.target.closest("[data-mic]"); if (!b || !dicta) return; if (dOn) { dicta.stop().catch(() => { }); return; } dTarget = b.dataset.mic; try { dicta.start().catch(() => toast("Aufnahme gerade nicht möglich. Nutz das Mikrofon der Tastatur.")); } catch (err) { toast("Aufnahme gerade nicht möglich."); } });
 $("frmf").addEventListener("submit", e => {
   e.preventDefault(); let r = fo; const kind = fk === "lost" ? "opp" : fk;
   if (fk === "acc") { const d = { name: val("f-name"), branche: val("f-branche"), ort: val("f-ort"), ma: val("f-ma"), umsatz: val("f-umsatz"), tel: val("f-tel"), web: val("f-web"), notiz: val("f-notiz") }; if (r) upd("accounts", r, d); else r = add("accounts", d); }
@@ -938,6 +959,16 @@ $("frmf").addEventListener("submit", e => {
     const d = { type: val("f-type"), title: val("f-title"), account_id: acc, contact_id: con, opportunity_id: nz(val("f-opp")), day: nz(val("f-day")), time: nz(val("f-time")), res: done ? val("f-res") : "", nt: false, done: done || val("f-type") === "notiz" };
     if (r) { if (r.done) countAkt(r, -1); upd("activities", r, d); } else r = add("activities", d); if (r.done) countAkt(r, 1);
     toast(d.done ? "Eingetragen." : "Geplant für " + (d.day ? new Date(d.day + "T12:00").toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" }) : "später") + (d.time ? ", " + d.time + " Uhr" : ""));
+  }
+  else if (fk === "stage") {
+    const to = fo._to, notes = val("f-notes");
+    if (!notes) { $("f-notes").focus(); return toast("Bitte kurz festhalten, was passiert ist."); }
+    if (!val("f-day") || !val("f-time")) { (val("f-day") ? $("f-time") : $("f-day")).focus(); return toast("Bitte Datum und Uhrzeit für den nächsten Schritt eintragen."); }
+    const sent = to === "angebot" || val("f-sent") === "ja";
+    if (sent && val("f-sentday")) add("activities", { type: "mail", title: "Angebot verschickt", account_id: r.account_id, contact_id: r.contact_id || null, opportunity_id: r.id, day: val("f-sentday"), time: null, res: "", nt: false, done: true });
+    add("activities", { type: val("f-type"), title: val("f-title"), account_id: r.account_id, contact_id: r.contact_id || null, opportunity_id: r.id, day: val("f-day"), time: val("f-time"), res: "", nt: false, done: false });
+    const patch = { next: val("f-title"), due: val("f-day") }; if (to === "angebot") patch.wert = Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0);
+    upd("opportunities", r, patch); $("frm").classList.remove("on"); setStage(r, to, true, notes); toast("Verschoben zu " + SG(to).n + ". Nächster Schritt geplant."); return;
   }
   else if (fk === "kunde") {
     const a = findOrAddAcc(val("f-firma"), { branche: val("f-branche"), ort: val("f-ort") });
@@ -996,7 +1027,7 @@ function renderDebRes(o) {
     if (on("ap-c") && o) { const chk = Object.assign({}, o.chk || {}); ch.forEach(([k]) => chk[k] = true); upd("opportunities", o, { chk }); }
     if (on("ap-e")) ew.forEach(x => { const ex = D.objections.find(l => l.e.toLowerCase() === String(x.e).toLowerCase()); if (ex) upd("objections", ex, { n: (ex.n || 0) + 1 }); else add("objections", { e: String(x.e), a: String(x.a || ""), n: 1, src: o ? (A(o.account_id) || {}).name : "Gespräch" }); });
     $("deb").classList.remove("on");
-    if (on("ap-s") && o) setStage(o, st); else if (o) { stack = []; openRec("opp", o.id); }
+    if (on("ap-s") && o) setStage(o, st, true); else if (o) { stack = []; openRec("opp", o.id); }
     refresh(); toast("Übernommen.");
   };
 }
