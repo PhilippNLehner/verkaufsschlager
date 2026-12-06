@@ -260,6 +260,8 @@ input::-webkit-date-and-time-value{margin:0}
 .tiles button{border:0;background:var(--soft);color:var(--ink);border-radius:14px;padding:12px;text-align:left;min-height:64px}
 .tiles b{display:block;color:var(--blue);font-size:15px}.tiles span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 
+.akres{font-size:13.5px;color:var(--ink);opacity:.85;margin-top:4px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -409,7 +411,7 @@ input::-webkit-date-and-time-value{margin:0}
   <div class="grab"></div>
   <h2>Gespräch nachbereiten</h2>
   <p class="mute" style="margin:6px 0 0">Erzähl kurz, wie es lief. Der Coach legt Notiz, nächsten Schritt und Phase für dich an.</p>
-  <div class="f"><label for="deb-opp">Zu welchem Deal?</label><select id="deb-opp"></select></div>
+  <div class="f"><label for="deb-opp">Zu welchem Kunden?</label><select id="deb-opp"></select></div>
   <button class="mic" id="mic" type="button" hidden aria-label="Aufnahme starten"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
   <p class="sm mute" id="micst" style="text-align:center;margin:0" hidden>Tippen zum Sprechen</p>
   <div class="f"><label for="deb-t">Deine Notiz</label><textarea id="deb-t" rows="5" placeholder="z. B. Hab mit Herrn Hartmann gesprochen, er will 10 Prozent Rabatt, ich hab den Preis gehalten. Er entscheidet bis Dienstag."></textarea><p class="sm mute" style="margin:6px 0 0">Tipp: Auf dem Handy geht das auch mit dem Mikrofon deiner Tastatur.</p></div>
@@ -749,7 +751,7 @@ function accRow(a) { const os = openOf(D.opportunities.filter(o => o.account_id 
 function conRow(c) { const a = A(c.account_id) || {}; return `<button class="rec" type="button" data-r="con:${c.id}"><div class="t"><b>${esc(cname(c))}</b></div><div class="s">${esc([c.rolle, a.name].filter(Boolean).join(" · "))}</div></button>`; }
 function aktRow(x) {
   const a = A(x.account_id), late = !x.done && x.day && x.day < day(), other = x.owner_id !== ME.id;
-  return `<div class="ak${x.done ? " done" : ""}">${x.type === "notiz" ? `<span class="ti">${svg("notiz")}</span>` : `<button class="chk" type="button" data-ak="${x.id}" aria-label="Erledigt"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button>`}<button class="rec flat" type="button" data-r="akt:${x.id}"><div class="tt">${esc(x.title)}</div><div class="s ${late ? "late" : ""}">${TY[x.type] || ""}${a ? " · " + esc(a.name) : ""}${x.day ? " · " + rel(x.day) : ""}${x.time ? " " + esc(x.time) : ""}${other ? " · " + esc(mname(x.owner_id)) : ""}</div></button></div>`;
+  return `<div class="ak${x.done && x.type !== "notiz" ? " done" : ""}">${x.type === "notiz" ? `<span class="ti">${svg("notiz")}</span>` : `<button class="chk" type="button" data-ak="${x.id}" aria-label="Erledigt"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button>`}<button class="rec flat" type="button" data-r="akt:${x.id}"><div class="tt">${esc(x.title)}</div><div class="s ${late ? "late" : ""}">${TY[x.type] || ""}${a ? " · " + esc(a.name) : ""}${x.day ? " · " + rel(x.day) : ""}${x.time ? " " + esc(x.time) : ""}${other ? " · " + esc(mname(x.owner_id)) : ""}</div>${x.res && x.res !== x.title ? `<div class="akres">${esc(x.res)}</div>` : ""}</button></div>`;
 }
 const match = t => !qs || String(t).toLowerCase().includes(qs);
 function renderCrm() {
@@ -819,22 +821,23 @@ function openRec(k, id) {
     ${prepCard(o)}${chkCard(o)}
     <div class="two" style="margin-top:10px"><button class="btn" type="button" data-a="log">+ Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button></div>
     ${s.ph < 3 ? `<div class="card" style="margin-top:10px"><div class="lbl">Ausgang</div><div class="two" style="margin-top:8px"><button class="btn" type="button" data-a="won" style="color:var(--good)">Gewonnen</button><button class="btn" type="button" data-a="lost" style="color:var(--bad)">Verloren</button></div></div>` : ""}
-    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.opportunity_id === o.id)}`;
+    <div class="rl"><h3>Verlauf: alles zu diesem Kunden</h3></div>${timeline(x => x.opportunity_id === o.id || (o.account_id && x.account_id === o.account_id))}`;
   } else if (k === "acc") {
     const a = A(id); if (!a) return closeRec(); const cs = D.contacts.filter(c => c.account_id === id), os = D.opportunities.filter(o => o.account_id === id);
     h += `<div class="lbl">Firma</div><h2 style="font-size:26px">${esc(a.name)}</h2>
     <div class="card"><div class="flds">${F("Branche", a.branche)}${F("Mitarbeiter", a.ma)}${F("Umsatz", a.umsatz)}${F("Ort", a.ort)}${FH("Telefon", tel(a.tel))}${F("Website", a.web)}${F("Notiz", a.notiz)}</div>${!(a.branche || a.ma || a.ort || a.tel || a.web) ? '<p class="sm mute" style="margin:0">Noch keine Details. Mitarbeiterzahl und Umsatz helfen beim Qualifizieren.</p>' : ""}</div>
     <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
-    <div class="rl"><h3>Deals (${os.length}) <button class="btn ghost" type="button" data-a="newopp">+ Deal</button></h3></div>${os.map(oppCard).join("") || '<p class="sm mute">Noch keine Deals.</p>'}
+    ${os.some(o => SG(o.stage).ph < 3) ? "" : `<button class="btn pri full" type="button" data-a="pipe" style="margin-top:10px">In die Pipeline legen</button>`}
+    <div class="rl"><h3>In der Pipeline (${os.length}) <button class="btn ghost" type="button" data-a="pipe">+ Hinzufügen</button></h3></div>${os.map(oppCard).join("") || '<p class="sm mute">Noch nicht in der Pipeline.</p>'}
     <div class="rl"><h3>Kontakte (${cs.length}) <button class="btn ghost" type="button" data-a="newcon">+ Kontakt</button></h3></div>${cs.map(conRow).join("") || '<p class="sm mute">Noch keine Kontakte.</p>'}
-    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.account_id === id)}`;
+    <div class="rl"><h3>Verlauf: alles zu dieser Firma</h3></div>${timeline(x => x.account_id === id || os.some(o => o.id === x.opportunity_id))}`;
   } else if (k === "con") {
     const c = C(id); if (!c) return closeRec(); const a = A(c.account_id) || {};
     h += `<div class="lbl">Kontakt</div><h2 style="font-size:26px">${esc(cname(c))}</h2><p class="mute" style="margin:4px 0 0">${esc(c.rolle || "")}</p><button class="rec flat" type="button" data-r="acc:${c.account_id}" style="margin-top:4px;color:var(--blue);font-weight:600">${esc(a.name || "")}</button>
     <div class="card"><div class="flds">${FH("Telefon", tel(c.tel))}${FH("E-Mail", mail(c.mail))}${F("Entscheider", c.dm ? "Ja" : "")}${F("Notiz", c.notiz)}</div>${callRow(c)}</div>
     <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
     <div class="rl"><h3>Deals</h3></div>${D.opportunities.filter(o => o.contact_id === id).map(oppCard).join("") || '<p class="sm mute">Keine Deals.</p>'}
-    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.contact_id === id)}`;
+    <div class="rl"><h3>Verlauf</h3></div>${timeline(x => x.contact_id === id || (c.account_id && x.account_id === c.account_id))}`;
   } else {
     const x = X(id); if (!x) return closeRec();
     h += `<div class="lbl">${TY[x.type] || ""}</div><h2 style="font-size:24px">${esc(x.title)}</h2><div class="card"><div class="flds">${F("Firma", (A(x.account_id) || {}).name)}${F("Kontakt", cname(C(x.contact_id)))}${F("Deal", (O(x.opportunity_id) || {}).name)}${F("Datum", x.day ? fdate(x.day) : "")}${F("Uhrzeit", x.time)}${F("Status", x.type === "notiz" ? "" : x.done ? "Erledigt" : "Offen")}${F("Ergebnis", x.res)}${x.owner_id !== ME.id ? F("Von", mname(x.owner_id)) : ""}</div></div><div class="two" style="margin-top:14px"><button class="btn" type="button" data-a="edit">Bearbeiten</button>${x.type !== "notiz" ? `<button class="btn pri" type="button" data-a="toggle">${x.done ? "Wieder öffnen" : "Erledigt"}</button>` : ""}</div>`;
@@ -851,7 +854,7 @@ $("recb").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, { k, id } = cur;
   if (a === "edit") openForm(k, k === "opp" ? O(id) : k === "acc" ? A(id) : k === "con" ? C(id) : X(id));
   if (a === "log") openForm("akt", null, k === "opp" ? { account_id: O(id).account_id, opportunity_id: id, contact_id: O(id).contact_id } : k === "acc" ? { account_id: id } : { account_id: C(id).account_id, contact_id: id });
-  if (a === "newopp") openForm("opp", null, { account_id: id }); if (a === "newcon") openForm("con", null, { account_id: id });
+  if (a === "newopp") openForm("opp", null, { account_id: id }); if (a === "pipe") openForm("pipe", null, { account_id: id }); if (a === "newcon") openForm("con", null, { account_id: id });
   if (a === "toggle") toggleAkt(id);
   if (a === "won") setStage(O(id), "won"); if (a === "lost") openForm("lost", O(id));
   if (a === "coach") coachAbout(k, id);
@@ -870,7 +873,7 @@ function setStage(o, k, force, notes) {
 }
 
 /* ======================= Formulare ======================= */
-let fk = null, fo = null;
+let fk = null, fo = null, fo_pre = {};
 const opt = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(l)}</option>`).join("");
 const accOpts = v => `<option value="">Bitte wählen</option>` + opt(D.accounts.slice().sort((a, b) => a.name.localeCompare(b.name)).map(a => [a.id, a.name]), v);
 const conOpts = (acc, v) => `<option value="">Kein Kontakt</option>` + opt(D.contacts.filter(c => !acc || c.account_id === acc).map(c => [c.id, cname(c)]), v);
@@ -878,7 +881,7 @@ const oppOpts = (acc, v) => `<option value="">Kein Deal</option>` + opt(D.opport
 const inp = (id, l, v, t = "text", x = "") => `<div class="f"><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v ?? "")}" ${x}></div>`;
 const ta = (id, l, v) => `<div class="f"><label for="${id}">${l}</label><textarea id="${id}" rows="2">${esc(v ?? "")}</textarea></div>`;
 function openForm(k, o, pre = {}) {
-  fk = k; fo = o; if (k === "stage" && o) o._to = pre.to; const v = Object.assign({}, pre, o || {}); let h = "";
+  fk = k; fo = o; fo_pre = pre; if (k === "stage" && o) o._to = pre.to; const v = Object.assign({}, pre, o || {}); let h = "";
   if (k === "acc") { $("frmt").textContent = o ? "Firma bearbeiten" : "Neue Firma"; h = inp("f-name", "Firmenname", v.name, "text", "required") + `<div class="two">${inp("f-branche", "Branche", v.branche)}${inp("f-ort", "Ort", v.ort)}</div><div class="two">${inp("f-ma", "Mitarbeiter", v.ma, "text", 'inputmode="numeric"')}${inp("f-umsatz", "Umsatz", v.umsatz, "text", 'placeholder="z. B. 8 Mio. €"')}</div>` + inp("f-tel", "Telefon", v.tel, "tel") + inp("f-web", "Website", v.web) + ta("f-notiz", "Notiz", v.notiz); }
   else if (k === "con") { $("frmt").textContent = o ? "Kontakt bearbeiten" : "Neuer Kontakt"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc" required>${accOpts(v.account_id)}</select></div><div class="two">${inp("f-vor", "Vorname", v.vor, "text", "required")}${inp("f-nach", "Nachname", v.nach)}</div>` + inp("f-rolle", "Position", v.rolle, "text", 'placeholder="z. B. Geschäftsführer"') + `<div class="two">${inp("f-tel", "Telefon", v.tel, "tel")}${inp("f-mail", "E-Mail", v.mail, "email")}</div><div class="f"><label><input type="checkbox" id="f-dm" ${v.dm ? "checked" : ""} style="width:auto;margin-right:8px">Entscheider</label></div>`; }
   else if (k === "opp") { $("frmt").textContent = o ? "Deal bearbeiten" : "Neuer Deal"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc">${accOpts(v.account_id)}</select></div>` + (o ? "" : inp("f-newacc", "Oder neue Firma anlegen", "", "text", 'placeholder="Firmenname"')) + inp("f-name", "Deal-Name", v.name || "Neukunde", "text", "required") + `<div class="two">${inp("f-wert", "Wert in €", v.wert || "", "text", 'inputmode="numeric"')}${inp("f-close", "Abschluss geplant", v.close, "date")}</div><div class="f"><label for="f-con">Ansprechpartner</label><select id="f-con">${conOpts(v.account_id, v.contact_id)}</select></div>` + inp("f-next", "Nächster Schritt", v.next ?? (o ? "" : "Erstkontakt")) + inp("f-due", "Fällig am", v.due || (o ? "" : day()), "date") + ta("f-descr", "Beschreibung", v.descr); }
@@ -905,6 +908,14 @@ function openForm(k, o, pre = {}) {
       + `<h3 style="margin-top:18px">${S.n}</h3><div class="f"><label for="f-type">Art</label><select id="f-type">${opt([["termin", "Termin"], ["anruf", "Anruf"], ["mail", "E-Mail"]], S.t)}</select></div>`
       + `<div class="two">${inp("f-day", "Datum", "", "date", "required")}${inp("f-time", "Uhrzeit", "", "time", "required")}</div>` + inp("f-title", "Worum geht es?", S.d, "text", "required");
   }
+  else if (k === "pipe") {
+    const a = A(v.account_id) || {}; $("frmt").textContent = "In die Pipeline legen";
+    h = `<p class="sm mute" style="margin:-4px 0 6px">${esc(a.name || "")}</p>` + `<div class="f"><label for="f-phase">Wo stehst du mit dem Kunden?</label><select id="f-phase">${opt([["kontakt", "Erstkontakt: erstes Gespräch war schon"], ["lead", "Lead: noch kein Gespräch"]], "kontakt")}</select></div>`
+      + `<div class="f"><label for="f-con">Ansprechpartner</label><select id="f-con">${conOpts(v.account_id, (D.contacts.find(c => c.account_id === v.account_id) || {}).id)}</select></div>`
+      + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"')
+      + `<h3 style="margin-top:18px">Nächster Schritt</h3><div class="f"><label for="f-type">Was steht an?</label><select id="f-type">${opt([["termin", "Termin"], ["anruf", "Anruf"], ["mail", "E-Mail"], ["aufgabe", "Aufgabe"], ["", "Noch nichts geplant"]], "termin")}</select></div>`
+      + `<div id="f-nextw"><div class="two">${inp("f-day", "Datum", day(), "date")}${inp("f-time", "Uhrzeit", "", "time")}</div>${inp("f-title", "Worum geht es?", "")}</div>`;
+  }
   else if (k === "kunde") {
     $("frmt").textContent = "Neuer Kunde";
     h = `<p class="sm mute" style="margin:-4px 0 6px">Firma, Ansprechpartner und nächster Termin in einem Schritt. Nur der Firmenname ist Pflicht.</p>`
@@ -914,7 +925,7 @@ function openForm(k, o, pre = {}) {
       + `<div class="two">${inp("f-tel", "Telefon", "", "tel")}${inp("f-mail", "E-Mail", "", "email")}</div><div class="f"><label><input type="checkbox" id="f-dm" style="width:auto;margin-right:8px">Entscheidet selbst</label></div>`
       + `<h3 style="margin-top:18px">Nächster Schritt</h3><div class="f"><label for="f-type">Was steht an?</label><select id="f-type">${opt([["termin", "Termin"], ["anruf", "Anruf"], ["mail", "E-Mail"], ["aufgabe", "Aufgabe"], ["", "Noch nichts geplant"]], "termin")}</select></div>`
       + `<div id="f-nextw"><div class="two">${inp("f-day", "Datum", day(), "date")}${inp("f-time", "Uhrzeit", "", "time")}</div>${inp("f-title", "Worum geht es?", "Ersttermin")}</div>`
-      + `<h3 style="margin-top:18px">Pipeline</h3><div class="f"><label><input type="checkbox" id="f-deal" checked style="width:auto;margin-right:8px">Kontakt in die Pipeline legen</label><p class="sm mute" style="margin:4px 0 0 30px">Dann siehst du in der Pipeline, wie weit du bei diesem Kunden bist.</p></div>` + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"');
+      + `<h3 style="margin-top:18px">Pipeline</h3><div class="f"><label><input type="checkbox" id="f-deal" checked style="width:auto;margin-right:8px">Kontakt in die Pipeline legen</label><p class="sm mute" style="margin:4px 0 0 30px">Dann siehst du in der Pipeline, wie weit du bei diesem Kunden bist.</p></div><div id="f-dealw">` + `<div class="f"><label for="f-phase">Wo stehst du mit dem Kunden?</label><select id="f-phase">${opt([["kontakt", "Erstkontakt: erstes Gespräch war schon"], ["lead", "Lead: noch kein Gespräch"]], "kontakt")}</select></div>` + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"') + `</div>`;
   }
   else if (k === "lib") { $("frmt").textContent = o ? "Einwand bearbeiten" : "Neuer Einwand"; h = inp("f-e", "Einwand des Kunden", v.e, "text", "required") + `<div class="f"><label for="f-a">Deine beste Antwort</label><textarea id="f-a" rows="4">${esc(v.a ?? "")}</textarea></div>`; }
   else if (k === "lost") { $("frmt").textContent = "Kunde verloren"; h = `<div class="f"><label for="f-lost">Grund</label><select id="f-lost">${opt(LOSTR.map(x => [x, x]), LOSTR[0])}</select></div>`
@@ -926,7 +937,8 @@ function openForm(k, o, pre = {}) {
   if ($("f-status")) $("f-status").onchange = e => { const d = e.target.value === "done"; $("f-resw").hidden = !d; if (!fo) $("frmt").textContent = d ? "Gespräch eintragen" : "Termin planen"; };
   if (k === "lost") { const setD = () => { $("f-wvday").value = addMon(day(), parseInt($("f-mon").value, 10) || 0); }; $("f-pot").onchange = e => { const m = POTM[e.target.value]; $("f-potw").hidden = !m; if (m) { $("f-mon").value = m; setD(); } }; $("f-mon").oninput = setD; }
   if ($("f-sent")) $("f-sent").onchange = e => { $("f-sentw").hidden = e.target.value !== "ja"; };
-  if (k === "kunde") $("f-type").onchange = e => { $("f-nextw").hidden = !e.target.value; };
+  if (k === "kunde" || k === "pipe") { $("f-type").onchange = e => { $("f-nextw").hidden = !e.target.value; }; const ph = () => { const t = $("f-title"); if (t && ["Ersttermin", "Follow-up-Termin", ""].includes(t.value)) t.value = $("f-phase").value === "lead" ? "Ersttermin" : "Follow-up-Termin"; }; $("f-phase").onchange = ph; ph(); }
+  if (k === "kunde") $("f-deal").onchange = e => { $("f-dealw").hidden = !e.target.checked; };
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
 const STAGE_Q = {
@@ -970,11 +982,17 @@ $("frmf").addEventListener("submit", e => {
     const patch = { next: val("f-title"), due: val("f-day") }; if (to === "angebot") patch.wert = Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0);
     upd("opportunities", r, patch); $("frm").classList.remove("on"); setStage(r, to, true, notes); toast("Verschoben zu " + SG(to).n + ". Nächster Schritt geplant."); return;
   }
+  else if (fk === "pipe") {
+    const aid = fo_pre.account_id, con = nz(val("f-con")), ty = val("f-type"), t = val("f-title") || TY[ty];
+    const op = add("opportunities", { account_id: aid, contact_id: con, name: "Neukunde", wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), stage: val("f-phase"), chk: {}, next: ty ? t : "", due: ty ? nz(val("f-day")) : null });
+    if (ty) add("activities", { type: ty, title: t, account_id: aid, contact_id: con, opportunity_id: op.id, day: nz(val("f-day")), time: nz(val("f-time")), res: "", nt: false, done: false });
+    $("frm").classList.remove("on"); refresh(); stack = []; openRec("opp", op.id); toast("In der Pipeline: " + SG(op.stage).n); return;
+  }
   else if (fk === "kunde") {
     const a = findOrAddAcc(val("f-firma"), { branche: val("f-branche"), ort: val("f-ort") });
     let con = null; if (val("f-vor") || val("f-nach")) con = add("contacts", { account_id: a.id, vor: val("f-vor") || val("f-nach"), nach: val("f-vor") ? val("f-nach") : "", rolle: val("f-rolle"), tel: val("f-tel"), mail: val("f-mail"), dm: $("f-dm").checked }).id;
     const ty = val("f-type"), t = val("f-title") || TY[ty]; let opp = null;
-    if ($("f-deal").checked) opp = add("opportunities", { account_id: a.id, contact_id: con, name: "Neukunde", wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), stage: "lead", chk: {}, next: ty ? t : "", due: ty ? nz(val("f-day")) : null }).id;
+    if ($("f-deal").checked) opp = add("opportunities", { account_id: a.id, contact_id: con, name: "Neukunde", wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), stage: val("f-phase") || "kontakt", chk: {}, next: ty ? t : "", due: ty ? nz(val("f-day")) : null }).id;
     if (ty) add("activities", { type: ty, title: t, account_id: a.id, contact_id: con, opportunity_id: opp, day: nz(val("f-day")), time: nz(val("f-time")), res: "", nt: false, done: false });
     r = a; toast("Kunde angelegt" + (ty ? " und " + TY[ty] + " geplant." : "."));
   }
@@ -992,25 +1010,28 @@ async function makePrep(id) {
   o._prepLoading = true; openRec("opp", id);
   try {
     const a = A(o.account_id) || {}, c = C(o.contact_id);
-    const j = await askJson(`Du bist ein Verkaufs-Coach. ${METHOD}\n${profileText()}\nErstelle einen Spickzettel für das nächste Gespräch in diesem Deal: ${o.name} mit ${a.name} (${[a.branche, a.ma ? a.ma + " Mitarbeiter" : ""].filter(Boolean).join(", ")}), Ansprechpartner ${cname(c) || "unbekannt"}${c && c.rolle ? " (" + c.rolle + ")" : ""}, Wert ${eur(o.wert)}, Phase ${SG(o.stage).n}, nächster Schritt: ${o.next || "offen"}. Lücken im Methoden-Check: ${gaps(o).map(CL).join(", ") || "keine"}. Notizen: ${D.activities.filter(x => x.opportunity_id === id).slice(-6).map(x => x.title + (x.res ? " – " + x.res : "")).join(" | ") || "keine"}.\nJSON auf Deutsch: {"ziel":"Ziel des Gesprächs in einem Satz","fragen":["3 bis 5 offene Fragen, wörtlich"],"einwaende":[{"e":"wahrscheinlicher Einwand","a":"Antwort wörtlich nach der Methode"}],"abschluss":"Abschlussfrage oder Vorschlag für den nächsten Schritt, wörtlich","achtung":"ein Satz, worauf er achten muss"}`);
+    const j = await askJson(`Du bist ein Verkaufs-Coach. ${METHOD}\n${profileText()}\nErstelle einen Spickzettel für das nächste Gespräch in diesem Deal: ${o.name} mit ${a.name} (${[a.branche, a.ma ? a.ma + " Mitarbeiter" : ""].filter(Boolean).join(", ")}), Ansprechpartner ${cname(c) || "unbekannt"}${c && c.rolle ? " (" + c.rolle + ")" : ""}, Wert ${eur(o.wert)}, Phase ${SG(o.stage).n}, nächster Schritt: ${o.next || "offen"}. Lücken im Methoden-Check: ${gaps(o).map(CL).join(", ") || "keine"}. Notizen: ${D.activities.filter(x => x.opportunity_id === id || (o.account_id && x.account_id === o.account_id)).sort((x, y) => (x.day || "") < (y.day || "") ? -1 : 1).slice(-8).map(x => (x.day ? x.day + " " : "") + x.title + (x.res ? " – " + x.res : "")).join(" | ") || "keine"}.\nJSON auf Deutsch: {"ziel":"Ziel des Gesprächs in einem Satz","fragen":["3 bis 5 offene Fragen, wörtlich"],"einwaende":[{"e":"wahrscheinlicher Einwand","a":"Antwort wörtlich nach der Methode"}],"abschluss":"Abschlussfrage oder Vorschlag für den nächsten Schritt, wörtlich","achtung":"ein Satz, worauf er achten muss"}`);
     upd("opportunities", o, { prep: { d: day(), j } });
   } catch (e) { toast(aiErr(e)); }
   delete o._prepLoading; if (cur && cur.id === id && $("rec").classList.contains("on")) openRec("opp", id);
 }
 function trainReal(id) {
   const o = O(id), a = A(o.account_id) || {}, c = C(o.contact_id), nm = cname(c) || "der Ansprechpartner";
-  const notes = D.activities.filter(x => x.opportunity_id === id && (x.res || x.type === "notiz")).map(x => x.res || x.title).join(" | ");
+  const notes = D.activities.filter(x => (x.opportunity_id === id || (o.account_id && x.account_id === o.account_id)) && (x.res || x.type === "notiz")).map(x => x.res || x.title).join(" | ");
   const sc = { n: "Übung: " + nm + " (" + (a.name || "") + ")", p: `${nm}${c && c.rolle ? ", " + c.rolle : ""} bei ${a.name} (${a.branche || "Mittelstand"}${a.ma ? ", " + a.ma + " Mitarbeiter" : ""}). Es geht um den Deal ${o.name} im Wert von ${eur(o.wert)}, aktuell in der Phase ${SG(o.stage).n}. Was der Verkäufer bisher über dich weiß: ${notes || "wenig"}. Verhalte dich genau so und bring die bekannten Einwände.`, o: `${c && c.nach ? c.nach : "Ja"}, hallo. Sie wollten wegen ${o.name} noch mal sprechen?` };
   closeRec(); go("coach"); setC("chat"); startRp(sc);
 }
 let debJ = null;
+let debRaw = "", debAcc = null;
 function openDeb(oid) {
-  $("deb-opp").innerHTML = `<option value="">Kein Deal</option>` + openOf(mineO()).map(o => `<option value="${o.id}"${o.id === oid ? " selected" : ""}>${esc((A(o.account_id) || {}).name + " – " + o.name)}</option>`).join("");
+  const oo = openOf(mineO()), withOpp = new Set(oo.map(o => o.account_id));
+  $("deb-opp").innerHTML = `<option value="">Bitte Kunden wählen</option>` + oo.map(o => [o.id, (A(o.account_id) || {}).name + " · " + SG(o.stage).n]).concat(D.accounts.filter(a => !withOpp.has(a.id)).map(a => ["a:" + a.id, a.name])).sort((x, y) => x[1].localeCompare(y[1])).map(([v, l]) => `<option value="${v}"${v === oid ? " selected" : ""}>${esc(l)}</option>`).join("") + `<option value="-">Kein bestimmter Kunde</option>`;
   $("deb-t").value = ""; $("debres").innerHTML = ""; $("debgo").textContent = "Auswerten"; $("mic").hidden = !dicta; $("micst").hidden = !dicta; $("deb").classList.add("on");
 }
 $("debgo").addEventListener("click", async () => {
-  const t = $("deb-t").value.trim(); if (!t) return; const oid = $("deb-opp").value, o = O(oid);
-  if (!aiOK()) { add("activities", { type: "notiz", account_id: o ? o.account_id : null, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: t.slice(0, 80), res: t, day: day(), done: true }); $("deb").classList.remove("on"); refresh(); toast("Als Notiz gespeichert."); return; }
+  const t = $("deb-t").value.trim(); if (!t) return; const sel = $("deb-opp").value; if (!sel) { $("deb-opp").focus(); return toast("Wähle zuerst den Kunden aus."); }
+  const o = O(sel), accId = o ? o.account_id : sel.startsWith("a:") ? sel.slice(2) : null; debRaw = t; debAcc = accId;
+  if (!aiOK()) { add("activities", { type: "notiz", account_id: accId, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: t.slice(0, 80), res: t, day: day(), done: true }); $("deb").classList.remove("on"); refresh(); toast("Als Notiz gespeichert."); return; }
   $("debgo").disabled = true; $("debgo").textContent = "Coach wertet aus …";
   try { debJ = await askJson(`Ein Verkäufer hat nach einem Kundengespräch diese Notiz diktiert:\n"""${t}"""\nDeal: ${o ? (A(o.account_id) || {}).name + " – " + o.name + ", Phase " + SG(o.stage).n + ", nächster Schritt " + (o.next || "offen") : "keiner"}. Heute ist ${new Date().toLocaleDateString("de-DE", { weekday: "long" })}, der ${day()}.\n${METHOD}\nJSON: {"typ":"anruf oder termin oder mail","titel":"max. 8 Wörter","ergebnis":"Zusammenfassung in 1 bis 2 Sätzen","next":"nächster Schritt, max. 8 Wörter, oder leer","date":"Datum des nächsten Schritts als YYYY-MM-DD oder leer","stage":"lead, kontakt, bedarf, angebot, verh, won, lost oder leer, wenn sich die Phase nicht ändert","checks":{"bedarf":null,"entscheider":null,"budget":null,"zeitplan":null,"preis":null,"abschluss":null},"einwaende":[{"e":"Einwand des Kunden","a":"gute Antwort nach der Methode, wörtlich"}]}. Setze in checks nur true, wenn die Notiz es klar belegt, sonst null.`); renderDebRes(o); }
   catch (e) { $("debres").innerHTML = `<p class="sm late">${esc(aiErr(e))}</p>`; }
@@ -1022,12 +1043,12 @@ function renderDebRes(o) {
   $("debres").innerHTML = `<div class="card"><div class="lbl">Vorschlag vom Coach</div>${row("ap-a", esc(TY[j.typ] || "Notiz") + ": " + esc(j.titel || "Gespräch"), esc(j.ergebnis || ""))}${j.next && o ? row("ap-n", "Nächster Schritt", esc(j.next) + (okDate ? " · " + fdate(j.date) : "")) : ""}${st ? row("ap-s", "Phase ändern", SG(o.stage).n + " → " + SG(st).n) : ""}${ch.length ? row("ap-c", "Methoden-Check abhaken", ch.map(([k]) => CL(k)).join(", ")) : ""}${ew.length ? row("ap-e", ew.length + (ew.length === 1 ? " Einwand" : " Einwände") + " in die Bibliothek", ew.map(x => esc(x.e)).join(" · ")) : ""}<button class="btn pri full" type="button" id="apgo" style="margin-top:12px">Übernehmen</button></div>`;
   $("apgo").onclick = () => {
     const on = id => $(id) && $(id).checked;
-    if (on("ap-a")) { const x = add("activities", { type: TY[j.typ] ? j.typ : "notiz", account_id: o ? o.account_id : null, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: String(j.titel || "Gespräch"), res: String(j.ergebnis || ""), day: day(), done: true }); countAkt(x, 1); }
+    if (on("ap-a")) { const x = add("activities", { type: TY[j.typ] ? j.typ : "notiz", account_id: o ? o.account_id : debAcc, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: String(j.titel || "Gespräch"), res: String(j.ergebnis || "") + (debRaw ? "\n\nOriginalnotiz: " + debRaw : ""), day: day(), done: true }); countAkt(x, 1); }
     if (on("ap-n") && o) upd("opportunities", o, okDate ? { next: String(j.next), due: j.date } : { next: String(j.next) });
     if (on("ap-c") && o) { const chk = Object.assign({}, o.chk || {}); ch.forEach(([k]) => chk[k] = true); upd("opportunities", o, { chk }); }
     if (on("ap-e")) ew.forEach(x => { const ex = D.objections.find(l => l.e.toLowerCase() === String(x.e).toLowerCase()); if (ex) upd("objections", ex, { n: (ex.n || 0) + 1 }); else add("objections", { e: String(x.e), a: String(x.a || ""), n: 1, src: o ? (A(o.account_id) || {}).name : "Gespräch" }); });
     $("deb").classList.remove("on");
-    if (on("ap-s") && o) setStage(o, st, true); else if (o) { stack = []; openRec("opp", o.id); }
+    if (on("ap-s") && o) setStage(o, st, true); else if (o) { stack = []; openRec("opp", o.id); } else if (debAcc) { stack = []; openRec("acc", debAcc); }
     refresh(); toast("Übernommen.");
   };
 }
