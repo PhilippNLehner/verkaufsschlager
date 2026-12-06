@@ -462,9 +462,9 @@ const LOCAL = !CFG.supabaseUrl || !CFG.supabaseAnonKey;
 /* ======================= Konstanten ======================= */
 const METHOD = "Methode aus dem Buch 'Der Verkaufsschlager': 1) Drei Regeln: Beständigkeit, Spontaneität, Selbstvertrauen. 2) Phase 1: Der Verkäufer setzt sich wie ein guter Freund neben den Kunden, stellt offene Fragen, hört zu und baut die Lösung gemeinsam mit ihm. 3) Phase 2: Bei Zahlen und Abschluss wechselt er in die Rolle des klaren, ruhigen Verhandlers: Preis nennen und schweigen, Einwände erst verstehen und nachfragen, dann antworten, jedes Gespräch endet mit einer Abschlussfrage oder einem festen nächsten Schritt mit Datum.";
 const STAGES = [
-  { k: "lead", n: "Lead", p: 10, ph: 1, c: "Der Einstieg", t: "Grund, Nutzen, Frage. Die ersten 30 Sekunden entscheiden, ob du ein Gespräch bekommst." },
-  { k: "kontakt", n: "Erstkontakt", p: 20, ph: 1, c: "Neben den Kunden setzen", t: "Sei der gute Freund, nicht der Verkäufer. Offene Fragen, zuhören, der Kunde redet zu 70 Prozent." },
-  { k: "bedarf", n: "Bedarfsanalyse", p: 40, ph: 1, c: "Die Lösung gemeinsam bauen", t: "Fass zusammen: Habe ich richtig verstanden, dass … Was der Kunde selbst formuliert, musst du ihm nicht mehr verkaufen." },
+  { k: "lead", n: "Lead", p: 10, ph: 1, c: "Den ersten Termin holen", t: "Noch kein Gespräch. Grund, Nutzen, Frage: In den ersten 30 Sekunden entscheidet sich, ob du einen Termin bekommst." },
+  { k: "kontakt", n: "Erstkontakt", p: 25, ph: 1, c: "Neben den Kunden setzen", t: "Der erste Termin hat stattgefunden. Offene Fragen, zuhören, der Kunde redet zu 70 Prozent. Am Ende einen festen Folgetermin mit Datum vereinbaren." },
+  { k: "bedarf", n: "Follow-up", p: 40, ph: 1, c: "Die Lösung gemeinsam bauen", t: "Dranbleiben bis zum Angebot. Fass den Bedarf zusammen und lass ihn bestätigen: Habe ich richtig verstanden, dass … Bind den Entscheider ein." },
   { k: "angebot", n: "Angebot", p: 60, ph: 2, c: "Der Rollenwechsel", t: "Jetzt bist du der Verhandler. Preis nennen, ohne Entschuldigung. Dann schweigen." },
   { k: "verh", n: "Verhandlung", p: 80, ph: 2, c: "Einwände", t: "Ein Einwand ist eine Frage. Erst nachfragen, was genau gemeint ist, dann antworten. Kein Rabatt im ersten Satz." },
   { k: "won", n: "Gewonnen", p: 100, ph: 3, c: "Nachfassen und Empfehlungen", t: "Melde dich innerhalb von 24 Stunden und frag nach einer Empfehlung: Wen kennen Sie, für den das auch passt?" },
@@ -852,7 +852,7 @@ function setStage(o, k) {
   if (!o || o.stage === k) return; if (k === "lost") return openForm("lost", o);
   const own = o.owner_id === ME.id; let closed = o.closed || null;
   if (k === "won") { closed = day(); if (own) bumpK("s", 1); } else { if (o.stage === "won" && own) bumpK("s", -1); closed = null; }
-  if (o.stage === "kontakt" && k === "bedarf" && own) bumpK("t", 1);
+  if (o.stage === "lead" && k === "kontakt" && own) bumpK("t", 1);
   add("activities", { type: "notiz", account_id: o.account_id, opportunity_id: o.id, title: "Phase: " + SG(k).n, day: day(), done: true });
   upd("opportunities", o, { stage: k, closed, lost: null }); openRec("opp", o.id); refresh();
 }
@@ -894,13 +894,19 @@ function openForm(k, o, pre = {}) {
       + `<h3 style="margin-top:18px">Pipeline</h3><div class="f"><label><input type="checkbox" id="f-deal" checked style="width:auto;margin-right:8px">Kontakt in die Pipeline legen</label><p class="sm mute" style="margin:4px 0 0 30px">Dann siehst du in der Pipeline, wie weit du bei diesem Kunden bist.</p></div>` + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"');
   }
   else if (k === "lib") { $("frmt").textContent = o ? "Einwand bearbeiten" : "Neuer Einwand"; h = inp("f-e", "Einwand des Kunden", v.e, "text", "required") + `<div class="f"><label for="f-a">Deine beste Antwort</label><textarea id="f-a" rows="4">${esc(v.a ?? "")}</textarea></div>`; }
-  else if (k === "lost") { $("frmt").textContent = "Deal verloren"; h = `<div class="f"><label for="f-lost">Grund</label><select id="f-lost">${opt(LOSTR.map(x => [x, x]), LOSTR[0])}</select></div><p class="sm mute">${esc(SG("lost").t)}</p>`; }
+  else if (k === "lost") { $("frmt").textContent = "Kunde verloren"; h = `<div class="f"><label for="f-lost">Grund</label><select id="f-lost">${opt(LOSTR.map(x => [x, x]), LOSTR[0])}</select></div>`
+    + `<h3 style="margin-top:18px">Wiedervorlage</h3><p class="sm mute" style="margin:2px 0 0">Ein Nein ist oft nur ein Noch nicht. Wie viel Potenzial steckt noch drin?</p>`
+    + `<div class="f"><label for="f-pot">Follow-up-Potenzial</label><select id="f-pot">${opt([["hoch", "Hoch"], ["mittel", "Mittel"], ["niedrig", "Niedrig"], ["", "Kein Follow-up"]], "hoch")}</select></div>`
+    + `<div id="f-potw"><div class="two">${inp("f-mon", "Melden in Monaten", "3", "number", 'min="1" max="36" inputmode="numeric"')}${inp("f-wvday", "Also am", addMon(day(), 3), "date")}</div></div>`; }
   $("frmb").innerHTML = h; $("frm").classList.add("on");
   const fa = $("f-acc"); if (fa && (k === "opp" || k === "akt")) fa.onchange = () => { $("f-con").innerHTML = conOpts(fa.value, ""); if ($("f-opp")) $("f-opp").innerHTML = oppOpts(fa.value, ""); };
   if ($("f-status")) $("f-status").onchange = e => { const d = e.target.value === "done"; $("f-resw").hidden = !d; if (!fo) $("frmt").textContent = d ? "Gespräch eintragen" : "Termin planen"; };
+  if (k === "lost") { const setD = () => { $("f-wvday").value = addMon(day(), parseInt($("f-mon").value, 10) || 0); }; $("f-pot").onchange = e => { const m = POTM[e.target.value]; $("f-potw").hidden = !m; if (m) { $("f-mon").value = m; setD(); } }; $("f-mon").oninput = setD; }
   if (k === "kunde") $("f-type").onchange = e => { $("f-nextw").hidden = !e.target.value; };
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
+const WV = "Wiedervorlage: ", POTM = { hoch: 3, mittel: 6, niedrig: 9 };
+function addMon(d, m) { const x = new Date(d + "T12:00"); const dd = x.getDate(); x.setMonth(x.getMonth() + m); if (x.getDate() < dd) x.setDate(0); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
 function findOrAddAcc(name, extra = {}) { const n = name.trim(), ex = D.accounts.find(a => a.name.trim().toLowerCase() === n.toLowerCase()); if (ex) return ex; const d = { name: n }; Object.entries(extra).forEach(([k, x]) => { if (x) d[k] = x; }); return add("accounts", d); }
 function openNew() { $("newsh").classList.add("on"); }
 $("newsh").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("newsh").classList.remove("on"); const n = b.dataset.n;
@@ -927,12 +933,13 @@ $("frmf").addEventListener("submit", e => {
     const a = findOrAddAcc(val("f-firma"), { branche: val("f-branche"), ort: val("f-ort") });
     let con = null; if (val("f-vor") || val("f-nach")) con = add("contacts", { account_id: a.id, vor: val("f-vor") || val("f-nach"), nach: val("f-vor") ? val("f-nach") : "", rolle: val("f-rolle"), tel: val("f-tel"), mail: val("f-mail"), dm: $("f-dm").checked }).id;
     const ty = val("f-type"), t = val("f-title") || TY[ty]; let opp = null;
-    if ($("f-deal").checked) opp = add("opportunities", { account_id: a.id, contact_id: con, name: "Neukunde", wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), stage: ty === "termin" ? "kontakt" : "lead", chk: {}, next: ty ? t : "", due: ty ? nz(val("f-day")) : null }).id;
+    if ($("f-deal").checked) opp = add("opportunities", { account_id: a.id, contact_id: con, name: "Neukunde", wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), stage: "lead", chk: {}, next: ty ? t : "", due: ty ? nz(val("f-day")) : null }).id;
     if (ty) add("activities", { type: ty, title: t, account_id: a.id, contact_id: con, opportunity_id: opp, day: nz(val("f-day")), time: nz(val("f-time")), res: "", nt: false, done: false });
     r = a; toast("Kunde angelegt" + (ty ? " und " + TY[ty] + " geplant." : "."));
   }
   else if (fk === "lib") { const d = { e: val("f-e"), a: val("f-a") }; if (r) upd("objections", r, d); else r = add("objections", Object.assign({ n: 1, src: "Eigene" }, d)); }
-  else if (fk === "lost") { if (r.stage === "won" && r.owner_id === ME.id) bumpK("s", -1); const lost = val("f-lost"); upd("opportunities", r, { stage: "lost", lost, closed: day() }); add("activities", { type: "notiz", account_id: r.account_id, opportunity_id: r.id, title: "Verloren: " + lost, day: day(), done: true }); }
+  else if (fk === "lost") { if (r.stage === "won" && r.owner_id === ME.id) bumpK("s", -1); const lost = val("f-lost"); upd("opportunities", r, { stage: "lost", lost, closed: day() }); add("activities", { type: "notiz", account_id: r.account_id, opportunity_id: r.id, title: "Verloren: " + lost, day: day(), done: true });
+    const pot = val("f-pot"); if (pot && val("f-wvday")) { const an = (A(r.account_id) || {}).name || r.name; add("activities", { type: "anruf", title: WV + an + " (Potenzial " + pot + ")", account_id: r.account_id, contact_id: r.contact_id || null, opportunity_id: r.id, day: val("f-wvday"), time: "09:00", res: "", nt: false, done: false }); toast("Wiedervorlage am " + new Date(val("f-wvday") + "T12:00").toLocaleDateString("de-DE") + " gesetzt."); } }
   $("frm").classList.remove("on"); refresh();
   if (kind === "lib") { renderLib(); return; }
   if ($("rec").classList.contains("on") && cur) openRec(cur.k, cur.id); else if (kind === "kunde") { stack = []; openRec("acc", r.id); } else if (kind !== "akt") { stack = []; openRec(kind, r.id); }
@@ -1157,6 +1164,8 @@ function checkRem() {
   { const m = M(), n0 = new Date(), hm0 = String(n0.getHours()).padStart(2, "0") + ":" + String(n0.getMinutes()).padStart(2, "0");
     if (m.ciTime && hm0 >= m.ciTime && !myCi(day()) && $("flow").hidden && !remFlag("ci")) { toast("Zeit für deinen Tagesabschluss.", openCi); return; }
     if (m.planTime && hm0 >= m.planTime && hm0 < "12:00" && $("flow").hidden && !remFlag("plan")) { toast("Dein Tagesplan ist da.", () => go("heute")); return; } } const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
+  const wv = openAkt(mineX()).filter(x => String(x.title || "").startsWith(WV) && x.day && x.day <= day() && !x.nt);
+  if (wv.length) { wv.forEach(x => upd("activities", x, { nt: true })); const x = wv[0], t = (wv.length > 1 ? wv.length + " Wiedervorlagen fällig, zuerst: " : "Wiedervorlage fällig: ") + x.title.slice(WV.length); toast(t, () => { stack = []; openRec("akt", x.id); }); try { if (window.Notification && Notification.permission === "granted") new Notification("Verkaufsschlager", { body: t }); } catch (e) { } return; }
   const xs = openAkt(mineX()).filter(x => x.day === day() && x.time && String(x.time).slice(0, 5) <= hm && !x.nt); if (!xs.length) return;
   xs.forEach(x => upd("activities", x, { nt: true })); const x = xs[0], t = (xs.length > 1 ? xs.length + " Aufgaben fällig, zuerst: " : "Jetzt fällig: ") + x.title;
   toast(t, () => { stack = []; openRec("akt", x.id); });
