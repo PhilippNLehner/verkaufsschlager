@@ -262,6 +262,25 @@ input::-webkit-date-and-time-value{margin:0}
 
 .akres{font-size:13.5px;color:var(--ink);opacity:.85;margin-top:4px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none}
 
+/* Kalender-Button in der Mitte */
+#tabs button.calb{position:relative}
+#tabs button.calb .calc{width:56px;height:56px;margin-top:-26px;border-radius:50%;background:linear-gradient(145deg,#4f8dff,var(--blue));display:grid;place-items:center;box-shadow:0 6px 18px rgba(10,61,153,.45),0 0 0 4px var(--bg)}
+#tabs button.calb .calc .ico{stroke:#fff;width:26px;height:26px}
+#tabs button.calb.on{color:var(--blue)}#tabs button.calb.on .calc{box-shadow:0 6px 18px rgba(10,61,153,.6),0 0 0 4px var(--bg),0 0 0 6px var(--blue)}
+@media (min-width:980px){#tabs button.calb .calc{width:auto;height:auto;margin:0;background:none;box-shadow:none;border-radius:0}#tabs button.calb .calc .ico{stroke:currentColor;width:24px;height:24px}#tabs button.calb.on .calc{box-shadow:none}
+  .calwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}}
+/* Kalender */
+.calh{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.calh h2{margin:0;font-size:22px;text-transform:capitalize}.calh .btn{font-size:26px;width:44px;padding:0}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px;background:var(--card);border-radius:18px;padding:10px}
+.cw{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
+.cd{border:0;background:none;color:var(--ink);aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:500;min-height:40px}
+.cd.today span{color:var(--blue);font-weight:800}.cd.sel{background:var(--blue);color:#fff}.cd.sel span{color:#fff}
+.cd i{display:flex;gap:2px;height:6px}.cd i b{width:6px;height:6px;border-radius:50%;background:var(--blue)}.cd.sel i b{background:#fff}
+.cd i b.t-termin{background:#4f8dff}.cd i b.t-anruf{background:#34c759}.cd i b.t-mail{background:#ff9f0a}.cd i b.t-aufgabe,.cd i b.t-opp{background:#98989f}
+
+@media (max-width:979px){#tabs button[data-v="team"]{display:none!important}}
+@media (min-width:980px){.mteam{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -350,6 +369,18 @@ input::-webkit-date-and-time-value{margin:0}
 </section>
 
 <!-- ================= Coach ================= -->
+<!-- ================= Kalender ================= -->
+<section class="view" id="v-cal">
+  <div class="calwrap"><div>
+    <div class="calh"><button class="btn ghost" type="button" id="calprev" aria-label="Voriger Monat">‹</button><h2 id="calt"></h2><button class="btn ghost" type="button" id="calnext" aria-label="Nächster Monat">›</button></div>
+    <div class="calg" id="calg"></div>
+    <button class="btn ghost" type="button" id="caltoday" style="margin-top:6px">Heute</button>
+  </div><div>
+    <div class="row" style="margin-top:14px"><h3 id="cald" style="margin:0"></h3><button class="btn pri" type="button" id="calnew">+ Termin</button></div>
+    <div id="call" style="margin-top:10px"></div>
+  </div></div>
+</section>
+
 <section class="view" id="v-coach">
   <div class="seg" id="cseg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px"><button data-c="chat" class="on" type="button">Chat</button><button data-c="lib" type="button">Einwand-Bibliothek</button></div>
   <div id="libv" hidden><div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="lq" type="search" placeholder="Einwände suchen" aria-label="Einwände suchen"></div><div class="bar2"><span class="lbl" id="libn"></span><button class="btn pri" id="libnew" type="button">+ Einwand</button></div><div id="lib"></div></div>
@@ -382,6 +413,7 @@ input::-webkit-date-and-time-value{margin:0}
 <nav class="tabs" aria-label="Navigation"><div class="brand">Verkaufsschlager</div><div id="tabs">
   <button data-v="heute" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Heute</span></button>
   <button data-v="crm" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Vertrieb</span></button>
+  <button data-v="cal" type="button" class="calb"><span class="calc"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>Kalender</span></button>
   <button data-v="coach" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Coach</span></button>
   <button data-v="rep" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Berichte</span></button>
   <button data-v="team" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Team</span></button>
@@ -435,6 +467,7 @@ input::-webkit-date-and-time-value{margin:0}
   <h2>Profil</h2>
   <div class="card" id="pinfo" style="margin-top:12px"></div>
   <button class="btn full" id="pedit" type="button" style="margin-top:10px">Einrichtung neu durchlaufen</button>
+  <button class="btn full mteam" id="pteam" type="button" style="margin-top:10px" hidden>Team und Einladungen</button>
   <h2 style="margin-top:26px">Provision und Erinnerungen</h2>
   <div class="two"><div class="f"><label for="p-rate">Provision in %</label><input id="p-rate" inputmode="decimal"></div><div class="f"><label for="p-ziel">Ziel pro Monat in €</label><input id="p-ziel" inputmode="numeric"></div></div>
   <div class="two"><div class="f"><label for="p-pt">Tagesplan um</label><input id="p-pt" type="time"></div><div class="f"><label for="p-ct">Tagesabschluss um</label><input id="p-ct" type="time"></div></div>
@@ -1244,6 +1277,7 @@ function openProf() {
   $("prof").classList.add("on");
 }
 $("me").addEventListener("click", openProf);
+$("pteam").addEventListener("click", () => { $("prof").classList.remove("on"); go("team"); window.scrollTo(0, 0); });
 $("pedit").addEventListener("click", () => { $("prof").classList.remove("on"); openFlow(true); });
 $("psave").addEventListener("click", () => { D.profile = Object.assign(D.profile || {}, { rate: Math.max(0, parseFloat(($("p-rate").value || "0").replace(",", ".")) || 0), ziel: Math.max(0, parseInt(($("p-ziel").value || "0").replace(/\D/g, ""), 10) || 0), meta: Object.assign({}, M(), { planTime: $("p-pt").value || "08:00", ciTime: $("p-ct").value || "17:30" }) }); saveProfile(); toast("Gespeichert."); refresh(); });
 document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if ((e.target === s) || e.target.closest("[data-close]")) { s.classList.remove("on"); if (s.id === "rec") { stack = []; cur = null; } } }));
@@ -1337,8 +1371,35 @@ function finishFlow() {
 }
 
 /* ======================= Navigation ======================= */
-const VIEWS = { heute: renderHeute, crm: renderCrm, coach: renderCoach, rep: renderRep, team: renderTeam };
+const VIEWS = { heute: renderHeute, crm: renderCrm, cal: renderCal, coach: renderCoach, rep: renderRep, team: renderTeam };
 let view = "heute";
+/* ======================= Kalender ======================= */
+let calM = null, calSel = null;
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function calItems() {
+  const xs = mineX().filter(x => x.day && x.type !== "notiz");
+  const ops = openOf(mineO()).filter(o => o.due && !xs.some(x => !x.done && x.opportunity_id === o.id && x.day === o.due)).map(o => ({ _opp: o, day: o.due, title: o.next || "Nächster Schritt", account_id: o.account_id }));
+  return xs.concat(ops);
+}
+function renderCal() {
+  if (!calSel) calSel = day(); if (!calM) { const d = new Date(calSel + "T12:00"); calM = new Date(d.getFullYear(), d.getMonth(), 1); }
+  const items = calItems(), by = {}; items.forEach(x => { (by[x.day] = by[x.day] || []).push(x); });
+  $("calt").textContent = calM.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  const first = (calM.getDay() + 6) % 7, n = new Date(calM.getFullYear(), calM.getMonth() + 1, 0).getDate();
+  let g = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="cw">${w}</div>`).join("");
+  for (let i = 0; i < first; i++) g += "<div></div>";
+  for (let d = 1; d <= n; d++) { const k = ymd(new Date(calM.getFullYear(), calM.getMonth(), d)), l = by[k] || [], open = l.filter(x => !x.done);
+    g += `<button type="button" class="cd${k === day() ? " today" : ""}${k === calSel ? " sel" : ""}" data-cd="${k}"><span>${d}</span><i>${open.slice(0, 3).map(x => `<b class="t-${x._opp ? "opp" : x.type}"></b>`).join("")}</i></button>`; }
+  $("calg").innerHTML = g;
+  $("cald").textContent = calSel === day() ? "Heute" : new Date(calSel + "T12:00").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+  const l = (by[calSel] || []).sort((a, b) => (a.done - b.done) || String(a.time || "99").localeCompare(String(b.time || "99")));
+  $("call").innerHTML = l.length ? `<div class="card" style="padding:4px 16px">${l.map(x => x._opp ? `<div class="ak"><span class="ti">${svg("aufgabe")}</span><button class="rec flat" type="button" data-r="opp:${x._opp.id}"><div class="tt">${esc(x.title)}</div><div class="s">Nächster Schritt · ${esc((A(x.account_id) || {}).name || "")}</div></button></div>` : aktRow(x)).join("")}</div>` : '<p class="sm mute">Nichts geplant.</p>';
+}
+$("calg").addEventListener("click", e => { const b = e.target.closest("[data-cd]"); if (!b) return; calSel = b.dataset.cd; renderCal(); });
+$("calprev").addEventListener("click", () => { calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); renderCal(); });
+$("calnext").addEventListener("click", () => { calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); renderCal(); });
+$("caltoday").addEventListener("click", () => { calSel = day(); calM = null; renderCal(); });
+$("calnew").addEventListener("click", () => openForm("akt", null, { done: false, type: "termin", day: calSel }));
 function refresh() { if (!ME.id) return; (VIEWS[view] || renderHeute)(); renderDemo(); }
 function go(v) {
   if (!VIEWS[v] || (v === "team" && !isMgr())) v = "heute"; view = v;
@@ -1353,7 +1414,7 @@ function show(id) { ["auth", "newpw", "setup", "main"].forEach(x => { $(x).hidde
 function enterApp() {
   show("main");
   const tb = document.querySelector('#tabs [data-v="team"]'); tb.hidden = !isMgr();
-  $("tabs").style.gridTemplateColumns = `repeat(${isMgr() ? 5 : 4},minmax(0,1fr))`;
+  $("tabs").style.gridTemplateColumns = "repeat(5,minmax(0,1fr))"; $("pteam").hidden = !isMgr();
   go(location.hash.slice(1) || "heute");
   if (!P().prod) openFlow(false);
   setInterval(checkRem, 30000); setTimeout(checkRem, 2000);
