@@ -248,6 +248,10 @@ input,textarea,select{width:100%;font-size:16px;border:1px solid var(--line);bor
 .typ .l{color:#c5d6f7;font-size:14px;font-weight:600}.typ h2{font-size:30px;margin-top:6px;color:#fff}.typ p{margin:10px 0 0;color:#e3ecfd}
 .sumr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}.sumr:first-child{border-top:0}.sumr span{color:var(--mute);font-size:14px}
 @media (min-width:980px){.flow{left:0;padding-left:var(--side)}body:has(#main[hidden]) .flow{padding-left:16px}}
+/* iOS: Datums- und Zeitfelder nicht über den Rand */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;display:block;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+.two>*{min-width:0}
 
 </style>
 </head>
