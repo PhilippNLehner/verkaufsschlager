@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verkaufsschlager Coach</title>
+<meta name="theme-color" content="#0a3d99">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiVmVya2F1ZnNzY2hsYWdlciBDb2FjaCIsInNob3J0X25hbWUiOiJWZXJrYXVmc3NjaGxhZ2VyIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2YyZjNmNyIsInRoZW1lX2NvbG9yIjoiIzBhM2Q5OSIsInN0YXJ0X3VybCI6Ii4iLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFnQUFBQUlBQ0FJQUFBQjdHa090QUFBU3BrbEVRVlI0WHUzZFdaTmtSM2tHNEM2aUk2YXovNE4vZ3BHc0JVbWpmUWN0M3NJM3ZyQWR0Z0Vic0JFZ0JOck5McUVGU1phUmhRM2VkK01Oa0NNY29IM2ZKWDdNbkw1MHpJdzAybVo2dXF0T25aT1o3L05jejNSbG5qcDEzdnkrck94ZUhQaUZxellBeVBPaHZDa0RjSmdBQUFnbEFBQkNiVzVzTEVLbkRwQk5CUUFRU2dBQWhCSUFBS0hzQVFDRTJyUUhESkJKQ3dnZ2xBQUFDR1VQQUNDVUNnQWdsQUFBQ0tVRkJCQktCUUFReWprQWdGQXFBSUJROWdBQVFxa0FBRUlKQUlCUUFnQWdsRDBBZ0ZBcUFJQlF6Z0VBaEZJQkFJU3lCd0FRU2dVQUVFb0FBSVRTQWdJSXBRSUFDQ1VBQUVJNUJ3QVF5aDRBUUNndElJQlFBZ0FnbEFBQUNHVVBBQ0NVQ2dBZ2xBQUFDQ1VBQUVKdGJpd1dvVk1IeUtZQ0FBZ2xBQUJDK1Jvb1FDZ1ZBRUFvQVFBUVNnQUFoTElIQUJES0g0UUJDS1VGQkJCS0FBQ0VzZ2NBRUVvRkFCQktBQUNFMGdJQ0NLVUNBQWpsSEFCQUtCVUFRQ2g3QUFDaFZBQUFvUVFBUUNnQkFCREtIZ0JBS0JVQVFDam5BQUJDcVFBQVF0a0RBQWlsQWdBSUpRQUFRbWtCQVlSU0FRQ0VFZ0FBb1FRQVFLak5qY1VpZE9vQTJWUUFBS0VFQUVBb0FRQVF5amtBZ0ZBcUFJQlFBZ0FnbEFBQUNPVWNBRUFvRlFCQUtBRUFFTXJYUUFGQ3FRQUFRZ2tBZ0ZBQ0FDQ1VQUUNBVUpzYi9od0FRQ1F0SUlCUUFnQWdsRDBBZ0ZBcUFJQlFBZ0FnbEJZUVFDZ1ZBRUFvNXdBQVFxa0FBRUxaQXdBSXBRSUFDQ1VBQUVJSkFJQlE5Z0FBUXFrQUFFSUpBSUJRRG9JQmhMSUhBQkJLQ3dnZ2xBQUFDS1VGQkJCS0JRQVFTZ0FBaEJJQUFLRTJOeGFMMEtrRFpGTUJBSVFTQUFDaEJBQkFLT2NBQUVLcEFBQkNDUUNBVUFJQUlKUnpBQUNoVkFBQW9RUUFRQ2hmQXdVSXBRSUFDQ1VBQUVJSkFJQlE5Z0FBUW0xdStITUFBSkcwZ0FCQ0NRQ0FVUFlBQUVLcEFBQkNDUUNBVUFLQWQrejgvQUdYbzN2ZVpZNnhCOEJoT3orLy8rMEw0WHZCL1R1YUFWc2YvbHovVTJWWGl3Ty9lSjFMbE94ZGovNjNlQzUwek52TnV6a0lsbXZueldPci92ZFNBeVE1R2dsYnA2Z0dFaTBPS0FQejdMeDUzKzZUM2pybDgzbFhwWC9lZDk1bjB4V0pjdEpIQU1tTzNoN2lQNGNLSU1WK0gvMmVBcDF4QS9CQktvRCs3ZmVURDRlL0dLWWFDTEE0OEdIZDNtN3R2UG1kVmVhMmRjb1hWdm52MU1PZHdIR3BBUHEwNGdjZTN1M283V1JCMEI4VlFHL0dmZlQ3ekhmQUxjR0pPQWZRajUwM1ZtcjRISjh6QWJ6WFc5WEFxZHFEUFZnYzBPZHQzODRiOTY1dkVsdW5YcisrSDg2NnVUZlloVDJBaHEzMXN3MG5kZXdPdEVwb2xBcWdTUk0vK24yOEcrVStZWGQrRzJoamR0NjRaNDRSMndyZzVJN216ZGFwWHp6NVA2VU9pd09uNlBDMllhWkgvMXQ4cXB2amh1R2s3QUUwWU41UE1pemg2RTFyM1ZBNUZVRFZxbnIwK3pBM3hKM0RYbXh1TExSM2E3VHordDNWRGN1dHdsTGVxZ1orNllhbC9qZHJ0RGhneDZZeU5UNzYzK1l6M0FTM0VIdGtENkFpTlg5dVlSUkhiM0lyaVVxb0FLclEwS1BmUjdkeTdpWDJ6am1BbWUyOGZ0Zk1JOWczbTBhTTQrMXE0RXZqL0RqMlR3dG9OZzArK21GOFJ6OElXMkpnRGgrYTQwVnBtTnlxbVhlSGZSRUFzN0hrZ2FOOEZ1YmlIQUQ3dHZQNlhWdW5mWG5mLzQwMTIzbnQyMnQraGJWeHhHUW1Lb0E1ZVl5Q1Q4R01CQURMYUhpeDJTbnZDRXZ3TmRDWmJaMTI0ODVyZDg0OGlDWDVQaWlyMmpydHhnMDMwbnhVQUN5cDJkenFrUGVDNVFpQStSMVpCRUVjZC83c05wWHhMRzNudFR1TDlKcmIwR29MVWV0bmZ2WUFxbEJPdTJsNDdZNHFockp2bGhBc281eDJrd2lZblJZUUsyazJ0enJoK3JPS1RRdTRTcFRUYnhwZWJiTUlVQU93VCtYMG05dzJOVkFCc0twV2M2dDlyandyc2dkUWtYTDZ6Y09yMzZwb1FQdWdDbUN2eXVrMzYvNVhRZ1hBQ0pyTnJZYTU1cXhPQU5UbHlPSUl1dVVPcjRvQVlCd1dwRk55dFJtRlBZRHFsTk52R1Y3OVpuWEQyaE03QWV5bW5INkw3bjlWVkFDTXB0bmNhb3pyekZpY0E2aFJPZU9XNFpVMml3QTFBQ2RRenJqRjdWRWJMU0RHSlFFNEVmZEdkYlNBS2xYT3VMWFNrZTFxZU9VYkxRNjdJWTFlNFVidjUrNEpBSUJRQW9DUk5icEViWUpyeTdqc0FkU3JuSEhiOE1yWDZ4M2ZiblI3ZVVjNTR6YmYvcXlUQ29EeE5adGJWWE5WR1owQXFOcVJwUk0wekQxY00rY0FXSXZobGErWE02WFhhSWFYRzIwRzZ2MVV6UjVBN2NxWnR3OHZmNjMyVVI2Zm5ZQjA1Y3piSlVETnRJQllsMlp6cXpxdUpHc2lBQnB3WkJrRmpYSGYxazhMaURVYVh2NWFPZk5QMXZnQ0FZYVh2OXJzTFBVQWE2Y0NhSVBIS0cxeHh6WkJBTEJlTFM5ZzUrZnFzVllDb0JtV1ZMVEN2ZHFLelkyRlBoM3JOYno4MWZLUnI2ejNOWG8wdk5Uc1JmTlVhWVFLb0NVZW85VFBYZG9RQWNBVUdsN016c1FWWXdJQ29ER1dWOVRNL2RrVzV3Q1l5UERTVjhwSDJ2MUsrNlNHbDlvOVBHRlBzU1VxZ1BaNGpGSW5kMlp6QkFEVGFYbGhPeDFYaWNrSWdDWlphbEViOTJTTDdBRXdNVDNpWG5sbjIrTVB3akNwNGFYYnkxbU4vbm1ES1F3dk52dWJYejMvRzZRRjFDcVBVZXJoYm15VUZoQlRHMTY4dlp6VjdCODRYS2ZoeFhiL2lLYjFmNU5VQUEzekdLVUc3c04yQ1FCbTBQSlNkMTFjRTZZbkFOcG04Y1c4M0lGTnN3ZkFQSVlYYnl0bmZXT2UxNjdQOE9LdDlRMXFqM1QvRzZZQ2FKN0hLSE54NzdYT09RQm1NN3g0YXpsYkViQXh2TkRzOHQvcXYzRXFnQjU0akRJOWQxMEg3QUV3cCtHRlc4dlozNXh6QkhNYlhyaGw3aUVzemZxL2VTcUFUb1EvUnBtWSs2MFBBb0NadGJ3RVhsWHkzS21CQU9pSFJSblRjS2Qxd3g0QTh4dGV1S1djL2EzNXh6R3Q0WVdicDMzQkVlbitkMElGMEpYQXh5Z1RjNC8xeERrQXFqQzhjSE01SjZnSUdKNXZkdmx2OWQ4UkxhRGVsSFB1R0o2L3FjMVplYlRVcnB4eng0YTNxU05hUU5TaTJkemF0NXlaVWprQjBLRWp5elFZbWZ1cVB3SUFJTlJpNjJ5cnhUNE56OS9ZNHNUS09YZTJPT3k5ODc1UUR4VUFRQ2dCUUYwYVhTRHZVZCt6b3puT0FYU3JITHh6ZUs3SkxwRHZHZGFtSEx6VG05SWw1d0NvenZEY2plWGd0NnNiMXNxRzU3Njg4cytZaXlNYWZkSUM2bG1YajFFbTVpN3FtQUNnUmkwdmxvK3Z2eG5SQVMyZ3pwV0RkdzNQZmFuTlNXbzd6Szhjdk11ZVRNZFVBRlNxMmR3NmpwN21RazhFUVArT0xPSmczOXc1M1JNQTFLdVBoWE1mczZCTDlnQWlsSU4zRDgvZDBPWlU3UVRNb3h5OFcvZS9ldzZDVWJYaHVSdkt1WGRYUGNSZERjODJtcnNlL2hHMGdGSTAvUmhsWXU2V0VBS0Eyclc3aUc1MzVJU3dCeENrbkh2UDhPd1gyNXl3bllEcGxIUHYwUUFLb1FLZ0FTM21Wb3RqSm8wQXlISmtjUWNuNUE2SklnQm9RMXNMNnJaR1N5eDdBSEhLdWZjT3oxN2Y1clR0Qkt4WE9mZGUzZjhvemdIUWpPSFo2OHQ1OTlZLzNPR1pSdlBWd3orT0ZsQ2lKaDZqVE14ZEVVZ0xpTGJvQXEyUGF4dEhCVUJMaG1lK1VQbHc2eDhoSENNQVFwWHp2aE02YzQ3SC9aQkpBTkNZbXBmWU5ZOE5Qc2dlUUs1eTNuM0RNNTl2Yy82NjFXTXE1OTNuQzBDWlZBQzBwODdjcW5OVXNBdm5BS0tWOCs4Ym5tNnpDRkFEaktTY2Y1K0xHVXNGUUpOcXk2M2F4Z043WVE4Z1hUbi8vdUhwejdWNUZWUUJxeXJuMzYvN24wd0ZRS3ZxeWExNlJnTDdJZ0E0dWd3a2p2Y2RBVUREYWxoNjF6QUdXSTQ5QUE0cjV6OHdQSDFkbTlmQ1RzQXl5dmtQNlA2akFxQnQ4K2JXdks4T0szSU9nTGVVQ3g0WW5tcXpDRkFEN0ZPNTRBRVhqWTBOTFNEYU56eDFYYm5nVDZlZngvRFVaNmQvMFpISVRBN1RBdUlkc3p4R21aaDNtV01FQUQyWWZqRSsvU3ZDNkFRQTcyRjUyRGZ2TCsvbWE2QjBZbmpxcytXQ0I2ZVp6UERVSDAvelFtdWcrODg3VkFDODMyU1BVU2JtbmVWOUJBRDltR1poUHMycndBU2NBK0E0eW9VUERrKzIyZVhRNFRpQmN1R0RMZzd2WXcrQXpraUFFM0ZsMEFLaWE4T1RmN1RXK2EzNzU4T1U3QUZ3Zk9YQ1AzTnB1dUhkNUxnRUFMMVozeUo5ZlQ4WlptRVBnQk1xRjM1M2VQSXpiVjRnL2U1M2xBdS82emMvb3dJZ3hUcHlheDAvRSthbEJjUnVqaXdlYVpoM2tGMW9BZEduNGNuUGxBc2ZHbXR1dzVPZkh1dEhUVTQzakJOeUVJeVRLQmM5TkR6UjV1TXYvdEZYTG5ySVJXQVhXa0IwYTZ6Y0d1dm5RRzBFQUNkM2VDRkphN3hybkpROUFIbzJQUEhwY3RHZnJ6TEQ0WWxQcmZMZlp4WGZBdU5rVkFEc3lZcVBVU2JtL1dJdkJBQ2RXMlVKdjhyL2hmb0pBUGJLb3JJVjNpbjJ5QjRBL1J1ZStGUzU2T0g5em5ONDRnLzMrMStxb2Z2UG5qZ0h3RDZVaXg4ZUhtL3pzUmp6U0N3WFA1d3pXVmFrQlVTRS9lYldmdjg5dEVnTGlQMHBGMzl2ZVB3UDl2ZC9hdEYvRlZBdS9wNWYvTW5lcVFCSXNmZmMydnUvaEtZSkFQYnR5REtUNm5oZjJDOEJBQkJxc1hXUjFSekxHQjcvNURML2JXN2w0ci9ZZlFpOXpncytTQVVBRU1vNUFMSU1qMyt5WEhMQ0ltQjRyTW15NXJEK3YrTEUrRlFBTEdtWHh5Z1Q4MTZ3SE9jQWlETTg5c2x5eVY5K2NOckRZNTlvOWxwWS83TU1GUURMTys1amxJbDVGMWlhQUNEUkJ4ZjdMUy8vWVVrQ2dKVllmczdMOVdjVjlnQUlOVHoyaVhMSjk0OU9mbmpzNDgxZUJkMS9scWNDWUZYSEhxTk16SlZuUmM0QmtHdDQ3T1BsMHU4UGp6YTcvTGY2WnpWYVFJeWdYUHFENGRIZkgrRUh6YURWaDJpNTlBZE9mN0VpTFNDaU5adGJNQUlCd0RpT0xFaVppS3ZOS0FRQVFLakYxaVVXYm94bWVQVDNSdnRabkVDNTlLOWNHMGFoQWdBSUpRQVlrOFhwdXJuQ2pFZ0FBSVJhYk9rbk1yYmhaNzg3OW8va3NITFpYN3NRakVnRkFCQktBREErQzlWMWNGVVpuUUFBQ09WM0FVRXJXdjIxUlZSTEJjQmFsTXYrWmkwL041WHJ5VG9JQUlCUWk2MUxyZFJZbCtGbnY3T3VINTJrWFBhM1NkTmxPdjRnREZSUDg1LzEwQUppamNybGxxNnJjZzFaSHdFQUVHcXhwYjNJbWcwLy9lMDF2MEszeXVWLzErM2NxSUFLQUNDVUFHRHRMR09YNDdxeGJnSUFJTlJpNnpKTlJxWXcvUFMzcG5pWlhwVEwvNzZYcVZBdjV3Q2dTcjc3ei9wcEFUR1Jjb1VsN1Y2NVZrekRid09GQ2xuL013VVZBTk1wVi96RGRDL1dMRmVKeVFnQWdGQUNnRWxaM3U3TzlXRks5Z0NnS3JyL1RFY0Z3TlRLRmY4NDlVczJ3cFZoWXM0QlFEV3MvcG1XQ29BWmxDc1ZBZS9ubWpBOWV3QlFDZXQvcHJicHBvTWErQ1F5UFMwZzVyRjk1VC9OODhKVmNqV1loUUFBQ0xVb1YxaUlNWnRELy9lYnM3MTJOYmF2L09kcXhrSVdGUUJBS0FIQW5DeCtYUUZtdExteDhPMERtSThQSVBOUkFUQ3o3WS8reTh3am1FL3kzS21CQUFBSUpRQ1lYK1pDT0hQV1ZNV3Znb0M1Mkg1alppb0FxckQ5MFgrdFloeFRTWnN2ZFJJQUFLRUVBTFhJV1JUbnpKVEtPUWNBay9QZGYrcWdBcUFpMngvN3Q0cEdzeDRKYzZRVkFnQWdsQUNnTG4wdmtQdWVIYzF4RGdDbTVMdi9WRVFGUUhXMlAvYnYxWTFwREwzT2kzWUpBSUJRV2tBd0dmMGY2cklvblpiYnRPN1EvLzVHNjFONHQrMnJmdGpUZE9pREZoQkFLQUZBcFhwYU12YzBGM3BpRHdBbW9QdFBqVlFBMUd2N3F2K29kM0I3MXNjczZKSUFBQWdsQUtoYTY4dm4xc2RQMyt3QndGcnAvbE92UmVtaXpVcmZEajN5NnkxT2NQdnEvMnh4Mk9UUUFnSUl0U2hYV2FUUWdFT1AvRm9EbzN5WDdhdi9xNjBCRTBnRkFCQktBTkNHdGhiVWJZMldXQUlBSU5TaVhLVlRTVE1PUGZLcjlZOTErK3Ivcm4rUXNMR2hBZ0JJcFFWRVMrcGZYTmMvUWpobTAwRkZHSk9UdjdSalVmUXJhYzJobi94S25VUGV2dVovNmh3WUhKY1dFRUFvQVVCNzZseG8xemtxMklVQUFBamwxMEhEV096LzBoZ1ZBRTNhdnVaSFZZMjd0dkhBWGdnQVdsWFBNN2Vla2NDK2JHNHMxSzJ3R2g4aTJxUUNvR0hiMS81NDl0SFhNQVpZamdDZ2JmTStmK2Q5ZFZpUkFLQjVjejJGNTNwZEdNdWlYRE4vRVEyck8vVGphMWIvSVh1M2ZlMVA5djZQb1U0cUFEb3g1Uk41eXRlQzlSRUE5R09hNS9JMHJ3SVQwQUtpUTJ0cUIzbjAwNWxGMGNxa1I0ZCtkUFc0MDlyKzVVZkcvWUV3T3dGQXowYUpBWTkrZWlVQWlMQkVFbmp1MHowQlFKYVRKb0huUGprVzVWcWRUWUJFdmdZS0VFb0FBSVR5RjhFQVFtMzZNM1lBbWJTQUFFSUpBSUJROWdBQVFxa0FBRUlKQUlCUUFnQWdsRDBBZ0ZBcUFJQlFEb0lCaEZJQkFJU3lCd0FRU2dVQUVFb0FBSVRTQWdJSXBRSUFDQ1VBQUVJNUJ3QVF5aDRBUUNndElJQlFBZ0FnbEFBQUNHVVBBQ0NVQ2dBZ2xBQUFDTFc1c1ZpRVRoMGdtd29BSUpRQUFBZ2xBQUJDK1Jvb1FDZ1ZBRUFvQVFBUVNnQUFoSElPQUNDVUNnQWdsQUFBQ0NVQUFFSTVCd0FRU2dVQUVFb0FBSVRTQWdJSXBRSUFDTFc1NGUvQkFFUlNBUUNFc2djQUVFb0ZBQkJLQUFDRUVnQUFvZXdCQUlSU0FRQ0VjZzRBSUpRS0FDQ1VQUUNBVUNvQWdGQUNBQ0NVRmhCQUtCVUFRQ2dCQUJES09RQ0FVUFlBQUVKcEFRR0VFZ0FBb1FRQVFDaDdBQUNoVkFBQW9RUUFRS2pOamNVaWRPb0EyVlFBQUtFRUFFQW9BUUFReXRkQUFVS3BBQUJDQ1FDQVVBSUFJSlE5QUlCUS9pQU1RQ2d0SUlCUUFnQWdsRDBBZ0ZBcUFJQlFBZ0FnbEJZUVFDZ1ZBRUFvNXdBQVFxa0FBRUxaQXdBSXBRSUFDQ1VBQUVJSkFJQlE5Z0FBUXFrQUFFSTVCd0FRU2dVQUVNb2VBRUFvRlFCQUtBRUFFRW9MQ0NDVUNnQWdsQUFBQ09VY0FFQW9ld0FBb2JTQUFFSUpBSUJRQWdBZ2xEMEFnRkFxQUlCUUFnQWcxT1ppc1FpZE9rQzIvd2VuZFEwZHh1bkVoUUFBQUFCSlJVNUVya0pnZ2c9PSIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9wbmcifV19">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNzFkNGEiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzBhM2Q5OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhNWJkMyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTE1MCAxNTAgTDI1NiAzNzIgTDM2MiAxNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAASpklEQVR4Xu3dWZNkR3kG4C6iI6az/4N/gpGsBUmjfQct3sI3vrAdtgEbsBEgBNrNLqEFSZaRhQ3ed+MNkCMcoH3fJX7MnL50zIw02mZ6uqtOnZOZ7/Ncz3Rlnjp13vy+rOxeHPiFqzYAyPOhvCkDcJgAAAglAABCbW5sLEKnDpBNBQAQSgAAhBIAAKHsAQCE2rQHDJBJCwgglAAACGUPACCUCgAglAAACKUFBBBKBQAQyjkAgFAqAIBQ9gAAQqkAAEIJAIBQAgAglD0AgFAqAIBQzgEAhFIBAISyBwAQSgUAEEoAAITSAgIIpQIACCUAAEI5BwAQyh4AQCgtIIBQAgAglAAACGUPACCUCgAglAAACCUAAEJtbiwWoVMHyKYCAAglAABC+RooQCgVAEAoAQAQSgAAhLIHABDKH4QBCKUFBBBKAACEsgcAEEoFABBKAACE0gICCKUCAAjlHABAKBUAQCh7AAChVAAAoQQAQCgBABDKHgBAKBUAQCjnAABCqQAAQtkDAAilAgAIJQAAQmkBAYRSAQCEEgAAoQQAQKjNjcUidOoA2VQAAKEEAEAoAQAQyjkAgFAqAIBQAgAglAAACOUcAEAoFQBAKAEAEMrXQAFCqQAAQgkAgFACACCUPQCAUJsb/hwAQCQtIIBQAgAglD0AgFAqAIBQAgAglBYQQCgVAEAo5wAAQqkAAELZAwAIpQIACCUAAEIJAIBQ9gAAQqkAAEIJAIBQDoIBhLIHABBKCwgglAAACKUFBBBKBQAQSgAAhBIAAKE2NxaL0KkDZFMBAIQSAAChBABAKOcAAEKpAABCCQCAUAIAIJRzAAChVAAAoQQAQChfAwUIpQIACCUAAEIJAIBQ9gAAQm1u+HMAAJG0gABCCQCAUPYAAEKpAABCCQCAUAKAd+z8/AGXo3veZY6xB8BhOz+//+0L4XvB/TuaAVsf/lz/U2VXiwO/eJ1LlOxdj/63eC50zNvNuzkIlmvnzWOr/vdSAyQ5Gglbp6gGEi0OKAPz7Lx53+6T3jrl83lXpX/ed95n0xWJctJHAMmO3h7iP4cKIMV+H/2eAp1xA/BBKoD+7feTD4e/GKYaCLA48GHd3m7tvPmdVea2dcoXVvnv1MOdwHGpAPq04gce3u3o7WRB0B8VQG/GffT7zHfALcGJOAfQj503Vmr4HJ8zAbzXW9XAqdqDPVgc0Odt384b965vElunXr++H866uTfYhT2Ahq31sw0ndewOtEpolAqgSRM/+n28G+U+YXd+G2hjdt64Z44R2wrg5I7mzdapXzz5P6UOiwOn6PC2YaZH/1t8qpvjhuGk7AE0YN5PMizh6E1r3VA5FUDVqnr0+zA3xJ3DXmxuLLR3a7Tz+t3VDcutwlLeqgZ+6Yal/jdrtDhgx6YyNT763+Yz3AS3EHtkD6AiNX9uYRRHb3IriUqoAKrQ0KPfR7dy7iX2zjmAme28ftfMI9g3m0aM4+1q4Evj/Dj2TwtoNg0++mF8Rz8IW2JgDh+a40VpmNyqmXeHfREAs7HkgaN8FubiHAD7tvP6XVunfXnf/40123nt22t+hbVxxGQmKoA5eYyCT8GMBADLaHix2SnvCEvwNdCZbZ12485rd848iCX5Piir2jrtxg030nxUACyp2dzqkPeC5QiA+R1ZBEEcd/7sNpXxLG3ntTuL9Jrb0GoLUetnfvYAqlBOu2l47Y4qhrJvlhAso5x2kwiYnRYQK2k2tzrh+rOKTQu4SpTTbxpebbMIUAOwT+X0m9w2NVABsKpWc6t9rjwrsgdQkXL6zcOr36poQPugCmCvyuk36/5XQgXACJrNrYa55qxOANTlyOIIuuUOr4oAYBwWpFNytRmFPYDqlNNvGV79ZnXD2hM7AeymnH6L7n9VVACMptncaozrzFicA6hROeOW4ZU2iwA1ACdQzrjF7VEbLSDGJQE4EfdGdbSAKlXOuLXSke1qeOUbLQ67IY1e4Ubv5+4JAIBQAoCRNbpEbYJry7jsAdSrnHHb8MrX6x3fbnR7eUc54zbf/qyTCoDxNZtbVXNVGZ0AqNqRpRM0zD1cM+cAWIvhla+XM6XXaIaXG20G6v1UzR5A7cqZtw8vf632UR6fnYB05czbJUDNtIBYl2ZzqzquJGsiABpwZBkFjXHf1k8LiDUaXv5aOfNP1vgCAYaXv9rsLPUAa6cCaIPHKG1xxzZBALBeLS9g5+fqsVYCoBmWVLTCvdqKzY2FPh3rNbz81fKRr6z3NXo0vNTsRfNUaYQKoCUeo9TPXdoQAcAUGl7MzsQVYwICoDGWV9TM/dkW5wCYyPDSV8pH2v1K+6SGl9o9PGFPsSUqgPZ4jFInd2ZzBADTaXlhOx1XickIgCZZalEb92SL7AEwMT3iXnln2+MPwjCp4aXby1mN/nmDKQwvNvubXz3/G6QF1CqPUerhbmyUFhBTG168vZzV7B84XKfhxXb/iKb1f5NUAA3zGKUG7sN2CQBm0PJSd11cE6YnANpm8cW83IFNswfAPIYXbytnfWOe167P8OKt9Q1qj3T/G6YCaJ7HKHNx77XOOQBmM7x4azlbEbAxvNDs8t/qv3EqgB54jDI9d10H7AEwp+GFW8vZ35xzBHMbXrhl7iEszfq/eSqAToQ/RpmY+60PAoCZtbwEXlXy3KmBAOiHRRnTcKd1wx4A8xteuKWc/a35xzGt4YWbp33BEen+d0IF0JXAxygTc4/1xDkAqjC8cHM5J6gIGJ5vdvlv9d8RLaDelHPuGJ6/qc1ZebTUrpxzx4a3qSNaQNSi2dzat5yZUjkB0KEjyzQYmfuqPwIAINRi62yrxT4Nz9/Y4sTKOXe2OOy9875QDxUAQCgBQF0aXSDvUd+zoznOAXSrHLxzeK7JLpDvGdamHLzTm9Il5wCozvDcjeXgt6sb1sqG57688s+YiyMafdIC6lmXj1Em5i7qmACgRi0vlo+vvxnRAS2gzpWDdw3PfanNSWo7zK8cvMueTMdUAFSq2dw6jp7mQk8EQP+OLOJg39w53RMA1KuPhXMfs6BL9gAilIN3D8/d0OZU7QTMoxy8W/e/ew6CUbXhuRvKuXdXPcRdDc82mrse/hG0gFI0/RhlYu6WEAKA2rW7iG535ISwBxCknHvP8OwX25ywnYDplHPv0QAKoQKgAS3mVotjJo0AyHJkcQcn5A6JIgBoQ1sL6rZGSyx7AHHKufcOz17f5rTtBKxXOfde3f8ozgHQjOHZ68t599Y/3OGZRvPVwz+OFlCiJh6jTMxdEUgLiLboAq2PaxtHBUBLhme+UPlw6x8hHCMAQpXzvhM6c47H/ZBJANCYmpfYNY8NPsgeQK5y3n3DM59vc/661WMq593nC0CZVAC0p87cqnNUsAvnAKKV8+8bnm6zCFADjKScf5+LGUsFQJNqy63axgN7YQ8gXTn//uHpz7V5FVQBqyrn36/7n0wFQKvqya16RgL7IgA4ugwkjvcdAUDDalh61zAGWI49AA4r5z8wPH1dm9fCTsAyyvkP6P6jAqBt8+bWvK8OK3IOgLeUCx4YnmqzCFAD7FO54AEXjY0NLSDaNzx1XbngT6efx/DUZ6d/0ZHITA7TAuIdszxGmZh3mWMEAD2YfjE+/SvC6AQA72F52DfvL+/ma6B0Ynjqs+WCB6eZzPDUH0/zQmug+887VAC832SPUSbmneV9BAD9mGZhPs2rwAScA+A4yoUPDk+22eXQ4TiBcuGDLg7vYw+AzkiAE3Fl0AKia8OTf7TW+a3758OU7AFwfOXCP3NpuuHd5LgEAL1Z3yJ9fT8ZZmEPgBMqF353ePIzbV4g/e53lAu/6zc/owIgxTpyax0/E+alBcRujiweaZh3kF1oAdGn4cnPlAsfGmtuw5OfHutHTU43jBNyEIyTKBc9NDzR5uMv/tFXLnrIRWAXWkB0a6zcGuvnQG0EACd3eCFJa7xrnJQ9AHo2PPHpctGfrzLD4YlPrfLfZxXfAuNkVADsyYqPUSbm/WIvBACdW2UJv8r/hfoJAPbKorIV3in2yB4A/Rue+FS56OH9znN44g/3+1+qofvPnjgHwD6Uix8eHm/zsRjzSCwXP5wzWVakBUSE/ebWfv89tEgLiP0pF39vePwP9vd/atF/FVAu/p5f/MneqQBIsffc2vu/hKYJAPbtyDKT6nhf2C8BABBqsXWR1RzLGB7/5DL/bW7l4r/YfQi9zgs+SAUAEMo5ALIMj3+yXHLCImB4rMmy5rD+v+LE+FQALGmXxygT816wHOcAiDM89slyyV9+cNrDY59o9lpY/7MMFQDLO+5jlIl5F1iaACDRBxf7LS//YUkCgJVYfs7L9WcV9gAINTz2iXLJ949Ofnjs481eBd1/lqcCYFXHHqNMzJVnRc4BkGt47OPl0u8Pjza7/Lf6ZzVaQIygXPqD4dHfH+EHzaDVh2i59AdOf7EiLSCiNZtbMAIBwDiOLEiZiKvNKAQAQKjF1iUWboxmePT3RvtZnEC59K9cG0ahAgAIJQAYk8XpurnCjEgAAIRabOknMrbhZ7879o/ksHLZX7sQjEgFABBKADA+C9V1cFUZnQAACOV3AUErWv21RVRLBcBalMv+Zi0/N5XryToIAIBQi61LrdRYl+Fnv7OuH52kXPa3SdNlOv4gDFRP85/10AJijcrllq6rcg1ZHwEAEGqxpb3Img0//e01v0K3yuV/1+3cqIAKACCUAGDtLGOX47qxbgIAINRi6zJNRqYw/PS3pniZXpTL/76XqVAv5wCgSr77z/ppATGRcoUl7V65VkzDbwOFCln/MwUVANMpV/zDdC/WLFeJyQgAgFACgElZ3u7O9WFK9gCgKrr/TEcFwNTKFf849Us2wpVhYs4BQDWs/pmWCoAZlCsVAe/nmjA9ewBQCet/prbppoMa+CQyPS0g5rF95T/N88JVcjWYhQAACLUoV1iIMZtD//ebs712Nbav/OdqxkIWFQBAKAHAnCx+XQFmtLmx8O0DmI8PIPNRATCz7Y/+y8wjmE/y3KmBAAAIJQCYX+ZCOHPWVMWvgoC52H5jZioAqrD90X+tYhxTSZsvdRIAAKEEALXIWRTnzJTKOQcAk/Pdf+qgAqAi2x/7t4pGsx4Jc6QVAgAglACgLn0vkPueHc1xDgCm5Lv/VEQFQHW2P/bv1Y1pDL3Oi3YJAIBQWkAwGf0f6rIonZbbtO7Q//5G61N4t+2rftjTdOiDFhBAKAFApXpaMvc0F3piDwAmoPtPjVQA1Gv7qv+od3B71scs6JIAAAglAKha68vn1sdP3+wBwFrp/lOvRemizUrfDj3y6y1OcPvq/2xx2OTQAgIItShXWaTQgEOP/FoDo3yX7av/q60BE0gFABBKANCGthbUbY2WWAIAINSiXKVTSTMOPfKr9Y91++r/rn+QsLGhAgBIpQVES+pfXNc/Qjhm00FFGJOTv7RjUfQrac2hn/xKnUPevuZ/6hwYHJcWEEAoAUB76lxo1zkq2IUAAAjl10HDWOz/0hgVAE3avuZHVY27tvHAXggAWlXPM7eekcC+bG4s1K2wGh8i2qQCoGHb1/549tHXMAZYjgCgbfM+f+d9dViRAKB5cz2F53pdGMuiXDN/EQ2rO/Tja1b/IXu3fe1P9v6PoU4qADox5RN5yteC9REA9GOa5/I0rwIT0AKiQ2tqB3n005lF0cqkR4d+dPW409r+5UfG/YEwOwFAz0aJAY9+eiUAiLBEEnju0z0BQJaTJoHnPjkW5VqdTYBEvgYKEEoAAITyF8EAQm36M3YAmbSAAEIJAIBQ9gAAQqkAAEIJAIBQAgAglD0AgFAqAIBQDoIBhFIBAISyBwAQSgUAEEoAAITSAgIIpQIACCUAAEI5BwAQyh4AQCgtIIBQAgAglAAACGUPACCUCgAglAAACLW5sViETh0gmwoAIJQAAAglAABC+RooQCgVAEAoAQAQSgAAhHIOACCUCgAglAAACCUAAEI5BwAQSgUAEEoAAITSAgIIpQIACLW54e/BAERSAQCEsgcAEEoFABBKAACEEgAAoewBAIRSAQCEcg4AIJQKACCUPQCAUCoAgFACACCUFhBAKBUAQCgBABDKOQCAUPYAAEJpAQGEEgAAoQQAQCh7AAChVAAAoQQAQKjNjcUidOoA2VQAAKEEAEAoAQAQytdAAUKpAABCCQCAUAIAIJQ9AIBQ/iAMQCgtIIBQAgAglD0AgFAqAIBQAgAglBYQQCgVAEAo5wAAQqkAAELZAwAIpQIACCUAAEIJAIBQ9gAAQqkAAEI5BwAQSgUAEMoeAEAoFQBAKAEAEEoLCCCUCgAglAAACOUcAEAoewAAobSAAEIJAIBQAgAglD0AgFAqAIBQAgAg1OZisQidOkC2/wendQ0dxunEhQAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Verkaufsschlager">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Verkaufsschlager Coach – Apple-klar, Salesforce-Blau, Banking-Karte */
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#0b1220,#f5f5f7);--mute:light-dark(#667085,#98989f);--line:light-dark(#e6e8ee,#2c2c2e);--blue:light-dark(#0a5bd3,#4a92ff);--soft:light-dark(#eaf1fe,#0f2142);--good:light-dark(#0f8a4f,#34c77b);--bad:light-dark(#c4320a,#ff7a59);--warm:light-dark(#fff4e5,#2b2111);--sh:light-dark(0 1px 2px rgba(16,24,40,.05),0 0 0 transparent);--side:232px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h2{font-size:24px}h3{font-size:19px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding:0 16px 104px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:var(--sh),0 8px 24px light-dark(rgba(16,24,40,.06),transparent)}
+.mute{color:var(--mute)}.sm{font-size:13px}.lbl{font-size:13px;font-weight:600;color:var(--mute)}
+.btn{min-height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--blue);padding:10px 16px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--blue);color:#fff}.btn.full{width:100%}.btn.ghost{background:none}.btn.red{background:none;color:var(--bad)}.btn:disabled{opacity:.5}
+input,textarea,select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f{margin-top:14px}.f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.late{color:var(--bad)!important;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Login */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.gbox{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:28px 22px;box-shadow:0 20px 60px light-dark(rgba(16,24,40,.12),transparent)}
+.gbox h1{font-size:28px;margin-top:14px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#071d4a,#0a5bd3);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px}
+
+/* Kopf */
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-top:max(20px,env(safe-area-inset-top));gap:12px}
+.top h1{font-size:30px;font-weight:800}
+.av{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:17px}
+.banner{margin-top:12px;background:var(--warm);border-radius:14px;padding:8px 8px 8px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.banner .btn{min-height:36px;padding:6px 12px;background:var(--card)}
+.view{display:none}.view.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Heute */
+.hero{background:linear-gradient(135deg,#071d4a 0%,#0a3d99 55%,#0a5bd3 100%);color:#fff;border-radius:24px;padding:22px;margin-top:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.06)}
+.hero .l{font-size:14px;color:#c5d6f7;font-weight:500}
+.hero .big{font-size:clamp(40px,12vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0;white-space:nowrap}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);white-space:nowrap}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;position:relative;z-index:1}
+.hstats div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.hstats b{display:block;font-size:clamp(14px,4.2vw,18px);white-space:nowrap}.hstats span{font-size:12px;color:#c5d6f7}
+.coach{display:flex;gap:12px;align-items:flex-start}
+.cav{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.brief{margin:2px 0 0;white-space:pre-wrap}
+.skel{height:12px;border-radius:6px;background:var(--line);margin:8px 0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;padding:0}
+.chk svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.done .chk{background:var(--good);border-color:var(--good)}.done .chk svg{opacity:1}
+.done .tt{text-decoration:line-through;color:var(--mute)}
+.tt{font-weight:600}.tag{font-size:12px;font-weight:600;color:var(--blue);background:var(--soft);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.qa button{background:var(--card);border:0;border-radius:18px;padding:14px 8px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;box-shadow:var(--sh);color:var(--ink)}
+.qa .ico{stroke:var(--blue);width:24px;height:24px}
+.pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.pbar i{display:block;height:100%;background:var(--good);border-radius:99px}
+
+/* Vertrieb */
+.search{margin-top:16px;position:relative}
+.search input{padding-left:40px;border-radius:14px;border:0;box-shadow:var(--sh)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:light-dark(#e4e6ec,#1c1c1e);border-radius:12px;padding:3px;margin-top:12px}
+.seg button{border:0;background:none;border-radius:9px;min-height:36px;font-size:13px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bar2{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;flex-wrap:wrap}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tog{display:flex;gap:2px}.tog button{border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;min-height:40px}.tog button.on{background:var(--soft);color:var(--blue)}
+.board{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:12px -16px 0;padding:0 16px 8px}
+.col{flex:none;width:min(78vw,280px);scroll-snap-align:start}
+.colh{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;padding:0 4px 4px}
+.colh span{color:var(--mute);font-weight:600;white-space:nowrap}
+.colb{background:light-dark(#e9ebf0,#121214);border-radius:16px;padding:6px;min-height:120px}
+.rec{width:100%;text-align:left;border:0;display:block;background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px;box-shadow:var(--sh),0 4px 14px light-dark(rgba(16,24,40,.05),transparent);color:var(--ink)}
+.colb .rec{margin:6px 0 0}.colb .rec:first-child{margin-top:0}
+.rec .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rec b{font-size:15px}.rec .w{font-weight:700;white-space:nowrap}
+.rec .s{font-size:13px;color:var(--mute);margin-top:2px}
+.flat{padding:0;margin:0;box-shadow:none;background:none}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--blue);white-space:nowrap}
+.st.won{background:light-dark(#e3f5ec,#0d2a1c);color:var(--good)}.st.lost{background:var(--line);color:var(--mute)}
+.ph{font-size:12px;font-weight:700;color:var(--mute);margin:18px 4px 0}
+.empty{text-align:center;padding:32px 16px;color:var(--mute)}
+.ak{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.ak:first-child{border-top:0}
+.ak .ti{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.ak .ti svg{width:17px;height:17px}
+.who{font-size:12px;color:var(--mute)}
+
+/* Coach */
+.chat{display:flex;flex-direction:column;gap:10px;padding:14px 0 150px}
+.m{max-width:86%;padding:11px 15px;border-radius:20px;white-space:pre-wrap}
+.m.c{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:var(--sh)}
+.m.k{align-self:flex-start;background:var(--warm);border-bottom-left-radius:6px}
+.m.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.m .w{display:block;font-size:12px;font-weight:700;opacity:.65;margin-bottom:2px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:500}
+.mode{position:sticky;top:0;z-index:2;background:var(--warm);border-radius:14px;padding:10px 14px;margin-top:12px;display:none;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.mode button{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;white-space:nowrap}
+.inbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));padding:10px 16px;background:linear-gradient(transparent,var(--bg) 30%);display:none;z-index:4}
+.inbar div{max-width:568px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.inbar textarea{flex:1;border-radius:22px;padding:11px 16px;resize:none}
+.send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center}
+.send svg{width:20px;height:20px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lc{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+.lc .e{font-weight:700}.lc .a{margin:6px 0 0;white-space:pre-wrap}
+
+/* Berichte */
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kp div{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.kp b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.hb .tr{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.hb i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.hb b{white-space:nowrap;text-align:right}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:140px;margin-top:14px}
+.days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12px;color:var(--mute)}
+.days i{width:100%;max-width:30px;border-radius:8px;background:var(--blue);min-height:4px}
+.days b{font-size:12px;color:var(--ink)}
+.lbr{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lbr:first-child{border-top:0}.lbr .n{font-weight:800;color:var(--mute)}.lbr.me{background:var(--soft);border-radius:12px;padding:10px;margin:2px -10px}
+.lbr .v{font-weight:700;white-space:nowrap}
+
+/* Team */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.rep .nums{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);grid-column:1/-1}
+.rep .nums b{color:var(--ink)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow select{width:auto;padding:8px 10px;min-height:40px}
+@media (max-width:520px){.mrow{grid-template-columns:1fr}.mrow>span{justify-content:flex-start}}
+.code{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+
+/* Navigation */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:light-dark(rgba(255,255,255,.9),rgba(28,28,30,.9));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs .brand{display:none}
+#tabs{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#tabs button{background:none;border:0;height:64px;font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#tabs button.on{color:var(--blue)}#tabs .ico{width:24px;height:24px}
+
+/* Sheets */
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}#frm{z-index:12}
+.sheet>div{background:var(--bg);width:100%;max-width:600px;max-height:94vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 14px}
+.path{display:flex;overflow-x:auto;gap:3px;margin-top:14px;scrollbar-width:none}
+.path button{flex:1 0 auto;border:0;background:light-dark(#e4e6ec,#2c2c2e);color:var(--mute);font-size:12px;font-weight:700;padding:10px 14px 10px 18px;min-height:40px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);white-space:nowrap}
+.path button:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);border-radius:10px 0 0 10px;padding-left:14px}
+.path button.past{background:light-dark(#c9dbfb,#1d3a6e);color:var(--blue)}.path button.cur{background:var(--blue);color:#fff}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.flds div span{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.flds div b{font-weight:600;overflow-wrap:anywhere}
+.book{background:var(--soft);border-radius:14px;padding:14px;margin-top:14px}.book .lbl{color:var(--blue)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts .btn{padding:10px 6px;font-size:14px}
+.rl h3{font-size:16px;margin:20px 0 0;display:flex;justify-content:space-between;align-items:center}
+.lnk{color:var(--blue);text-decoration:none}
+.callrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.callrow a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;background:var(--soft);color:var(--blue);font-weight:600;text-decoration:none;font-size:15px}
+.cl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border:0;border-top:1px solid var(--line);width:100%;background:none;text-align:left;color:var(--ink)}
+.cl:first-child{border-top:0}.cl .chk{width:24px;height:24px}
+.cl.done .chk{background:var(--good);border-color:var(--good)}.cl.done .chk svg{opacity:1}
+.prep h4{margin:14px 0 4px;font-size:14px}.prep ul{margin:0;padding-left:20px}.prep li{margin:4px 0}
+.mic{width:72px;height:72px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center;margin:16px auto 8px}
+.mic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.mic.on{background:var(--bad);animation:pulse 1s infinite}
+.ap{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ap input{width:22px;height:22px;flex:none;margin-top:2px}
+.step{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step div{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.step b{display:block;font-size:30px;font-weight:800}
+.step .bt{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.step button{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--blue);font-size:20px;font-weight:700}
+.toast{position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:20;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;display:none;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{display:flex;animation:up .25s ease}.toast button{border:0;border-radius:10px;padding:8px 12px;min-height:40px;font-weight:600;background:var(--bg);color:var(--ink)}
+
+/* Laptop und Desktop */
+@media (min-width:980px){
+  body{padding-left:var(--side)}
+  .tabs{top:0;bottom:0;right:auto;width:var(--side);border-top:0;border-right:1px solid var(--line);padding:24px 12px}
+  .tabs .brand{display:block;font-weight:800;font-size:19px;letter-spacing:-.02em;padding:4px 14px 20px}
+  #tabs{display:flex!important;flex-direction:column;gap:4px;max-width:none}
+  #tabs button{flex-direction:row;justify-content:flex-start;height:46px;padding:0 14px;border-radius:12px;font-size:15px;gap:12px}
+  #tabs button.on{background:var(--soft)}
+  .app{max-width:1200px;padding:0 36px 56px}
+  #v-heute.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 22px;align-items:start}
+  .qa{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kp{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  .board{margin:12px 0 0;padding:0 0 8px}
+  .col{width:280px}
+  .inbar{left:var(--side);bottom:0}
+  .inbar div{max-width:760px}
+  .chat{max-width:760px}
+  .sheet{justify-content:flex-end;align-items:stretch}
+  .sheet>div{max-width:560px;max-height:none;height:100%;border-radius:0;animation:side .22s ease}
+  #onb>div{border-radius:24px;height:auto;margin:auto}
+  #onb{justify-content:center;align-items:center}
+  .toast{left:auto;right:24px;max-width:420px}
+  @keyframes side{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+}
+
+/* Einrichtung wie bei Meditations-Apps */
+.flow{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.flt{display:flex;align-items:center;gap:8px;max-width:560px;width:100%;margin:0 auto}
+.flt .btn{width:44px;padding:0;font-size:22px}
+.flbar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.flbar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s ease}
+.flc{flex:1;overflow-y:auto;max-width:560px;width:100%;margin:0 auto;padding:28px 2px 16px}
+.flc>*{animation:flin .35s ease both}
+@keyframes flin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.flc h1{font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:-.03em}
+.flc .sub{color:var(--mute);margin:10px 0 0;font-size:16px}
+.flf{max-width:560px;width:100%;margin:0 auto}.flf .btn{min-height:54px;font-size:17px;border-radius:16px}
+.fos{display:grid;gap:10px;margin-top:22px}
+.fo{text-align:left;border:2px solid transparent;background:var(--card);border-radius:18px;padding:16px 18px;min-height:60px;box-shadow:var(--sh),0 4px 14px light-dark(rgba(16,24,40,.05),transparent);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .15s,background .15s}
+.fo b{display:block;font-size:17px}.fo span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.fo.on{border-color:var(--blue);background:var(--soft)}
+.fo .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.fo.on .dot{background:var(--blue);border-color:var(--blue)}.fo .dot svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}.fo.on .dot svg{opacity:1}
+.flc input[type=text],.flc input[type=number],.flc input[type=time]{margin-top:22px;font-size:20px;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.flc input:focus{border-color:var(--blue);outline:none}
+.bign{font-size:64px;font-weight:800;letter-spacing:-.04em;text-align:center;margin-top:24px;line-height:1}
+.flc input[type=range]{width:100%;margin-top:18px;accent-color:var(--blue);padding:0;border:0;background:none}
+.fl-hero{text-align:center;padding-top:8vh}.fl-hero .logo{margin:0 auto 22px;width:76px;height:76px;border-radius:22px;font-size:34px}
+.build{margin-top:34px;display:grid;gap:16px}
+.build div{display:flex;gap:12px;align-items:center;font-size:16px;opacity:0;animation:bin .4s ease forwards}
+.build .chk{background:var(--good);border-color:var(--good)}.build .chk svg{opacity:1}
+@keyframes bin{to{opacity:1}}
+.typ{background:linear-gradient(135deg,#071d4a 0%,#0a3d99 55%,#0a5bd3 100%);color:#fff;border-radius:24px;padding:24px;margin-top:20px}
+.typ .l{color:#c5d6f7;font-size:14px;font-weight:600}.typ h2{font-size:30px;margin-top:6px;color:#fff}.typ p{margin:10px 0 0;color:#e3ecfd}
+.sumr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}.sumr:first-child{border-top:0}.sumr span{color:var(--mute);font-size:14px}
+@media (min-width:980px){.flow{left:0;padding-left:var(--side)}body:has(#main[hidden]) .flow{padding-left:16px}}
+
+</style>
+</head>
+<body>
+
+<!-- ================= Login ================= -->
+<section class="gate" id="auth" hidden>
+  <div class="gbox">
+    <div class="logo">V</div>
+    <h1>Verkaufsschlager Coach</h1>
+    <p class="mute">CRM und persönlicher Verkaufs-Coach in einem.</p>
+    <div class="seg" id="aseg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px"><button data-m="in" class="on" type="button">Anmelden</button><button data-m="up" type="button">Registrieren</button></div>
+    <form id="af">
+      <div class="f"><label for="a-mail">E-Mail</label><input id="a-mail" type="email" autocomplete="email" required></div>
+      <div class="f" id="a-pwf"><label for="a-pw">Passwort</label><input id="a-pw" type="password" autocomplete="current-password" minlength="8" required></div>
+      <button class="btn pri full" id="ago" style="margin-top:18px">Anmelden</button>
+    </form>
+    <button class="btn ghost full" id="aforgot" type="button" style="margin-top:6px">Passwort vergessen?</button>
+    <p class="sm" id="amsg" style="margin:10px 0 0"></p>
+  </div>
+</section>
+
+<section class="gate" id="newpw" hidden>
+  <div class="gbox">
+    <h1>Neues Passwort</h1>
+    <form id="npf"><div class="f"><label for="np">Neues Passwort (mind. 8 Zeichen)</label><input id="np" type="password" autocomplete="new-password" minlength="8" required></div><button class="btn pri full" style="margin-top:18px">Speichern</button></form>
+    <p class="sm" id="npmsg"></p>
+  </div>
+</section>
+
+<!-- ================= Firma anlegen oder Einladung ================= -->
+<section class="gate" id="setup" hidden>
+  <div class="gbox">
+    <h1 id="st-h">Willkommen</h1>
+    <p class="mute" id="st-p">Leg deine Firma an. Kollegen lädst du danach ein.</p>
+    <form id="stf">
+      <div class="f"><label for="st-name">Dein Name</label><input id="st-name" required autocomplete="name"></div>
+      <div class="f" id="st-orgf"><label for="st-org">Name deiner Firma</label><input id="st-org" placeholder="z. B. Muster GmbH, oder dein Name, wenn du allein startest"></div>
+      <button class="btn pri full" id="stgo" style="margin-top:18px">Los geht's</button>
+    </form>
+    <p class="sm" id="stmsg"></p>
+    <button class="btn ghost full" data-logout type="button" style="margin-top:8px">Abmelden</button>
+  </div>
+</section>
+
+<div id="main" hidden>
+<div class="app">
+
+<header class="top">
+  <div><p class="lbl" id="date" style="margin:0 0 2px"></p><h1 id="hello">Willkommen</h1></div>
+  <button class="av" id="me" aria-label="Profil">?</button>
+</header>
+<div class="banner" id="demob" hidden><span id="demot">Demo-Daten mit erfundenen Firmen</span><button class="btn" id="demox" type="button">Leeren</button></div>
+
+<!-- ================= Heute ================= -->
+<section class="view" id="v-heute">
+ <div class="hcol">
+  <div class="hero">
+    <div class="l">Offene Pipeline</div>
+    <div class="big" id="hq">0 €</div>
+    <span class="chip" id="htrend"></span>
+    <div class="hstats" id="hstats"></div>
+  </div>
+  <div class="card" id="provc"></div>
+  <div class="card" id="warnc" hidden><div class="row"><h3>Methoden-Check</h3><span class="lbl" id="warnn"></span></div><div id="warn" style="margin-top:4px"></div></div>
+  <div class="card" id="duecard" hidden><div class="row"><h3>Fällig</h3><span class="lbl" id="duen"></span></div><div id="due" style="margin-top:4px"></div></div>
+ </div>
+ <div class="hcol">
+  <div class="card"><div class="coach"><div class="cav"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21a8 8 0 0 1 16 0"/></svg></div><div style="flex:1"><div class="lbl">Dein Coach</div><div id="brief"><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div></div></div></div></div>
+  <div class="card"><div class="row"><h3>Dein Fokus heute</h3><span class="lbl" id="tprog"></span></div><div id="callg"></div><div id="tasks" style="margin-top:6px"></div></div>
+  <div class="qa">
+    <button data-q="deb" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>Gespräch nachbereiten</button>
+    <button data-q="log" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aktivität loggen</button>
+    <button data-q="rp" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Rollenspiel</button>
+    <button data-q="ci" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tagesabschluss</button>
+  </div>
+  <div class="card" id="cicard"></div>
+ </div>
+</section>
+
+<!-- ================= Vertrieb ================= -->
+<section class="view" id="v-crm">
+  <div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Firmen, Kontakte, Deals suchen" aria-label="Suchen"></div>
+  <div class="seg" id="seg"><button data-t="pipe" type="button">Pipeline</button><button data-t="acc" type="button">Firmen</button><button data-t="con" type="button">Kontakte</button><button data-t="akt" type="button">Aktivitäten</button></div>
+  <div class="bar2"><div id="crmsum" class="lbl"></div><div class="tools"><div class="tog" id="scope" hidden><button data-s="mine" type="button">Meine</button><button data-s="team" type="button">Team</button></div><div class="tog" id="tog"><button data-m="board" type="button">Board</button><button data-m="list" type="button">Liste</button></div><button class="btn pri" id="crmnew" type="button">+ Neu</button></div></div>
+  <div id="crm"></div>
+</section>
+
+<!-- ================= Coach ================= -->
+<section class="view" id="v-coach">
+  <div class="seg" id="cseg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px"><button data-c="chat" class="on" type="button">Chat</button><button data-c="lib" type="button">Einwand-Bibliothek</button></div>
+  <div id="libv" hidden><div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="lq" type="search" placeholder="Einwände suchen" aria-label="Einwände suchen"></div><div class="bar2"><span class="lbl" id="libn"></span><button class="btn pri" id="libnew" type="button">+ Einwand</button></div><div id="lib"></div></div>
+  <div id="chatv"><div class="mode" id="mode"><span id="modet"></span><button id="endrp" type="button">Beenden und auswerten</button></div><div class="chat" id="chat" aria-live="polite"></div></div>
+</section>
+
+<!-- ================= Berichte ================= -->
+<section class="view" id="v-rep">
+  <div class="kp" id="kp"></div>
+  <div class="grid2">
+    <div class="card"><div class="row"><h3>Muster</h3><span class="lbl">automatisch erkannt</span></div><div id="ins" style="margin-top:6px"></div><button class="btn full" id="revbtn" type="button" style="margin-top:12px">Wochenrückblick vom Coach</button><p class="brief" id="rev" style="margin:12px 0 0"></p></div>
+    <div class="card"><div class="row"><h3>Rangliste</h3><span class="lbl" id="lbl-lb">Monat</span></div><div class="seg" id="lbseg" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-m="u" class="on" type="button">Umsatz</button><button data-m="s" type="button">Abschlüsse</button><button data-m="a" type="button">Anrufe</button></div><div id="lb" style="margin-top:8px"></div></div>
+    <div class="card"><h3>Pipeline nach Phase</h3><p class="sm mute" style="margin:4px 0 0">Wert der offenen Deals und Anzahl</p><div id="byst" style="margin-top:8px"></div></div>
+    <div class="card"><h3>Aktivitäten, letzte 7 Tage</h3><div id="byak" style="margin-top:8px"></div></div>
+    <div class="card"><h3>Anrufe pro Tag</h3><div class="days" id="days"></div></div>
+    <div class="card" id="lostc"><h3>Verlustgründe</h3><div id="lost" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<!-- ================= Team (Vertriebsleiter) ================= -->
+<section class="view" id="v-team">
+  <div class="row" style="margin-top:16px"><h2 id="tm-h">Team</h2><select id="tm-team" aria-label="Team filtern" style="width:auto;min-width:140px"></select></div>
+  <div class="kp" id="tm-kp"></div>
+  <div id="tm-body"></div>
+</section>
+
+</div>
+
+<div class="inbar" id="inbar"><div><textarea id="say" rows="1" placeholder="Frag deinen Coach …" aria-label="Nachricht"></textarea><button class="send" id="send" type="button" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+<nav class="tabs" aria-label="Navigation"><div class="brand">Verkaufsschlager</div><div id="tabs">
+  <button data-v="heute" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Heute</span></button>
+  <button data-v="crm" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Vertrieb</span></button>
+  <button data-v="coach" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Coach</span></button>
+  <button data-v="rep" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Berichte</span></button>
+  <button data-v="team" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Team</span></button>
+</div></nav>
+
+<!-- ================= Sheets ================= -->
+<div class="toast" id="toast" role="status"><span id="toastt"></span><button id="toastb" type="button">Öffnen</button></div>
+
+<section class="flow" id="flow" hidden>
+  <div class="flt"><button class="btn ghost" type="button" id="flback" aria-label="Zurück">←</button><div class="flbar"><i id="flp"></i></div><span style="width:44px"></span></div>
+  <div class="flc" id="flb"></div>
+  <div class="flf"><button class="btn pri full" type="button" id="flnext">Weiter</button></div>
+</section>
+
+<div class="sheet" id="ci"><div>
+  <div class="grab"></div>
+  <h2>Tagesabschluss</h2>
+  <p class="mute" style="margin:6px 0 0">Geloggte Aktivitäten sind schon eingetragen. Korrigier, wenn nötig.</p>
+  <div class="step" id="cistep" style="margin-top:16px"></div>
+  <div class="f"><label for="ci-good">Was lief heute gut?</label><textarea id="ci-good" rows="2"></textarea></div>
+  <div class="f"><label for="ci-bad">Wo hast du gehakt?</label><textarea id="ci-bad" rows="2"></textarea></div>
+  <button class="btn pri full" id="cisave" type="button" style="margin-top:18px">Auswerten lassen</button>
+  <button class="btn ghost full" data-close type="button" style="margin-top:8px">Abbrechen</button>
+</div></div>
+
+<div class="sheet" id="deb"><div>
+  <div class="grab"></div>
+  <h2>Gespräch nachbereiten</h2>
+  <p class="mute" style="margin:6px 0 0">Erzähl kurz, wie es lief. Der Coach legt Notiz, nächsten Schritt und Phase für dich an.</p>
+  <div class="f"><label for="deb-opp">Zu welchem Deal?</label><select id="deb-opp"></select></div>
+  <button class="mic" id="mic" type="button" hidden aria-label="Aufnahme starten"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+  <p class="sm mute" id="micst" style="text-align:center;margin:0" hidden>Tippen zum Sprechen</p>
+  <div class="f"><label for="deb-t">Deine Notiz</label><textarea id="deb-t" rows="5" placeholder="z. B. Hab mit Herrn Hartmann gesprochen, er will 10 Prozent Rabatt, ich hab den Preis gehalten. Er entscheidet bis Dienstag."></textarea><p class="sm mute" style="margin:6px 0 0">Tipp: Auf dem Handy geht das auch mit dem Mikrofon deiner Tastatur.</p></div>
+  <button class="btn pri full" id="debgo" type="button" style="margin-top:16px">Auswerten</button>
+  <div id="debres"></div>
+  <button class="btn ghost full" data-close type="button" style="margin-top:8px">Schließen</button>
+</div></div>
+
+<div class="sheet" id="rec"><div id="recb"></div></div>
+<div class="sheet" id="frm"><div><div class="grab"></div><h2 id="frmt"></h2><form id="frmf"><div id="frmb"></div><button class="btn pri full" style="margin-top:20px">Speichern</button><button type="button" class="btn ghost full" data-close style="margin-top:8px">Abbrechen</button></form></div></div>
+
+<div class="sheet" id="prof"><div>
+  <div class="grab"></div>
+  <h2>Profil</h2>
+  <div class="card" id="pinfo" style="margin-top:12px"></div>
+  <button class="btn full" id="pedit" type="button" style="margin-top:10px">Einrichtung neu durchlaufen</button>
+  <h2 style="margin-top:26px">Provision und Erinnerungen</h2>
+  <div class="two"><div class="f"><label for="p-rate">Provision in %</label><input id="p-rate" inputmode="decimal"></div><div class="f"><label for="p-ziel">Ziel pro Monat in €</label><input id="p-ziel" inputmode="numeric"></div></div>
+  <div class="two"><div class="f"><label for="p-pt">Tagesplan um</label><input id="p-pt" type="time"></div><div class="f"><label for="p-ct">Tagesabschluss um</label><input id="p-ct" type="time"></div></div>
+  <button class="btn full" id="psave" type="button" style="margin-top:10px">Speichern</button>
+  <button class="btn full" id="pnot" type="button" style="margin-top:8px">Benachrichtigungen erlauben</button>
+  <p class="sm mute" id="pnots" style="margin:8px 0 0">Aufgaben mit Uhrzeit melden sich, sobald sie fällig sind.</p>
+  <h2 style="margin-top:26px">Daten</h2>
+  <button class="btn full" id="demol" type="button" style="margin-top:10px">Demo-Daten laden</button>
+  <p class="sm mute" id="syncs" style="margin:8px 0 0"></p>
+  <button class="btn red full" data-logout type="button" style="margin-top:12px">Abmelden</button>
+  <button class="btn ghost full" data-close type="button">Schließen</button>
+</div></div>
+</div>
+
+<script>
+window.VS_CONFIG = {
+  supabaseUrl: "https://rcszdjjltwnxaiszwkdj.supabase.co",
+  supabaseAnonKey: "sb_publishable_iHBxJo70c14XwO6Y3Z5Cpw_cyD-RbAn",
+  aiVia: "function",
+  aiFunction: "Coach"
+};
+</script>
+<script type="module">
+/* Verkaufsschlager Coach – App-Logik
+   Läuft in zwei Modi:
+   - Server-Modus: config.js enthält Supabase-URL und Schlüssel. Login, Firmen, Rollen, Live-Sync, KI über die Edge Function "coach".
+   - Lokaler Modus: config.js ist leer. Alles bleibt im Browser, mit Demo-Daten. Gut zum Zeigen und Testen. */
+const CFG = window.VS_CONFIG || {};
+const LOCAL = !CFG.supabaseUrl || !CFG.supabaseAnonKey;
+
+/* ======================= Konstanten ======================= */
+const METHOD = "Methode aus dem Buch 'Der Verkaufsschlager': 1) Drei Regeln: Beständigkeit, Spontaneität, Selbstvertrauen. 2) Phase 1: Der Verkäufer setzt sich wie ein guter Freund neben den Kunden, stellt offene Fragen, hört zu und baut die Lösung gemeinsam mit ihm. 3) Phase 2: Bei Zahlen und Abschluss wechselt er in die Rolle des klaren, ruhigen Verhandlers: Preis nennen und schweigen, Einwände erst verstehen und nachfragen, dann antworten, jedes Gespräch endet mit einer Abschlussfrage oder einem festen nächsten Schritt mit Datum.";
+const STAGES = [
+  { k: "lead", n: "Lead", p: 10, ph: 1, c: "Der Einstieg", t: "Grund, Nutzen, Frage. Die ersten 30 Sekunden entscheiden, ob du ein Gespräch bekommst." },
+  { k: "kontakt", n: "Erstkontakt", p: 20, ph: 1, c: "Neben den Kunden setzen", t: "Sei der gute Freund, nicht der Verkäufer. Offene Fragen, zuhören, der Kunde redet zu 70 Prozent." },
+  { k: "bedarf", n: "Bedarfsanalyse", p: 40, ph: 1, c: "Die Lösung gemeinsam bauen", t: "Fass zusammen: Habe ich richtig verstanden, dass … Was der Kunde selbst formuliert, musst du ihm nicht mehr verkaufen." },
+  { k: "angebot", n: "Angebot", p: 60, ph: 2, c: "Der Rollenwechsel", t: "Jetzt bist du der Verhandler. Preis nennen, ohne Entschuldigung. Dann schweigen." },
+  { k: "verh", n: "Verhandlung", p: 80, ph: 2, c: "Einwände", t: "Ein Einwand ist eine Frage. Erst nachfragen, was genau gemeint ist, dann antworten. Kein Rabatt im ersten Satz." },
+  { k: "won", n: "Gewonnen", p: 100, ph: 3, c: "Nachfassen und Empfehlungen", t: "Melde dich innerhalb von 24 Stunden und frag nach einer Empfehlung: Wen kennen Sie, für den das auch passt?" },
+  { k: "lost", n: "Verloren", p: 0, ph: 3, c: "Beständigkeit", t: "Frag ehrlich nach dem Grund und setz dir einen Termin in drei Monaten. Ein Nein ist oft nur ein Noch nicht." }];
+const OPEN = STAGES.filter(s => s.ph < 3);
+const TY = { anruf: "Anruf", termin: "Termin", mail: "E-Mail", aufgabe: "Aufgabe", notiz: "Notiz" };
+const TI = {
+  anruf: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  termin: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+  aufgabe: '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  notiz: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+};
+const LOSTR = ["Preis zu hoch", "Wettbewerber gewählt", "Kein Budget", "Kein Bedarf", "Keine Rückmeldung", "Timing passt nicht", "Sonstiges"];
+const ROLES = { owner: "Inhaber", admin: "Admin", manager: "Vertriebsleiter", rep: "Verkäufer" };
+const SCEN = [
+  { n: "Der Preisdrücker", p: "Einkaufsleiter in einem Mittelständler, redet nur über den Preis, fordert Rabatt und vergleicht mit billigeren Anbietern.", o: "Ja, hallo. Ich hab nicht viel Zeit. Was kostet das, und warum sollte ich nicht den Günstigeren nehmen?" },
+  { n: "Die Chefin ohne Zeit", p: "gestresste Geschäftsführerin, will das Gespräch in zwei Minuten beenden.", o: "Müller. Worum geht's? Ich hab gleich den nächsten Termin." },
+  { n: "Der Zufriedene", p: "Inhaber, seit zehn Jahren loyal beim selben Anbieter, sieht keinen Grund zu wechseln.", o: "Ehrlich gesagt sind wir seit Jahren gut versorgt. Warum sollten wir was ändern?" },
+  { n: "Schicken Sie Infos", p: "höflicher Abteilungsleiter, will den Verkäufer mit 'Schicken Sie Infos' abwimmeln.", o: "Klingt interessant. Schicken Sie mir doch einfach Unterlagen per Mail." }];
+const FALLBACK = { "Einstieg und Kaltakquise": ["Teste drei verschiedene Einstiege", "Notiere, nach wie vielen Sekunden der Kunde abblockt."], "Bedarfsanalyse": ["Fünf offene Fragen vor dem Produkt", "Erwähne dein Produkt erst nach fünf offenen Fragen."], "Einwände": ["Bei jedem Einwand einmal nachfragen", "Frag: Was genau meinen Sie damit? Erst dann antworten."], "Preis verhandeln": ["Preis nennen und fünf Sekunden schweigen", "Kein Rabatt im ersten Satz."], "Abschluss": ["Jedes Gespräch mit einer Abschlussfrage beenden", "Oder mit einem festen Termin mit Datum und Uhrzeit."], "Nachfassen": ["Drei offene Angebote nachfassen", "Mit einem konkreten Grund, nicht mit: Wollte mal nachhören."] };
+const CHK = [["bedarf", "Bedarf zusammengefasst und bestätigt"], ["entscheider", "Entscheider bekannt und eingebunden"], ["budget", "Budget geklärt"], ["zeitplan", "Zeitplan der Entscheidung bekannt"], ["preis", "Preis genannt und geschwiegen"], ["abschluss", "Abschlussfrage gestellt"]];
+const NEED = { angebot: ["bedarf", "entscheider"], verh: ["bedarf", "entscheider", "budget", "zeitplan", "preis"] };
+
+/* ======================= Hilfsfunktionen ======================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return day(d); };
+const ahead = n => ago(-n);
+const eur = v => (Number(v) || 0).toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const fdate = s => { if (!s) return ""; const [y, m, d] = String(s).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("de-DE", { day: "numeric", month: "short" }); };
+const rel = s => s === day() ? "heute" : fdate(s);
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+const q = (x, y) => y ? Math.round(x / y * 100) : null;
+const SG = k => STAGES.find(s => s.k === k) || STAGES[0];
+const svg = t => `<svg class="ico" viewBox="0 0 24 24">${TI[t] || TI.aufgabe}</svg>`;
+const sum = a => a.reduce((s, o) => s + Number(o.wert || 0), 0);
+const nz = v => (v === "" || v === undefined ? null : v);
+const daysSince = s => { const [y, m, d] = String(s).slice(0, 10).split("-").map(Number), n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(y, m - 1, d)) / 864e5); };
+
+/* ======================= Zustand ======================= */
+let sb = null, ME = { id: null, email: "" }, MEM = null, ORG = null;
+const D = { accounts: [], contacts: [], opportunities: [], activities: [], objections: [], kpis: [], checkins: [], members: [], invites: [], profile: null, plan: null, messages: [], review: null, demo: false };
+const LKEY = "vs-local-v2";
+const lsave = () => { if (!LOCAL) return; try { localStorage.setItem(LKEY, JSON.stringify(D)); } catch (e) { } };
+const lload = () => { try { const r = localStorage.getItem(LKEY); if (r) Object.assign(D, JSON.parse(r)); } catch (e) { } };
+const A = id => D.accounts.find(x => x.id === id), C = id => D.contacts.find(x => x.id === id), O = id => D.opportunities.find(x => x.id === id), X = id => D.activities.find(x => x.id === id);
+const cname = c => c ? [c.vor, c.nach].filter(Boolean).join(" ") : "";
+const P = () => D.profile || {};
+const isMgr = () => !!MEM && ["owner", "admin", "manager"].includes(MEM.role);
+const isAdmin = () => !!MEM && ["owner", "admin"].includes(MEM.role);
+const mname = id => { const m = D.members.find(x => x.user_id === id); return m ? (m.name || m.email || "?") : "?"; };
+const mineO = () => D.opportunities.filter(o => o.owner_id === ME.id);
+const mineX = () => D.activities.filter(x => x.owner_id === ME.id);
+const openOf = l => l.filter(o => SG(o.stage).ph < 3);
+const weighted = l => openOf(l).reduce((s, o) => s + Number(o.wert || 0) * SG(o.stage).p / 100, 0);
+const oppLate = o => SG(o.stage).ph < 3 && o.due && o.due < day();
+const openAkt = l => l.filter(x => !x.done && x.type !== "notiz");
+const gaps = o => (NEED[o.stage] || []).filter(k => !(o.chk || {})[k]);
+const CL = k => (CHK.find(c => c[0] === k) || ["", k])[1];
+function week(off = 0, u = ME.id) { const t = { a: 0, t: 0, s: 0 }; for (let i = 0; i < 7; i++) { const k = D.kpis.find(x => x.user_id === u && x.day === ago(i + off)); if (k) { t.a += k.a || 0; t.t += k.t || 0; t.s += k.s || 0; } } return t; }
+
+/* ======================= Speichern ======================= */
+const fail = e => { console.error(e); toast("Speichern hat nicht geklappt. Prüf deine Verbindung."); };
+const clean = r => { const o = {}; for (const k in r) if (!k.startsWith("_")) o[k] = r[k]; return o; };
+async function sIns(t, row) { if (LOCAL) return lsave(); const { error } = await sb.from(t).insert(clean(row)); if (error) throw error; }
+async function sUpd(t, id, patch) { if (LOCAL) return lsave(); const { error } = await sb.from(t).update(clean(patch)).eq("id", id); if (error) throw error; }
+async function sDel(t, id) { if (LOCAL) return lsave(); const { error } = await sb.from(t).delete().eq("id", id); if (error) throw error; }
+async function sUpsert(t, row, on) { if (LOCAL) return lsave(); const { error } = await sb.from(t).upsert(clean(row), { onConflict: on }); if (error) throw error; }
+function add(t, row) {
+  row.id = row.id || uid(); row.owner_id = ME.id; if (ORG) row.org_id = ORG.id;
+  if (["accounts", "contacts", "opportunities", "objections"].includes(t) && !row.created) row.created = day();
+  D[t].push(row);
+  sIns(t, row).catch(e => { D[t] = D[t].filter(x => x !== row); fail(e); refresh(); });
+  return row;
+}
+function upd(t, o, patch) { Object.assign(o, patch); sUpd(t, o.id, patch).catch(fail); }
+function cascade(t, id) {
+  if (t === "accounts") { const os = D.opportunities.filter(o => o.account_id === id).map(o => o.id); D.accounts = D.accounts.filter(x => x.id !== id); D.contacts = D.contacts.filter(x => x.account_id !== id); D.opportunities = D.opportunities.filter(x => x.account_id !== id); D.activities = D.activities.filter(x => x.account_id !== id && !os.includes(x.opportunity_id)); }
+  else if (t === "contacts") { D.contacts = D.contacts.filter(x => x.id !== id); D.opportunities.forEach(o => { if (o.contact_id === id) o.contact_id = null; }); D.activities.forEach(x => { if (x.contact_id === id) x.contact_id = null; }); }
+  else if (t === "opportunities") { D.opportunities = D.opportunities.filter(x => x.id !== id); D.activities = D.activities.filter(x => x.opportunity_id !== id); }
+  else D[t] = D[t].filter(x => x.id !== id);
+}
+function del(t, id) { cascade(t, id); sDel(t, id).catch(fail); }
+function K() { let k = D.kpis.find(x => x.user_id === ME.id && x.day === day()); if (!k) { k = { user_id: ME.id, day: day(), a: 0, t: 0, s: 0 }; D.kpis.push(k); } return k; }
+const saveK = k => sUpsert("kpis", { user_id: k.user_id, day: k.day, a: k.a, t: k.t, s: k.s }, "user_id,day").catch(fail);
+function bumpK(f, d) { const k = K(); k[f] = Math.max(0, (k[f] || 0) + d); saveK(k); }
+const myCi = d => D.checkins.find(x => x.user_id === ME.id && x.day === d);
+function saveProfile() { D.profile.user_id = ME.id; sUpsert("profiles", { user_id: ME.id, name: D.profile.name, prod: D.profile.prod, goal: D.profile.goal, weak: D.profile.weak, rate: D.profile.rate ?? 10, ziel: D.profile.ziel ?? 3000, meta: D.profile.meta || {} }, "user_id").catch(fail); }
+function savePlan() { sUpsert("plans", { user_id: ME.id, day: D.plan.day, data: D.plan.data }, "user_id,day").catch(fail); }
+function addMsg(r, t) { D.messages.push({ r, t }); if (LOCAL) return lsave(); sb.from("coach_messages").insert({ user_id: ME.id, r, t }).then(({ error }) => { if (error) console.error(error); }); }
+
+/* ======================= Laden und Live-Sync ======================= */
+async function loadAll() {
+  if (LOCAL) return;
+  const sel = t => sb.from(t).select("*");
+  const res = await Promise.all([sel("accounts"), sel("contacts"), sel("opportunities"), sel("activities").gte("day", ago(365)).limit(5000), sel("objections"),
+    sel("kpis").gte("day", ago(60)), sel("checkins").gte("day", ago(30)), sel("members"),
+    sb.from("profiles").select("*").eq("user_id", ME.id).maybeSingle(), sb.from("plans").select("*").eq("user_id", ME.id).eq("day", day()).maybeSingle(),
+    sb.from("coach_messages").select("r,t").eq("user_id", ME.id).order("created_at", { ascending: true }).limit(80), sb.from("reviews").select("*").eq("user_id", ME.id).maybeSingle()]);
+  ["accounts", "contacts", "opportunities", "activities", "objections", "kpis", "checkins", "members"].forEach((t, i) => { if (!res[i].error) D[t] = res[i].data || []; else console.error(t, res[i].error); });
+  D.profile = res[8].data || null; D.plan = res[9].data || null; D.messages = res[10].data || []; D.review = res[11].data || null;
+  D.activities.forEach(x => { if (x.day) x.day = String(x.day).slice(0, 10); });
+  MEM = D.members.find(m => m.user_id === ME.id) || MEM;
+  if (isMgr()) { const iv = await sb.from("invites").select("*").is("accepted_at", null); if (!iv.error) D.invites = iv.data || []; }
+}
+let rtT = 0;
+function soon() { clearTimeout(rtT); rtT = setTimeout(() => { refresh(); if ($("rec").classList.contains("on") && cur) openRec(cur.k, cur.id); }, 300); }
+function realtime() {
+  if (LOCAL || !ORG) return;
+  const ch = sb.channel("vs-" + ORG.id);
+  ["accounts", "contacts", "opportunities", "activities", "objections", "kpis"].forEach(t => ch.on("postgres_changes", { event: "*", schema: "public", table: t, filter: "org_id=eq." + ORG.id }, p => onRT(t, p)));
+  ch.subscribe(s => { $("syncs").textContent = s === "SUBSCRIBED" ? "Live-Synchronisation zwischen deinen Geräten ist aktiv." : "Synchronisation: " + s; });
+}
+function onRT(t, p) {
+  if (t === "kpis") { const r = p.new; if (!r || !r.user_id) return; const i = D.kpis.findIndex(x => x.user_id === r.user_id && x.day === r.day); if (i >= 0) D.kpis[i] = r; else D.kpis.push(r); }
+  else if (p.eventType === "DELETE") { const id = p.old && p.old.id; if (id) cascade(t, id); }
+  else { const r = p.new; if (!r || !r.id) return; if (t === "activities" && r.day) r.day = String(r.day).slice(0, 10); const i = D[t].findIndex(x => x.id === r.id); if (i >= 0) Object.assign(D[t][i], r); else D[t].push(r); }
+  soon();
+}
+document.addEventListener("visibilitychange", async () => { if (document.visibilityState === "visible" && !LOCAL && ME.id && ORG) { await loadAll(); refresh(); } });
+window.addEventListener("storage", e => { if (LOCAL && e.key === LKEY) { lload(); refresh(); } });
+
+/* ======================= KI ======================= */
+let aiMode = "none", sample = null;
+async function ask(prompt, tier = "quick") {
+  if (aiMode === "server" && CFG.aiVia !== "function") {
+    const { data, error } = await sb.rpc("coach", { p_prompt: prompt, p_tier: tier });
+    if (error) throw new Error(/timeout/i.test(error.message || "") ? "ai_failed" : (error.message || "ai_failed"));
+    if (data && data.error) throw new Error(data.error);
+    return String((data && data.text) || "");
+  }
+  if (aiMode === "server") {
+    const { data, error } = await sb.functions.invoke(CFG.aiFunction || "coach", { body: { prompt, tier } });
+    if (error) { let code = "ai_failed"; try { const b = await error.context.json(); code = b.error || code; } catch (e) { } throw new Error(code); }
+    if (data && data.error) throw new Error(data.error);
+    return String((data && data.text) || "");
+  }
+  if (aiMode === "claude") { const r = await sample(prompt, { modelTier: tier === "quick" ? "quick" : "default", cache: false }); return r.text; }
+  throw new Error("ai_unavailable");
+}
+async function askJson(prompt) { const t = await ask(prompt + "\nAntworte ausschließlich mit gültigem JSON, ohne Text davor oder danach, ohne Markdown.", "default"); return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); }
+const aiOK = () => aiMode !== "none";
+const aiErr = e => e && e.message === "rate_limited" ? "Tageslimit für den Coach erreicht. Morgen geht es weiter." : "Der Coach antwortet gerade nicht. Versuch es gleich noch mal.";
+function pipeText() {
+  const o = openOf(mineO());
+  if (!o.length) return "Pipeline: noch keine offenen Deals.";
+  return "Offene Deals: " + o.slice(0, 10).map(d => `${(A(d.account_id) || {}).name || "?"} – ${d.name} (${SG(d.stage).n}, ${eur(d.wert)}, nächster Schritt: ${d.next || "keiner"}${d.due ? " am " + d.due : ""})`).join("; ") + ". Offene Aufgaben: " + (openAkt(mineX()).slice(0, 6).map(x => x.title + (x.day ? " (" + x.day + ")" : "")).join("; ") || "keine") + ".";
+}
+const M = () => (P().meta || {});
+const TONE = { hart: "Sprich direkt, fordernd und knapp, ohne Watte.", ruhig: "Sprich ruhig, ermutigend und unterstützend, Schritt für Schritt.", fakten: "Sprich nüchtern und analytisch, mit Zahlen und Fakten." };
+const EXP = { "0": "unter einem Jahr Erfahrung, erkläre Grundlagen", "1": "1 bis 3 Jahre Erfahrung", "3": "3 bis 7 Jahre Erfahrung", "7": "über 7 Jahre Erfahrung, nur Feinschliff, keine Grundlagen" };
+const profileText = () => { const p = P(), m = M(); return (p.prod ? `Verkäufer: ${p.name}. Verkauft: ${p.prod}. Ziel: ${p.goal}. Größte Schwäche: ${p.weak}. ${m.exp ? "Erfahrung: " + EXP[m.exp] + ". " : ""}${TYPES[m.typ || m.strength] ? "Verkäufertyp: " + TYPES[m.typ || m.strength].n + (TYPES[m.typ2] ? " mit Anteilen von " + TYPES[m.typ2].n : "") + ". " : ""}${m.channels && m.channels.length ? "Verkauft über: " + m.channels.map(c => CHAN[c]).join(", ") + ". " : ""}${m.market ? "Kunden: " + MARKET[m.market] + ". " : ""}${m.tone ? "Stil: " + TONE[m.tone] + " " : ""}` : "") + pipeText(); };
+
+/* ======================= Diktat ======================= */
+let dicta = null, dOn = false, debBase = "";
+function webSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  let rec = null; const cb = {};
+  return {
+    start() { rec = new SR(); rec.lang = "de-DE"; rec.continuous = true; rec.interimResults = true;
+      rec.onresult = e => { let fin = "", part = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fin += r[0].transcript; else part += r[0].transcript; } if (fin && cb.f) cb.f({ text: fin }); else if (part && cb.p) cb.p({ text: part }); };
+      rec.onstart = () => cb.s && cb.s({ state: "listening" }); rec.onend = () => cb.s && cb.s({ state: "idle" }); rec.onerror = () => cb.s && cb.s({ state: "idle" });
+      rec.start(); return Promise.resolve(); },
+    stop() { if (rec) rec.stop(); return Promise.resolve(); },
+    onPartial(f) { cb.p = f; }, onFinal(f) { cb.f = f; }, onState(f) { cb.s = f; }
+  };
+}
+function setupDictation(d) {
+  dicta = d || webSpeech(); if (!dicta) return;
+  dicta.onState(({ state }) => { dOn = state === "listening"; $("mic").classList.toggle("on", dOn); $("micst").textContent = dOn ? "Hört zu … tippen zum Beenden" : "Tippen zum Sprechen"; if (dOn) debBase = $("deb-t").value.trim() ? $("deb-t").value.trim() + " " : ""; });
+  dicta.onPartial(({ text }) => { $("deb-t").value = debBase + text; });
+  dicta.onFinal(({ text }) => { debBase = debBase + text + " "; $("deb-t").value = debBase; });
+}
+$("mic").addEventListener("click", () => { if (!dicta) return; if (dOn) { dicta.stop().catch(() => { }); return; } try { dicta.start().catch(e => { $("micst").textContent = e && e.code === "not_granted" ? "Mikrofon nicht erlaubt. Tipp einfach." : "Aufnahme gerade nicht möglich."; }); } catch (e) { $("micst").textContent = "Aufnahme gerade nicht möglich."; } });
+
+/* ======================= Kopf, Toast ======================= */
+function header() {
+  const h = new Date().getHours(), nm = P().name || (MEM && MEM.name) || "";
+  $("date").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + (ORG && ORG.name && !LOCAL ? " · " + ORG.name : "");
+  $("hello").textContent = (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend") + (nm ? ", " + nm : "");
+  $("me").textContent = nm ? nm.trim().charAt(0).toUpperCase() : "?";
+}
+let toastFn = null, toastT = 0;
+function toast(t, fn) { $("toastt").textContent = t; $("toastb").style.display = fn ? "block" : "none"; toastFn = fn || null; $("toast").classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("on"), fn ? 9000 : 2800); }
+$("toastb").addEventListener("click", () => { $("toast").classList.remove("on"); if (toastFn) toastFn(); });
+
+/* ======================= Heute ======================= */
+function renderHeute() {
+  header();
+  const my = mineO(), o = openOf(my), m = day().slice(0, 7), won = my.filter(d => d.stage === "won"), cl = my.filter(d => d.closed && SG(d.stage).ph === 3);
+  $("hq").textContent = eur(sum(o));
+  $("htrend").textContent = o.length ? "Gewichteter Forecast " + eur(weighted(my)) : "Leg deinen ersten Deal an";
+  const wr = q(won.length, cl.length);
+  $("hstats").innerHTML = [["Gewonnen im Monat", eur(sum(won.filter(d => (d.closed || "").startsWith(m))))], ["Abschlussquote", wr === null ? "–" : wr + " %"], ["Offene Deals", o.length]].map(([l, v]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+  const da = openAkt(mineX()).filter(x => x.day && x.day <= day()), dop = o.filter(oppLate);
+  $("duecard").hidden = !(da.length + dop.length); $("duen").textContent = (da.length + dop.length) + " offen";
+  $("due").innerHTML = da.map(aktRow).join("") + dop.map(oppCard).join("");
+  renderProv(); renderWarn(); renderPlan(); renderCi();
+}
+const rate = () => Number(P().rate ?? 10) || 0, ziel = () => Number(P().ziel ?? 3000) || 0;
+function renderProv() {
+  const my = mineO(), m = day().slice(0, 7), won = my.filter(o => o.stage === "won"), op = openOf(my);
+  const prov = sum(won.filter(o => (o.closed || "").startsWith(m))) * rate() / 100, pot = weighted(my) * rate() / 100, fehlt = Math.max(0, ziel() - prov);
+  const avg = won.length ? sum(won) / won.length : (op.length ? sum(op) / op.length : 0), per = avg * rate() / 100, need = per ? Math.ceil(fehlt / per) : null, pct = ziel() ? Math.min(100, prov / ziel() * 100) : 0;
+  $("provc").innerHTML = `<div class="lbl">Deine Provision im ${new Date().toLocaleDateString("de-DE", { month: "long" })}</div><div style="font-size:30px;font-weight:800;letter-spacing:-.03em;white-space:nowrap">${eur(prov)} <span class="sm mute" style="font-weight:500">von ${eur(ziel())}</span></div><div class="pbar"><i style="width:${pct}%"></i></div><p class="sm" style="margin:10px 0 0">${fehlt > 0 ? `Dir fehlen <b>${eur(fehlt)}</b>${need ? `, etwa <b>${need} ${need === 1 ? "Abschluss" : "Abschlüsse"}</b> in normaler Größe` : ""}. ` : "<b>Ziel erreicht.</b> "}In deiner Pipeline stecken gewichtet <b>${eur(pot)}</b> Provision.</p>`;
+}
+function renderWarn() {
+  const ws = openOf(mineO()).filter(o => gaps(o).length);
+  $("warnc").hidden = !ws.length; $("warnn").textContent = ws.length + (ws.length === 1 ? " Deal" : " Deals");
+  $("warn").innerHTML = ws.slice(0, 4).map(o => `<button class="rec" type="button" data-r="opp:${o.id}" style="box-shadow:none;background:var(--bg)"><div class="t"><b>${esc((A(o.account_id) || {}).name || "")}</b><span class="st">${SG(o.stage).n}</span></div><div class="s late">Fehlt: ${gaps(o).map(CL).join(", ")}</div></button>`).join("");
+}
+let planning = false;
+function fallbackPlan() {
+  const p = P(), f = FALLBACK[p.weak] || FALLBACK.Abschluss, late = openOf(mineO()).filter(oppLate)[0];
+  return { briefing: "Heute arbeiten wir an deiner größten Baustelle: " + (p.weak || "Abschluss") + ". Kleine Schritte, aber jeden Tag.", tasks: [{ t: f[0], x: f[1], b: p.weak || "Abschluss" }, late ? { t: "Nächsten Schritt bei " + ((A(late.account_id) || {}).name || "Deal") + " erledigen", x: late.next || "Melde dich heute.", b: "Pipeline" } : { t: "Fünf neue Leads anlegen", x: "Eine volle Pipeline nimmt dir den Druck im Gespräch.", b: "Pipeline" }, { t: "Ein Rollenspiel mit deinem Coach", x: "Fünf Minuten üben, bevor es beim echten Kunden zählt.", b: "Training" }] };
+}
+async function makePlan() {
+  if (!P().prod || planning) return;
+  if (D.plan && D.plan.day === day()) return renderPlan();
+  if (!aiOK()) { D.plan = { day: day(), data: fallbackPlan() }; savePlan(); return renderPlan(); }
+  const last = D.checkins.filter(x => x.user_id === ME.id).sort((a, b) => a.day < b.day ? 1 : -1)[0]; planning = true;
+  try {
+    const j = await askJson(`Du bist ein persönlicher, direkter Verkaufs-Coach. ${METHOD}\n${profileText()}\nLetzter Tagesabschluss: ${last ? JSON.stringify({ a: last.a, t: last.t, s: last.s, gut: last.gut, hakt: last.hakt }) : "noch keiner"}. Heute ist ${day()}.\nErstelle den Plan für heute als JSON: {"briefing":"2 bis 3 kurze, persönliche Sätze auf Deutsch, ohne Floskeln","tasks":[{"t":"Aufgabe in max. 8 Wörtern","x":"ein Satz, wie genau","b":"Bereich in 1 bis 2 Wörtern"}]} mit genau 3 Aufgaben für heute, mindestens eine zur größten Schwäche. Gibt es offene oder fällige Deals, beziehe mindestens eine Aufgabe konkret auf einen Deal mit Firmennamen.`);
+    if (!j || !Array.isArray(j.tasks)) throw 0;
+    D.plan = { day: day(), data: { briefing: String(j.briefing || ""), tasks: j.tasks.slice(0, 3).map(t => ({ t: String(t.t || ""), x: String(t.x || ""), b: String(t.b || "") })) } };
+  } catch (e) { D.plan = { day: day(), data: fallbackPlan() }; }
+  planning = false; savePlan(); renderPlan();
+}
+function renderPlan() {
+  const p = D.plan && D.plan.day === day() ? D.plan.data : null; if (!p) return;
+  $("brief").innerHTML = `<p class="brief">${esc(p.briefing)}</p>`;
+  $("tasks").innerHTML = p.tasks.map((t, i) => `<div class="task${t.done ? " done" : ""}"><button class="chk" type="button" data-ti="${i}" aria-label="Erledigt"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button><div><span class="tt">${esc(t.t)}</span> <span class="tag">${esc(t.b)}</span><div class="sm mute">${esc(t.x)}</div></div></div>`).join("");
+  $("tprog").textContent = p.tasks.filter(t => t.done).length + " von " + p.tasks.length;
+  renderCallGoal();
+}
+function renderCallGoal() { const g = Number(M().calls) || 0; if (!g) { $("callg").innerHTML = ""; return; } const a = K().a || 0; $("callg").innerHTML = `<div class="row" style="margin-top:10px"><span class="sm">Anrufe heute <b>${a}</b> von ${g}</span><span class="sm mute">${a >= g ? "Tagesziel erreicht" : "noch " + (g - a)}</span></div><div class="pbar" style="margin-top:6px;height:8px"><i style="width:${Math.min(100, a / g * 100)}%;background:var(--blue)"></i></div>`; }
+$("tasks").addEventListener("click", e => { const b = e.target.closest("[data-ti]"); if (!b) return; const t = D.plan.data.tasks[b.dataset.ti]; t.done = !t.done; savePlan(); renderPlan(); });
+function renderCi() {
+  const c = myCi(day()), el = $("cicard");
+  if (!c) { el.innerHTML = `<div class="row"><div><h3>Tagesabschluss</h3><p class="sm mute" style="margin:4px 0 0">Zahlen prüfen und Feedback holen.</p></div><button class="btn pri" type="button" id="ciopen">Starten</button></div>`; $("ciopen").onclick = openCi; return; }
+  el.innerHTML = `<div class="lbl">Feedback zum Tag</div><p class="brief" style="margin-top:6px">${esc(c.fb || "Gespeichert.")}</p>`;
+}
+let cv = { a: 0, t: 0, s: 0 };
+function openCi() { const k = K(); cv = { a: k.a || 0, t: k.t || 0, s: k.s || 0 }; drawStep(); $("ci").classList.add("on"); }
+function drawStep() { $("cistep").innerHTML = [["a", "Anrufe"], ["t", "Termine"], ["s", "Abschlüsse"]].map(([k, l]) => `<div><span class="sm mute">${l}</span><b>${cv[k]}</b><div class="bt"><button type="button" data-k="${k}" data-d="-1" aria-label="${l} minus">−</button><button type="button" data-k="${k}" data-d="1" aria-label="${l} plus">+</button></div></div>`).join(""); }
+$("cistep").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cv[b.dataset.k] = Math.max(0, cv[b.dataset.k] + Number(b.dataset.d)); drawStep(); });
+$("cisave").addEventListener("click", async () => {
+  const g = $("ci-good").value.trim(), bd = $("ci-bad").value.trim(), k = K(); Object.assign(k, cv); saveK(k);
+  const rec = { user_id: ME.id, day: day(), a: cv.a, t: cv.t, s: cv.s, gut: g, hakt: bd, fb: "" };
+  D.checkins = D.checkins.filter(x => !(x.user_id === ME.id && x.day === day())); D.checkins.push(rec);
+  $("cisave").disabled = true; $("cisave").textContent = "Coach wertet aus …";
+  try { if (!aiOK()) throw 0; rec.fb = (await ask(`Du bist ein persönlicher, direkter Verkaufs-Coach. ${METHOD}\n${profileText()}\nHeute: ${cv.a} Anrufe, ${cv.t} Termine, ${cv.s} Abschlüsse. Lief gut: ${g || "keine Angabe"}. Gehakt: ${bd || "keine Angabe"}.\nGib auf Deutsch in höchstens 4 kurzen Sätzen ehrliches Feedback und nenne am Ende einen konkreten Fokus für morgen, beginnend mit 'Morgen:'. Kein Markdown.`)).trim(); }
+  catch (e) { rec.fb = "Gespeichert. Das Feedback des Coachs ist gerade nicht verfügbar."; }
+  sUpsert("checkins", rec, "user_id,day").catch(fail);
+  $("cisave").disabled = false; $("cisave").textContent = "Auswerten lassen"; $("ci-good").value = ""; $("ci-bad").value = ""; $("ci").classList.remove("on"); renderHeute();
+});
+
+/* ======================= Vertrieb ======================= */
+let tab = "pipe", mode = "board", qs = "", scope = "mine";
+const scopeO = () => scope === "team" && isMgr() ? D.opportunities : mineO();
+const scopeX = () => scope === "team" && isMgr() ? D.activities : mineX();
+function oppCard(o) {
+  const a = A(o.account_id) || {}, s = SG(o.stage), other = o.owner_id !== ME.id;
+  return `<button class="rec" type="button" data-r="opp:${o.id}"><div class="t"><b>${esc(a.name || "Ohne Firma")}</b><span class="w">${eur(o.wert)}</span></div><div class="s">${esc(o.name)} · <span class="st ${o.stage === "won" ? "won" : o.stage === "lost" ? "lost" : ""}">${s.n}</span>${other ? ` · <span class="who">${esc(mname(o.owner_id))}</span>` : ""}</div>${s.ph < 3 && (o.next || o.due) ? `<div class="s ${oppLate(o) ? "late" : ""}">→ ${esc(o.next || "Nächster Schritt")}${o.due ? " · " + rel(o.due) : ""}</div>` : ""}</button>`;
+}
+function accRow(a) { const os = openOf(D.opportunities.filter(o => o.account_id === a.id)); return `<button class="rec" type="button" data-r="acc:${a.id}"><div class="t"><b>${esc(a.name)}</b><span class="w">${os.length ? eur(sum(os)) : ""}</span></div><div class="s">${esc([a.branche, a.ort, a.ma ? a.ma + " MA" : ""].filter(Boolean).join(" · ") || "Keine Details")} · ${D.contacts.filter(c => c.account_id === a.id).length} Kontakte</div></button>`; }
+function conRow(c) { const a = A(c.account_id) || {}; return `<button class="rec" type="button" data-r="con:${c.id}"><div class="t"><b>${esc(cname(c))}</b></div><div class="s">${esc([c.rolle, a.name].filter(Boolean).join(" · "))}</div></button>`; }
+function aktRow(x) {
+  const a = A(x.account_id), late = !x.done && x.day && x.day < day(), other = x.owner_id !== ME.id;
+  return `<div class="ak${x.done ? " done" : ""}">${x.type === "notiz" ? `<span class="ti">${svg("notiz")}</span>` : `<button class="chk" type="button" data-ak="${x.id}" aria-label="Erledigt"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button>`}<button class="rec flat" type="button" data-r="akt:${x.id}"><div class="tt">${esc(x.title)}</div><div class="s ${late ? "late" : ""}">${TY[x.type] || ""}${a ? " · " + esc(a.name) : ""}${x.day ? " · " + rel(x.day) : ""}${x.time ? " " + esc(x.time) : ""}${other ? " · " + esc(mname(x.owner_id)) : ""}</div></button></div>`;
+}
+const match = t => !qs || String(t).toLowerCase().includes(qs);
+function renderCrm() {
+  document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+  document.querySelectorAll("#tog button").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+  document.querySelectorAll("#scope button").forEach(b => b.classList.toggle("on", b.dataset.s === scope));
+  $("scope").hidden = !isMgr() || !(tab === "pipe" || tab === "akt");
+  $("tog").hidden = !(tab === "pipe" && !qs);
+  const el = $("crm");
+  if (tab === "pipe") {
+    const os = scopeO().filter(o => match((A(o.account_id) || {}).name + " " + o.name + " " + mname(o.owner_id))), op = openOf(os);
+    $("crmsum").textContent = op.length + " offen · " + eur(sum(op));
+    if (!scopeO().length) { el.innerHTML = '<div class="empty"><b style="color:var(--ink);font-size:18px">Noch keine Deals</b><p>Leg eine Firma und deinen ersten Deal an. Die Pipeline folgt den Phasen aus dem Buch.</p></div>'; return; }
+    if (mode === "board" && !qs) { el.innerHTML = `<div class="board">${STAGES.filter(s => s.ph < 3 || os.some(o => o.stage === s.k)).map(s => { const c = os.filter(o => o.stage === s.k); return `<div class="col"><div class="colh">${s.n} <span>${c.length} · ${eur(sum(c))}</span></div><div class="colb">${c.map(oppCard).join("") || '<p class="sm mute" style="text-align:center;margin:40px 0">Leer</p>'}</div></div>`; }).join("")}</div>`; return; }
+    el.innerHTML = [[1, "Phase 1 · Der gute Freund"], [2, "Phase 2 · Der Verhandler"], [3, "Abgeschlossen"]].map(([ph, l]) => { const c = os.filter(o => SG(o.stage).ph === ph); return c.length ? `<div class="ph">${l}</div>` + c.sort((a, b) => (a.due || "9") < (b.due || "9") ? -1 : 1).map(oppCard).join("") : ""; }).join("") || '<div class="empty">Nichts gefunden.</div>';
+  } else if (tab === "acc") {
+    const as = D.accounts.filter(a => match(a.name + " " + (a.branche || "") + " " + (a.ort || ""))).sort((a, b) => a.name.localeCompare(b.name));
+    $("crmsum").textContent = as.length + " Firmen"; el.innerHTML = as.map(accRow).join("") || '<div class="empty">Noch keine Firmen.</div>';
+  } else if (tab === "con") {
+    const cs = D.contacts.filter(c => match(cname(c) + " " + (c.rolle || "") + " " + ((A(c.account_id) || {}).name || ""))).sort((a, b) => (a.nach || "").localeCompare(b.nach || ""));
+    $("crmsum").textContent = cs.length + " Kontakte"; el.innerHTML = cs.map(conRow).join("") || '<div class="empty">Noch keine Kontakte.</div>';
+  } else {
+    const xs = scopeX().filter(x => match(x.title + " " + ((A(x.account_id) || {}).name || ""))), op = openAkt(xs).sort((a, b) => (a.day || "9") < (b.day || "9") ? -1 : 1), dn = xs.filter(x => x.done || x.type === "notiz").sort((a, b) => (b.day || "") < (a.day || "") ? -1 : 1).slice(0, 60);
+    $("crmsum").textContent = op.length + " offen";
+    el.innerHTML = ((op.length ? `<div class="ph">Offen</div><div class="card" style="padding:4px 16px">${op.map(aktRow).join("")}</div>` : "") + (dn.length ? `<div class="ph">Verlauf</div><div class="card" style="padding:4px 16px">${dn.map(aktRow).join("")}</div>` : "")) || '<div class="empty">Noch keine Aktivitäten.</div>';
+  }
+}
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.t; renderCrm(); } });
+$("tog").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { mode = b.dataset.m; renderCrm(); } });
+$("scope").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { scope = b.dataset.s; renderCrm(); } });
+$("q").addEventListener("input", e => { qs = e.target.value.trim().toLowerCase(); renderCrm(); });
+$("crmnew").addEventListener("click", () => tab === "acc" ? openForm("acc") : tab === "con" ? openForm("con") : tab === "akt" ? openForm("akt") : openForm("opp"));
+document.addEventListener("click", e => {
+  if (e.target.closest("#recb")) return;
+  const c = e.target.closest("[data-ak]"); if (c) { toggleAkt(c.dataset.ak); return; }
+  const r = e.target.closest("[data-r]"); if (r) { const [k, id] = r.dataset.r.split(":"); stack = []; openRec(k, id); }
+});
+function countAkt(x, d) { if (x.day !== day() || x.owner_id !== ME.id) return; if (x.type === "anruf") bumpK("a", d); if (x.type === "termin") bumpK("t", d); }
+function toggleAkt(id) { const x = X(id); if (!x) return; const done = !x.done; upd("activities", x, { done, day: x.day || day() }); countAkt(x, done ? 1 : -1); refresh(); if ($("rec").classList.contains("on") && cur) openRec(cur.k, cur.id); }
+
+/* ======================= Datensätze ======================= */
+let stack = [], cur = null;
+const F = (l, v) => v ? `<div><span>${l}</span><b>${esc(v)}</b></div>` : "";
+const FH = (l, h) => h ? `<div><span>${l}</span><b>${h}</b></div>` : "";
+const telh = v => esc(String(v).replace(/[^\d+]/g, ""));
+const tel = v => v ? `<a class="lnk" href="tel:${telh(v)}">${esc(v)}</a>` : "";
+const mail = v => v ? `<a class="lnk" href="mailto:${esc(v)}">${esc(v)}</a>` : "";
+const callRow = c => c && (c.tel || c.mail) ? `<div class="callrow">${c.tel ? `<a href="tel:${telh(c.tel)}">${svg("anruf")} Anrufen</a>` : "<span></span>"}${c.mail ? `<a href="mailto:${esc(c.mail)}">${svg("mail")} E-Mail</a>` : ""}</div>` : "";
+function timeline(f) { const xs = D.activities.filter(f).sort((a, b) => (!a.done && b.done) ? -1 : (a.done && !b.done) ? 1 : (b.day || "") < (a.day || "") ? -1 : 1); return `<div class="card" style="padding:4px 16px">${xs.map(aktRow).join("") || '<p class="sm mute" style="margin:12px 0">Noch keine Aktivitäten.</p>'}</div>`; }
+const chkScore = o => Math.round(CHK.filter(([k]) => (o.chk || {})[k]).length / CHK.length * 100);
+function chkCard(o) { if (SG(o.stage).ph === 3) return ""; const g = gaps(o); return `<div class="card"><div class="row"><div class="lbl">Methoden-Check aus dem Buch</div><b>${chkScore(o)} %</b></div>${g.length ? `<p class="sm late" style="margin:6px 0 0">Für die Phase ${SG(o.stage).n} fehlt noch: ${g.map(CL).join(", ")}.</p>` : ""}<div style="margin-top:6px">${CHK.map(([k, l]) => `<button class="cl${(o.chk || {})[k] ? " done" : ""}" type="button" data-chk="${k}"><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>${l}</span></button>`).join("")}</div></div>`; }
+function prepCard(o) {
+  if (o._prepLoading) return `<div class="card"><div class="lbl">Spickzettel wird erstellt …</div><div class="skel" style="width:90%"></div><div class="skel" style="width:60%"></div></div>`;
+  if (!o.prep) return ""; const j = o.prep.j || {}, L = a => Array.isArray(a) ? a : [];
+  return `<div class="card prep"><div class="row"><div class="lbl">Spickzettel · ${rel(o.prep.d)}</div><button class="btn ghost" type="button" data-a="prep" style="min-height:36px;padding:4px 0">Neu erstellen</button></div><p style="margin:4px 0 0;font-weight:600">${esc(j.ziel)}</p><h4>Fragen</h4><ul>${L(j.fragen).map(f => `<li>${esc(f)}</li>`).join("")}</ul><h4>Wahrscheinliche Einwände</h4><ul>${L(j.einwaende).map(x => `<li><b>${esc(x.e)}</b><br>${esc(x.a)}</li>`).join("")}</ul><h4>Abschluss</h4><p style="margin:0">${esc(j.abschluss)}</p>${j.achtung ? `<p class="sm late" style="margin:10px 0 0">${esc(j.achtung)}</p>` : ""}</div>`;
+}
+function openRec(k, id) {
+  cur = { k, id }; const b = $("recb"); let h = `<div class="grab"></div>${stack.length ? '<button class="btn ghost" type="button" id="rback" style="padding-left:0">← Zurück</button>' : ""}`;
+  if (k === "opp") {
+    const o = O(id); if (!o) return closeRec(); const a = A(o.account_id) || {}, c = C(o.contact_id), s = SG(o.stage), i = STAGES.indexOf(s);
+    h += `<div class="lbl">Deal${o.owner_id !== ME.id ? " · " + esc(mname(o.owner_id)) : ""}</div><div class="row" style="align-items:flex-start"><div><h2 style="font-size:26px">${esc(o.name)}</h2><button class="rec flat" type="button" data-r="acc:${o.account_id}" style="margin-top:4px;color:var(--blue);font-weight:600">${esc(a.name || "Ohne Firma")}</button></div><div style="text-align:right"><div style="font-size:22px;font-weight:800;white-space:nowrap">${eur(o.wert)}</div><div class="sm mute">${s.p} % · ${eur(o.wert * s.p / 100)} gewichtet</div></div></div>
+    <div class="path">${STAGES.filter(x => x.k !== "lost" || o.stage === "lost").map((x, j) => `<button type="button" data-st="${x.k}" class="${x.k === o.stage ? "cur" : j < i && o.stage !== "lost" ? "past" : ""}">${x.n}</button>`).join("")}</div>
+    <div class="book"><div class="lbl">Aus dem Buch · ${s.c}</div><p style="margin:4px 0 0">${s.t}</p></div>
+    <div class="card"><div class="lbl">Nächster Schritt</div><p style="margin:4px 0 0;font-weight:600">${esc(o.next || "Kein nächster Schritt")}</p>${o.due ? `<p class="sm ${oppLate(o) ? "late" : "mute"}" style="margin:2px 0 0">${oppLate(o) ? "Überfällig seit " : "Fällig "}${rel(o.due)}</p>` : ""}</div>
+    <div class="card"><div class="flds">${F("Ansprechpartner", cname(c))}${F("Abschluss geplant", o.close ? fdate(o.close) : "")}${F("Erstellt", fdate(o.created))}${F("Abgeschlossen", o.closed ? fdate(o.closed) : "")}${F("Verlustgrund", o.lost)}${F("Beschreibung", o.descr)}</div>${callRow(c)}</div>
+    ${chkCard(o)}${prepCard(o)}
+    <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
+    ${s.ph < 3 ? `<div class="two" style="margin-top:8px"><button class="btn" type="button" data-a="won" style="color:var(--good)">Gewonnen</button><button class="btn" type="button" data-a="lost" style="color:var(--mute)">Verloren</button></div><div class="acts"><button class="btn" type="button" data-a="prep">Vorbereiten</button><button class="btn" type="button" data-a="train">Üben</button><button class="btn" type="button" data-a="deb">Nachbereiten</button></div>` : ""}
+    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.opportunity_id === o.id)}`;
+  } else if (k === "acc") {
+    const a = A(id); if (!a) return closeRec(); const cs = D.contacts.filter(c => c.account_id === id), os = D.opportunities.filter(o => o.account_id === id);
+    h += `<div class="lbl">Firma</div><h2 style="font-size:26px">${esc(a.name)}</h2>
+    <div class="card"><div class="flds">${F("Branche", a.branche)}${F("Mitarbeiter", a.ma)}${F("Umsatz", a.umsatz)}${F("Ort", a.ort)}${FH("Telefon", tel(a.tel))}${F("Website", a.web)}${F("Notiz", a.notiz)}</div>${!(a.branche || a.ma || a.ort || a.tel || a.web) ? '<p class="sm mute" style="margin:0">Noch keine Details. Mitarbeiterzahl und Umsatz helfen beim Qualifizieren.</p>' : ""}</div>
+    <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
+    <div class="rl"><h3>Deals (${os.length}) <button class="btn ghost" type="button" data-a="newopp">+ Deal</button></h3></div>${os.map(oppCard).join("") || '<p class="sm mute">Noch keine Deals.</p>'}
+    <div class="rl"><h3>Kontakte (${cs.length}) <button class="btn ghost" type="button" data-a="newcon">+ Kontakt</button></h3></div>${cs.map(conRow).join("") || '<p class="sm mute">Noch keine Kontakte.</p>'}
+    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.account_id === id)}`;
+  } else if (k === "con") {
+    const c = C(id); if (!c) return closeRec(); const a = A(c.account_id) || {};
+    h += `<div class="lbl">Kontakt</div><h2 style="font-size:26px">${esc(cname(c))}</h2><p class="mute" style="margin:4px 0 0">${esc(c.rolle || "")}</p><button class="rec flat" type="button" data-r="acc:${c.account_id}" style="margin-top:4px;color:var(--blue);font-weight:600">${esc(a.name || "")}</button>
+    <div class="card"><div class="flds">${FH("Telefon", tel(c.tel))}${FH("E-Mail", mail(c.mail))}${F("Entscheider", c.dm ? "Ja" : "")}${F("Notiz", c.notiz)}</div>${callRow(c)}</div>
+    <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
+    <div class="rl"><h3>Deals</h3></div>${D.opportunities.filter(o => o.contact_id === id).map(oppCard).join("") || '<p class="sm mute">Keine Deals.</p>'}
+    <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.contact_id === id)}`;
+  } else {
+    const x = X(id); if (!x) return closeRec();
+    h += `<div class="lbl">${TY[x.type] || ""}</div><h2 style="font-size:24px">${esc(x.title)}</h2><div class="card"><div class="flds">${F("Firma", (A(x.account_id) || {}).name)}${F("Kontakt", cname(C(x.contact_id)))}${F("Deal", (O(x.opportunity_id) || {}).name)}${F("Datum", x.day ? fdate(x.day) : "")}${F("Uhrzeit", x.time)}${F("Status", x.type === "notiz" ? "" : x.done ? "Erledigt" : "Offen")}${F("Ergebnis", x.res)}${x.owner_id !== ME.id ? F("Von", mname(x.owner_id)) : ""}</div></div><div class="two" style="margin-top:14px"><button class="btn" type="button" data-a="edit">Bearbeiten</button>${x.type !== "notiz" ? `<button class="btn pri" type="button" data-a="toggle">${x.done ? "Wieder öffnen" : "Erledigt"}</button>` : ""}</div>`;
+  }
+  h += `<button class="btn red full" type="button" data-a="del" style="margin-top:18px">Löschen</button><button class="btn ghost full" type="button" data-close>Schließen</button>`;
+  b.innerHTML = h; $("rec").classList.add("on"); if ($("rback")) $("rback").onclick = () => { const p = stack.pop(); openRec(p.k, p.id); };
+}
+function closeRec() { $("rec").classList.remove("on"); stack = []; cur = null; }
+$("recb").addEventListener("click", e => {
+  const ak = e.target.closest("[data-ak]"); if (ak) { toggleAkt(ak.dataset.ak); return; }
+  const r = e.target.closest("[data-r]"); if (r) { const [k, id] = r.dataset.r.split(":"); stack.push(cur); openRec(k, id); return; }
+  const st = e.target.closest("[data-st]"); if (st && cur.k === "opp") { setStage(O(cur.id), st.dataset.st); return; }
+  const ck = e.target.closest("[data-chk]"); if (ck && cur.k === "opp") { const o = O(cur.id), chk = Object.assign({}, o.chk || {}); chk[ck.dataset.chk] = !chk[ck.dataset.chk]; upd("opportunities", o, { chk }); openRec("opp", o.id); refresh(); return; }
+  const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, { k, id } = cur;
+  if (a === "edit") openForm(k, k === "opp" ? O(id) : k === "acc" ? A(id) : k === "con" ? C(id) : X(id));
+  if (a === "log") openForm("akt", null, k === "opp" ? { account_id: O(id).account_id, opportunity_id: id, contact_id: O(id).contact_id } : k === "acc" ? { account_id: id } : { account_id: C(id).account_id, contact_id: id });
+  if (a === "newopp") openForm("opp", null, { account_id: id }); if (a === "newcon") openForm("con", null, { account_id: id });
+  if (a === "toggle") toggleAkt(id);
+  if (a === "won") setStage(O(id), "won"); if (a === "lost") openForm("lost", O(id));
+  if (a === "coach") coachAbout(k, id);
+  if (a === "prep") makePrep(id); if (a === "train") trainReal(id); if (a === "deb") { closeRec(); openDeb(id); }
+  if (a === "del") { if (b.textContent !== "Wirklich löschen?") { b.textContent = "Wirklich löschen?"; return; } del(k === "opp" ? "opportunities" : k === "acc" ? "accounts" : k === "con" ? "contacts" : "activities", id); closeRec(); refresh(); }
+});
+function setStage(o, k) {
+  if (!o || o.stage === k) return; if (k === "lost") return openForm("lost", o);
+  const own = o.owner_id === ME.id; let closed = o.closed || null;
+  if (k === "won") { closed = day(); if (own) bumpK("s", 1); } else { if (o.stage === "won" && own) bumpK("s", -1); closed = null; }
+  if (o.stage === "kontakt" && k === "bedarf" && own) bumpK("t", 1);
+  add("activities", { type: "notiz", account_id: o.account_id, opportunity_id: o.id, title: "Phase: " + SG(k).n, day: day(), done: true });
+  upd("opportunities", o, { stage: k, closed, lost: null }); openRec("opp", o.id); refresh();
+}
+
+/* ======================= Formulare ======================= */
+let fk = null, fo = null;
+const opt = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(l)}</option>`).join("");
+const accOpts = v => `<option value="">Bitte wählen</option>` + opt(D.accounts.slice().sort((a, b) => a.name.localeCompare(b.name)).map(a => [a.id, a.name]), v);
+const conOpts = (acc, v) => `<option value="">Kein Kontakt</option>` + opt(D.contacts.filter(c => !acc || c.account_id === acc).map(c => [c.id, cname(c)]), v);
+const oppOpts = (acc, v) => `<option value="">Kein Deal</option>` + opt(D.opportunities.filter(o => !acc || o.account_id === acc).map(o => [o.id, o.name + " (" + SG(o.stage).n + ")"]), v);
+const inp = (id, l, v, t = "text", x = "") => `<div class="f"><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v ?? "")}" ${x}></div>`;
+const ta = (id, l, v) => `<div class="f"><label for="${id}">${l}</label><textarea id="${id}" rows="2">${esc(v ?? "")}</textarea></div>`;
+function openForm(k, o, pre = {}) {
+  fk = k; fo = o; const v = Object.assign({}, pre, o || {}); let h = "";
+  if (k === "acc") { $("frmt").textContent = o ? "Firma bearbeiten" : "Neue Firma"; h = inp("f-name", "Firmenname", v.name, "text", "required") + `<div class="two">${inp("f-branche", "Branche", v.branche)}${inp("f-ort", "Ort", v.ort)}</div><div class="two">${inp("f-ma", "Mitarbeiter", v.ma, "text", 'inputmode="numeric"')}${inp("f-umsatz", "Umsatz", v.umsatz, "text", 'placeholder="z. B. 8 Mio. €"')}</div>` + inp("f-tel", "Telefon", v.tel, "tel") + inp("f-web", "Website", v.web) + ta("f-notiz", "Notiz", v.notiz); }
+  else if (k === "con") { $("frmt").textContent = o ? "Kontakt bearbeiten" : "Neuer Kontakt"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc" required>${accOpts(v.account_id)}</select></div><div class="two">${inp("f-vor", "Vorname", v.vor, "text", "required")}${inp("f-nach", "Nachname", v.nach)}</div>` + inp("f-rolle", "Position", v.rolle, "text", 'placeholder="z. B. Geschäftsführer"') + `<div class="two">${inp("f-tel", "Telefon", v.tel, "tel")}${inp("f-mail", "E-Mail", v.mail, "email")}</div><div class="f"><label><input type="checkbox" id="f-dm" ${v.dm ? "checked" : ""} style="width:auto;margin-right:8px">Entscheider</label></div>`; }
+  else if (k === "opp") { $("frmt").textContent = o ? "Deal bearbeiten" : "Neuer Deal"; h = `<div class="f"><label for="f-acc">Firma</label><select id="f-acc">${accOpts(v.account_id)}</select></div>` + (o ? "" : inp("f-newacc", "Oder neue Firma anlegen", "", "text", 'placeholder="Firmenname"')) + inp("f-name", "Deal-Name", v.name || "Neukunde", "text", "required") + `<div class="two">${inp("f-wert", "Wert in €", v.wert || "", "text", 'inputmode="numeric"')}${inp("f-close", "Abschluss geplant", v.close, "date")}</div><div class="f"><label for="f-con">Ansprechpartner</label><select id="f-con">${conOpts(v.account_id, v.contact_id)}</select></div>` + inp("f-next", "Nächster Schritt", v.next ?? (o ? "" : "Erstkontakt")) + inp("f-due", "Fällig am", v.due || (o ? "" : day()), "date") + ta("f-descr", "Beschreibung", v.descr); }
+  else if (k === "akt") { $("frmt").textContent = o ? "Aktivität bearbeiten" : "Aktivität loggen"; h = `<div class="f"><label for="f-type">Art</label><select id="f-type">${opt(Object.entries(TY), v.type || "anruf")}</select></div>` + inp("f-title", "Betreff", v.title, "text", 'required placeholder="z. B. Erstgespräch mit Geschäftsführer"') + `<div class="f"><label for="f-acc">Firma</label><select id="f-acc">${accOpts(v.account_id)}</select></div><div class="two"><div class="f"><label for="f-con">Kontakt</label><select id="f-con">${conOpts(v.account_id, v.contact_id)}</select></div><div class="f"><label for="f-opp">Deal</label><select id="f-opp">${oppOpts(v.account_id, v.opportunity_id)}</select></div></div><div class="two">${inp("f-day", "Datum", v.day || day(), "date")}${inp("f-time", "Uhrzeit", v.time || "", "time")}</div>` + ta("f-res", "Ergebnis", v.res) + `<div class="f"><label><input type="checkbox" id="f-done" ${o ? (v.done ? "checked" : "") : "checked"} style="width:auto;margin-right:8px">Erledigt (aus: als offene Aufgabe planen)</label></div>`; }
+  else if (k === "lib") { $("frmt").textContent = o ? "Einwand bearbeiten" : "Neuer Einwand"; h = inp("f-e", "Einwand des Kunden", v.e, "text", "required") + `<div class="f"><label for="f-a">Deine beste Antwort</label><textarea id="f-a" rows="4">${esc(v.a ?? "")}</textarea></div>`; }
+  else if (k === "lost") { $("frmt").textContent = "Deal verloren"; h = `<div class="f"><label for="f-lost">Grund</label><select id="f-lost">${opt(LOSTR.map(x => [x, x]), LOSTR[0])}</select></div><p class="sm mute">${esc(SG("lost").t)}</p>`; }
+  $("frmb").innerHTML = h; $("frm").classList.add("on");
+  const fa = $("f-acc"); if (fa && (k === "opp" || k === "akt")) fa.onchange = () => { $("f-con").innerHTML = conOpts(fa.value, ""); if ($("f-opp")) $("f-opp").innerHTML = oppOpts(fa.value, ""); };
+}
+const val = id => ($(id) ? $(id).value.trim() : "");
+$("frmf").addEventListener("submit", e => {
+  e.preventDefault(); let r = fo; const kind = fk === "lost" ? "opp" : fk;
+  if (fk === "acc") { const d = { name: val("f-name"), branche: val("f-branche"), ort: val("f-ort"), ma: val("f-ma"), umsatz: val("f-umsatz"), tel: val("f-tel"), web: val("f-web"), notiz: val("f-notiz") }; if (r) upd("accounts", r, d); else r = add("accounts", d); }
+  else if (fk === "con") { if (!val("f-acc")) { $("f-acc").focus(); return; } const d = { account_id: val("f-acc"), vor: val("f-vor"), nach: val("f-nach"), rolle: val("f-rolle"), tel: val("f-tel"), mail: val("f-mail"), dm: $("f-dm").checked }; if (r) upd("contacts", r, d); else r = add("contacts", d); }
+  else if (fk === "opp") {
+    let acc = val("f-acc"); if (!acc && val("f-newacc")) acc = add("accounts", { name: val("f-newacc") }).id; if (!acc) { $("f-acc").focus(); return; }
+    const d = { account_id: acc, name: val("f-name"), wert: Math.max(0, parseInt(val("f-wert").replace(/\D/g, ""), 10) || 0), close: nz(val("f-close")), contact_id: nz(val("f-con")), next: val("f-next"), due: nz(val("f-due")), descr: val("f-descr") };
+    if (r) upd("opportunities", r, d); else r = add("opportunities", Object.assign({ stage: "lead", chk: {} }, d));
+  }
+  else if (fk === "akt") {
+    const d = { type: val("f-type"), title: val("f-title"), account_id: nz(val("f-acc")), contact_id: nz(val("f-con")), opportunity_id: nz(val("f-opp")), day: nz(val("f-day")), time: nz(val("f-time")), res: val("f-res"), nt: false, done: $("f-done").checked || val("f-type") === "notiz" };
+    if (r) { if (r.done) countAkt(r, -1); upd("activities", r, d); } else r = add("activities", d); if (r.done) countAkt(r, 1);
+  }
+  else if (fk === "lib") { const d = { e: val("f-e"), a: val("f-a") }; if (r) upd("objections", r, d); else r = add("objections", Object.assign({ n: 1, src: "Eigene" }, d)); }
+  else if (fk === "lost") { if (r.stage === "won" && r.owner_id === ME.id) bumpK("s", -1); const lost = val("f-lost"); upd("opportunities", r, { stage: "lost", lost, closed: day() }); add("activities", { type: "notiz", account_id: r.account_id, opportunity_id: r.id, title: "Verloren: " + lost, day: day(), done: true }); }
+  $("frm").classList.remove("on"); refresh();
+  if (kind === "lib") { renderLib(); return; }
+  if ($("rec").classList.contains("on") && cur) openRec(cur.k, cur.id); else if (kind !== "akt") { stack = []; openRec(kind, r.id); }
+});
+
+/* ======================= Spickzettel, Üben, Nachbereiten ======================= */
+async function makePrep(id) {
+  const o = O(id); if (!o) return; if (!aiOK()) return toast("Der Coach ist gerade nicht verfügbar.");
+  o._prepLoading = true; openRec("opp", id);
+  try {
+    const a = A(o.account_id) || {}, c = C(o.contact_id);
+    const j = await askJson(`Du bist ein Verkaufs-Coach. ${METHOD}\n${profileText()}\nErstelle einen Spickzettel für das nächste Gespräch in diesem Deal: ${o.name} mit ${a.name} (${[a.branche, a.ma ? a.ma + " Mitarbeiter" : ""].filter(Boolean).join(", ")}), Ansprechpartner ${cname(c) || "unbekannt"}${c && c.rolle ? " (" + c.rolle + ")" : ""}, Wert ${eur(o.wert)}, Phase ${SG(o.stage).n}, nächster Schritt: ${o.next || "offen"}. Lücken im Methoden-Check: ${gaps(o).map(CL).join(", ") || "keine"}. Notizen: ${D.activities.filter(x => x.opportunity_id === id).slice(-6).map(x => x.title + (x.res ? " – " + x.res : "")).join(" | ") || "keine"}.\nJSON auf Deutsch: {"ziel":"Ziel des Gesprächs in einem Satz","fragen":["3 bis 5 offene Fragen, wörtlich"],"einwaende":[{"e":"wahrscheinlicher Einwand","a":"Antwort wörtlich nach der Methode"}],"abschluss":"Abschlussfrage oder Vorschlag für den nächsten Schritt, wörtlich","achtung":"ein Satz, worauf er achten muss"}`);
+    upd("opportunities", o, { prep: { d: day(), j } });
+  } catch (e) { toast(aiErr(e)); }
+  delete o._prepLoading; if (cur && cur.id === id && $("rec").classList.contains("on")) openRec("opp", id);
+}
+function trainReal(id) {
+  const o = O(id), a = A(o.account_id) || {}, c = C(o.contact_id), nm = cname(c) || "der Ansprechpartner";
+  const notes = D.activities.filter(x => x.opportunity_id === id && (x.res || x.type === "notiz")).map(x => x.res || x.title).join(" | ");
+  const sc = { n: "Übung: " + nm + " (" + (a.name || "") + ")", p: `${nm}${c && c.rolle ? ", " + c.rolle : ""} bei ${a.name} (${a.branche || "Mittelstand"}${a.ma ? ", " + a.ma + " Mitarbeiter" : ""}). Es geht um den Deal ${o.name} im Wert von ${eur(o.wert)}, aktuell in der Phase ${SG(o.stage).n}. Was der Verkäufer bisher über dich weiß: ${notes || "wenig"}. Verhalte dich genau so und bring die bekannten Einwände.`, o: `${c && c.nach ? c.nach : "Ja"}, hallo. Sie wollten wegen ${o.name} noch mal sprechen?` };
+  closeRec(); go("coach"); setC("chat"); startRp(sc);
+}
+let debJ = null;
+function openDeb(oid) {
+  $("deb-opp").innerHTML = `<option value="">Kein Deal</option>` + openOf(mineO()).map(o => `<option value="${o.id}"${o.id === oid ? " selected" : ""}>${esc((A(o.account_id) || {}).name + " – " + o.name)}</option>`).join("");
+  $("deb-t").value = ""; $("debres").innerHTML = ""; $("debgo").textContent = "Auswerten"; $("mic").hidden = !dicta; $("micst").hidden = !dicta; $("deb").classList.add("on");
+}
+$("debgo").addEventListener("click", async () => {
+  const t = $("deb-t").value.trim(); if (!t) return; const oid = $("deb-opp").value, o = O(oid);
+  if (!aiOK()) { add("activities", { type: "notiz", account_id: o ? o.account_id : null, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: t.slice(0, 80), res: t, day: day(), done: true }); $("deb").classList.remove("on"); refresh(); toast("Als Notiz gespeichert."); return; }
+  $("debgo").disabled = true; $("debgo").textContent = "Coach wertet aus …";
+  try { debJ = await askJson(`Ein Verkäufer hat nach einem Kundengespräch diese Notiz diktiert:\n"""${t}"""\nDeal: ${o ? (A(o.account_id) || {}).name + " – " + o.name + ", Phase " + SG(o.stage).n + ", nächster Schritt " + (o.next || "offen") : "keiner"}. Heute ist ${new Date().toLocaleDateString("de-DE", { weekday: "long" })}, der ${day()}.\n${METHOD}\nJSON: {"typ":"anruf oder termin oder mail","titel":"max. 8 Wörter","ergebnis":"Zusammenfassung in 1 bis 2 Sätzen","next":"nächster Schritt, max. 8 Wörter, oder leer","date":"Datum des nächsten Schritts als YYYY-MM-DD oder leer","stage":"lead, kontakt, bedarf, angebot, verh, won, lost oder leer, wenn sich die Phase nicht ändert","checks":{"bedarf":null,"entscheider":null,"budget":null,"zeitplan":null,"preis":null,"abschluss":null},"einwaende":[{"e":"Einwand des Kunden","a":"gute Antwort nach der Methode, wörtlich"}]}. Setze in checks nur true, wenn die Notiz es klar belegt, sonst null.`); renderDebRes(o); }
+  catch (e) { $("debres").innerHTML = `<p class="sm late">${esc(aiErr(e))}</p>`; }
+  $("debgo").disabled = false; $("debgo").textContent = "Neu auswerten";
+});
+function renderDebRes(o) {
+  const j = debJ || {}, ch = Object.entries(j.checks || {}).filter(([k, v]) => v === true && CHK.some(c => c[0] === k) && !(o && (o.chk || {})[k])), ew = (Array.isArray(j.einwaende) ? j.einwaende : []).filter(x => x && x.e), st = o && STAGES.some(x => x.k === j.stage) && j.stage !== o.stage ? j.stage : "", okDate = /^\d{4}-\d{2}-\d{2}$/.test(j.date || "");
+  const row = (id, l, v) => `<label class="ap"><input type="checkbox" id="${id}" checked><span><b>${l}</b><br><span class="sm">${v}</span></span></label>`;
+  $("debres").innerHTML = `<div class="card"><div class="lbl">Vorschlag vom Coach</div>${row("ap-a", esc(TY[j.typ] || "Notiz") + ": " + esc(j.titel || "Gespräch"), esc(j.ergebnis || ""))}${j.next && o ? row("ap-n", "Nächster Schritt", esc(j.next) + (okDate ? " · " + fdate(j.date) : "")) : ""}${st ? row("ap-s", "Phase ändern", SG(o.stage).n + " → " + SG(st).n) : ""}${ch.length ? row("ap-c", "Methoden-Check abhaken", ch.map(([k]) => CL(k)).join(", ")) : ""}${ew.length ? row("ap-e", ew.length + (ew.length === 1 ? " Einwand" : " Einwände") + " in die Bibliothek", ew.map(x => esc(x.e)).join(" · ")) : ""}<button class="btn pri full" type="button" id="apgo" style="margin-top:12px">Übernehmen</button></div>`;
+  $("apgo").onclick = () => {
+    const on = id => $(id) && $(id).checked;
+    if (on("ap-a")) { const x = add("activities", { type: TY[j.typ] ? j.typ : "notiz", account_id: o ? o.account_id : null, opportunity_id: o ? o.id : null, contact_id: o ? o.contact_id : null, title: String(j.titel || "Gespräch"), res: String(j.ergebnis || ""), day: day(), done: true }); countAkt(x, 1); }
+    if (on("ap-n") && o) upd("opportunities", o, okDate ? { next: String(j.next), due: j.date } : { next: String(j.next) });
+    if (on("ap-c") && o) { const chk = Object.assign({}, o.chk || {}); ch.forEach(([k]) => chk[k] = true); upd("opportunities", o, { chk }); }
+    if (on("ap-e")) ew.forEach(x => { const ex = D.objections.find(l => l.e.toLowerCase() === String(x.e).toLowerCase()); if (ex) upd("objections", ex, { n: (ex.n || 0) + 1 }); else add("objections", { e: String(x.e), a: String(x.a || ""), n: 1, src: o ? (A(o.account_id) || {}).name : "Gespräch" }); });
+    $("deb").classList.remove("on");
+    if (on("ap-s") && o) setStage(o, st); else if (o) { stack = []; openRec("opp", o.id); }
+    refresh(); toast("Übernommen.");
+  };
+}
+
+/* ======================= Coach und Bibliothek ======================= */
+let rp = null, busy = false, cmode = "chat", lq = "";
+function bubble(cls, who, text) { const m = document.createElement("div"); m.className = "m " + cls; if (who) { const w = document.createElement("span"); w.className = "w"; w.textContent = who; m.append(w); } const t = document.createElement("span"); t.textContent = text; m.append(t); $("chat").append(m); window.scrollTo(0, document.body.scrollHeight); return t; }
+function renderCoach() {
+  $("chat").innerHTML = "";
+  if (!D.messages.length) {
+    bubble("c", "Coach", `Hi${P().name ? " " + P().name : ""}. Ich kenne deine Pipeline. Frag mich zu einem Deal, einem Einwand, oder lass uns ein Rollenspiel machen.`);
+    const s = document.createElement("div"); s.className = "sugg";
+    [["Welcher Deal braucht heute am meisten Aufmerksamkeit?", "q"], ["Kunde sagt: zu teuer. Was tun?", "q"], ["Rollenspiel starten", "rp"]].forEach(([l, k]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.onclick = () => k === "rp" ? pickRp() : sendMsg(l); s.append(b); });
+    $("chat").append(s);
+  }
+  D.messages.forEach(m => bubble(m.r, m.r === "u" ? "" : m.r === "k" ? "Kunde" : "Coach", m.t));
+  $("mode").style.display = rp ? "flex" : "none";
+  if (cmode === "lib") renderLib();
+}
+function pickRp() { bubble("c", "Coach", "Gegen wen willst du üben?"); const s = document.createElement("div"); s.className = "sugg"; SCEN.forEach(sc => { const b = document.createElement("button"); b.type = "button"; b.textContent = sc.n; b.onclick = () => startRp(sc); s.append(b); }); $("chat").append(s); window.scrollTo(0, document.body.scrollHeight); }
+function startRp(sc) { rp = { sc, log: [{ r: "k", t: sc.o }] }; addMsg("c", "Rollenspiel: " + sc.n + ". Ich bin jetzt dein Kunde."); addMsg("k", sc.o); $("modet").textContent = "Rollenspiel: " + sc.n; renderCoach(); }
+function coachAbout(k, id) {
+  let t = "";
+  if (k === "opp") { const o = O(id), a = A(o.account_id) || {}, c = C(o.contact_id); t = `Hilf mir beim Deal „${o.name}“ mit ${a.name || "?"}${c ? " (Ansprechpartner " + cname(c) + (c.rolle ? ", " + c.rolle : "") + ")" : ""}, Wert ${eur(o.wert)}, Phase ${SG(o.stage).n}. Nächster Schritt: ${o.next || "offen"}. Letzte Aktivitäten: ${D.activities.filter(x => x.opportunity_id === id).slice(-5).map(x => TY[x.type] + ": " + x.title + (x.res ? " – " + x.res : "")).join(" | ") || "keine"}. Was soll ich jetzt konkret tun und sagen?`; }
+  else if (k === "acc") { const a = A(id); t = `Wie gehe ich die Firma ${a.name} am besten an? ${[a.branche, a.ma ? a.ma + " Mitarbeiter" : "", a.ort].filter(Boolean).join(", ")}. Kontakte: ${D.contacts.filter(c => c.account_id === id).map(c => cname(c) + (c.rolle ? " (" + c.rolle + ")" : "")).join(", ") || "keine"}.`; }
+  else { const c = C(id); t = `Wie führe ich das nächste Gespräch mit ${cname(c)}${c.rolle ? ", " + c.rolle : ""} von ${(A(c.account_id) || {}).name || "?"}?`; }
+  closeRec(); go("coach"); setC("chat"); sendMsg(t);
+}
+async function sendMsg(text) {
+  if (busy) return; const v = (text || $("say").value).trim(); if (!v) return; $("say").value = "";
+  addMsg("u", v); bubble("u", "", v); busy = true; $("send").disabled = true;
+  const out = bubble(rp ? "k" : "c", rp ? "Kunde" : "Coach", "…"); let p;
+  if (rp) { rp.log.push({ r: "v", t: v }); p = `Du spielst in einem Verkaufstraining einen Kunden: ${rp.sc.p}\nDer Verkäufer verkauft: ${P().prod || "ein Produkt für Firmen"}.\nBleib in der Rolle. Antworte auf Deutsch in 1 bis 3 kurzen, natürlichen Sätzen. Mach es realistisch schwer, aber lass dich schrittweise überzeugen, wenn er gute offene Fragen stellt, zuhört, zusammenfasst und klar nach dem nächsten Schritt fragt. Nur die gesprochene Antwort.\n\nGespräch:\n${rp.log.map(m => (m.r === "k" ? "Kunde: " : "Verkäufer: ") + m.t).join("\n")}\n\nKunde:`; }
+  else p = `Du bist ein persönlicher Verkaufs-Coach, direkt, warm und konkret, ohne Floskeln. ${METHOD}\n${profileText()}\nAntworte auf Deutsch, kurz (höchstens 7 Sätze), mit konkreten Beispielsätzen, die er wörtlich sagen kann. Beziehe dich auf die Phase aus dem Buch, wenn es passt. Kein Markdown.\n\nBisheriger Chat:\n${D.messages.slice(-10).map(m => (m.r === "u" ? "Verkäufer: " : "Coach: ") + m.t).join("\n")}\n\nCoach:`;
+  try { const t = (await ask(p, "quick")).trim(); out.textContent = t; addMsg(rp ? "k" : "c", t); if (rp) rp.log.push({ r: "k", t }); }
+  catch (e) { out.textContent = aiOK() ? aiErr(e) : "Der Coach ist in dieser Version nicht verbunden."; }
+  busy = false; $("send").disabled = false;
+}
+$("send").addEventListener("click", () => sendMsg());
+$("say").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMsg(); } });
+$("endrp").addEventListener("click", async () => {
+  if (!rp || busy) return; const log = rp.log; rp = null; $("mode").style.display = "none";
+  if (log.length < 3) { addMsg("c", "Zu kurz für eine Auswertung."); return renderCoach(); }
+  busy = true; const out = bubble("c", "Coach", "Ich werte aus …");
+  try {
+    const j = await askJson(`Du bist ein strenger, fairer Vertriebstrainer. ${METHOD}\nBewerte dieses Gespräch:\n${log.map(m => (m.r === "k" ? "Kunde: " : "Verkäufer: ") + m.t).join("\n")}\nJSON: {"gesamt":0-10,"freund":0-10,"verhandler":0-10,"einwand":0-10,"abschluss":0-10,"tipps":["drei Tipps auf Deutsch, je ein Satz mit Beispielsatz"]}`);
+    const n = x => Math.max(0, Math.min(10, Number(x) || 0)); const t = "Note: " + n(j.gesamt) + " von 10\nGuter Freund: " + n(j.freund) + "   Verhandler: " + n(j.verhandler) + "\nEinwände: " + n(j.einwand) + "   Abschluss: " + n(j.abschluss) + "\n\n" + (Array.isArray(j.tipps) ? j.tipps.slice(0, 3).map((x, i) => (i + 1) + ". " + x).join("\n") : "");
+    out.textContent = t; addMsg("c", t);
+  } catch (e) { out.textContent = aiErr(e); }
+  busy = false;
+});
+function setC(m) { cmode = m; document.querySelectorAll("#cseg button").forEach(b => b.classList.toggle("on", b.dataset.c === m)); $("libv").hidden = m !== "lib"; $("chatv").hidden = m !== "chat"; $("inbar").style.display = view === "coach" && m === "chat" ? "block" : "none"; if (m === "lib") renderLib(); }
+$("cseg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setC(b.dataset.c); });
+$("lq").addEventListener("input", e => { lq = e.target.value.trim().toLowerCase(); renderLib(); });
+function renderLib() {
+  const ls = D.objections.filter(l => !lq || (l.e + " " + (l.a || "")).toLowerCase().includes(lq)).sort((a, b) => (b.n || 0) - (a.n || 0));
+  $("libn").textContent = D.objections.length + " Einwände" + (LOCAL ? "" : " · für die ganze Firma");
+  $("lib").innerHTML = ls.map(l => `<div class="lc"><div class="e">„${esc(l.e)}“</div><p class="a">${esc(l.a)}</p><div class="row" style="margin-top:8px"><span class="sm mute">${l.n || 1}× · ${esc(l.src || "")}</span><span style="white-space:nowrap"><button class="btn ghost" type="button" data-lb="imp:${l.id}" style="min-height:36px;padding:4px 8px">Verbessern</button><button class="btn ghost" type="button" data-lb="edit:${l.id}" style="min-height:36px;padding:4px 8px">Bearbeiten</button></span></div></div>`).join("") || '<div class="empty">Noch keine Einwände. Sie kommen automatisch aus deinen Nachbereitungen, oder du legst sie selbst an.</div>';
+}
+$("lib").addEventListener("click", async e => {
+  const b = e.target.closest("[data-lb]"); if (!b) return; const [a, id] = b.dataset.lb.split(":"), l = D.objections.find(x => x.id === id); if (!l) return;
+  if (a === "edit") return openForm("lib", l);
+  if (!aiOK()) return toast("Der Coach ist gerade nicht verfügbar."); b.disabled = true; b.textContent = "…";
+  try { const t = await ask(`Du bist ein Verkaufs-Coach. ${METHOD}\nEinwand: "${l.e}"\nBisherige Antwort: "${l.a}"\nSchreib eine bessere Antwort nach der Methode: erst nachfragen und verstehen, dann ruhig antworten, mit Weg zum nächsten Schritt. Höchstens 3 Sätze, wörtlich sagbar, auf Deutsch, ohne Markdown.`, "default"); upd("objections", l, { a: t.trim() }); }
+  catch (err) { toast(aiErr(err)); }
+  renderLib();
+});
+$("libnew").addEventListener("click", () => openForm("lib"));
+
+/* ======================= Berichte ======================= */
+function stats(u) {
+  const os = D.opportunities.filter(o => o.owner_id === u), op = openOf(os), m = day().slice(0, 7), won = os.filter(o => o.stage === "won"), lost = os.filter(o => o.stage === "lost"), wm = won.filter(o => (o.closed || "").startsWith(m)), since = ago(6);
+  return { pipe: sum(op), w: weighted(os), wonM: sum(wm), wonC: wm.length, won: won.length, lost: lost.length, wr: q(won.length, won.length + lost.length), calls7: week(0, u).a, late: op.filter(oppLate).length, gaps: op.filter(o => gaps(o).length).length, akt7: D.activities.filter(x => x.owner_id === u && x.done && x.day >= since && x.type !== "notiz").length, open: op.length };
+}
+const lastTouch = o => D.activities.filter(x => x.opportunity_id === o.id && x.done && x.day).map(x => x.day).sort().pop() || o.created || day();
+function insights(os = mineO()) {
+  const out = [], lost = os.filter(o => o.stage === "lost"), won = os.filter(o => o.stage === "won"), op = openOf(os);
+  if (lost.length >= 2) { const c = {}; lost.forEach(o => c[o.lost] = (c[o.lost] || 0) + 1); const [r, n] = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; out.push(`Häufigster Verlustgrund: „${r}“ (${n} von ${lost.length}).${r === "Preis zu hoch" ? " Übe den Rollenwechsel: Preis nennen und schweigen." : ""}`); }
+  const st = op.filter(o => daysSince(lastTouch(o)) > 10); if (st.length) out.push(`${st.length} offene ${st.length === 1 ? "Deal hat" : "Deals haben"} seit über 10 Tagen keine Aktivität: ${st.slice(0, 3).map(o => (A(o.account_id) || {}).name).join(", ")}.`);
+  const g = op.filter(o => gaps(o).length); if (g.length) { const c = {}; g.forEach(o => gaps(o).forEach(k => c[k] = (c[k] || 0) + 1)); out.push(`${g.length} ${g.length === 1 ? "Deal steht" : "Deals stehen"} in Angebot oder Verhandlung mit Lücken aus Phase 1. Häufigste Lücke: ${CL(Object.entries(c).sort((a, b) => b[1] - a[1])[0][0])}.`); }
+  const w = week(), pw = week(7); if (w.a || pw.a) out.push(`Anrufe in den letzten 7 Tagen: ${w.a} (davor ${pw.a}). ${w.a < pw.a ? "Zieh das Tempo wieder an, Beständigkeit schlägt Talent." : "Gutes Tempo, halt es."}`);
+  if (won.length + lost.length >= 3) out.push(`Win-Rate ${q(won.length, won.length + lost.length)} %${won.length ? ", Ø Dealgröße gewonnen " + eur(sum(won) / won.length) : ""}.`);
+  return out;
+}
+function renderRep() {
+  header();
+  const my = mineO(), o = openOf(my), won = my.filter(x => x.stage === "won"), lost = my.filter(x => x.stage === "lost"), m = day().slice(0, 7), qy = new Date().getFullYear(), qq = Math.floor(new Date().getMonth() / 3);
+  const inQ = s => { if (!s) return false; const [y, mm] = String(s).split("-").map(Number); return y === qy && Math.floor((mm - 1) / 3) === qq; };
+  const cyc = won.filter(x => x.closed && x.created).map(x => Math.max(0, daysSince(x.created) - daysSince(x.closed))), wr = q(won.length, won.length + lost.length);
+  $("kp").innerHTML = [["Offene Pipeline", eur(sum(o))], ["Gewichteter Forecast", eur(weighted(my))], ["Gewonnen im Monat", eur(sum(won.filter(x => (x.closed || "").startsWith(m))))], ["Gewonnen im Quartal", eur(sum(won.filter(x => inQ(x.closed))))], ["Win-Rate", wr === null ? "–" : wr + " %"], ["Ø Dealgröße", won.length ? eur(sum(won) / won.length) : "–"], ["Ø Verkaufszyklus", cyc.length ? Math.round(cyc.reduce((a, b) => a + b, 0) / cyc.length) + " Tage" : "–"], ["Offene Aufgaben", openAkt(mineX()).length]].map(([l, v]) => `<div><b>${v}</b><span class="sm mute">${l}</span></div>`).join("");
+  const mx = Math.max(1, ...OPEN.map(s => sum(o.filter(x => x.stage === s.k))));
+  $("byst").innerHTML = OPEN.map(s => { const c = o.filter(x => x.stage === s.k), v = sum(c); return `<div class="hb"><span>${s.n}</span><div class="tr"><i style="width:${v / mx * 100}%"></i></div><b>${eur(v)} · ${c.length}</b></div>`; }).join("");
+  const wk = mineX().filter(x => x.done && x.day >= ago(6) && x.type !== "notiz"), types = ["anruf", "termin", "mail", "aufgabe"], am = Math.max(1, ...types.map(t => wk.filter(x => x.type === t).length));
+  $("byak").innerHTML = types.map(t => { const n = wk.filter(x => x.type === t).length; return `<div class="hb"><span>${TY[t]}</span><div class="tr"><i style="width:${n / am * 100}%"></i></div><b>${n}</b></div>`; }).join("");
+  const ds = [6, 5, 4, 3, 2, 1, 0].map(i => ago(i)), v = ds.map(d => (D.kpis.find(x => x.user_id === ME.id && x.day === d) || { a: 0 }).a || 0), vm = Math.max(1, ...v);
+  $("days").innerHTML = ds.map((d, i) => { const [y, mm, dd] = d.split("-").map(Number); return `<div><b>${v[i]}</b><i style="height:${Math.max(3, v[i] / vm * 100)}%"></i>${new Date(y, mm - 1, dd).toLocaleDateString("de-DE", { weekday: "short" }).slice(0, 2)}</div>`; }).join("");
+  $("lostc").hidden = !lost.length; const lm = Math.max(1, ...LOSTR.map(r => lost.filter(x => x.lost === r).length));
+  $("lost").innerHTML = LOSTR.filter(r => lost.some(x => x.lost === r)).map(r => { const n = lost.filter(x => x.lost === r).length; return `<div class="hb"><span>${r}</span><div class="tr"><i style="width:${n / lm * 100}%"></i></div><b>${n}</b></div>`; }).join("");
+  $("ins").innerHTML = insights().map(t => `<div class="ak"><span class="ti">${svg("aufgabe")}</span><span>${esc(t)}</span></div>`).join("") || '<p class="sm mute">Noch zu wenig Daten für Muster.</p>';
+  $("rev").textContent = D.review && D.review.text ? D.review.text : "";
+  renderLb();
+}
+$("revbtn").addEventListener("click", async () => {
+  if (!aiOK()) return toast("Der Coach ist gerade nicht verfügbar."); $("revbtn").disabled = true; $("rev").textContent = "Coach analysiert deine Woche …";
+  try { const w = week(); const t = (await ask(`Du bist ein persönlicher, direkter Verkaufs-Coach. ${METHOD}\n${profileText()}\nLetzte 7 Tage: ${w.a} Anrufe, ${w.t} Termine, ${w.s} Abschlüsse. Erkannte Muster: ${insights().join(" ")}\nVerlustgründe: ${mineO().filter(o => o.stage === "lost").map(o => o.lost).join(", ") || "keine"}.\nSchreib einen Wochenrückblick auf Deutsch in höchstens 6 kurzen Sätzen: das wichtigste Muster, was gut läuft, was er ändern muss, und am Ende eine konkrete Übung für nächste Woche, beginnend mit 'Übung der Woche:'. Kein Markdown.`, "default")).trim(); D.review = { user_id: ME.id, day: day(), text: t }; sUpsert("reviews", D.review, "user_id").catch(fail); $("rev").textContent = t; }
+  catch (e) { $("rev").textContent = aiErr(e); }
+  $("revbtn").disabled = false;
+});
+let lbm = "u";
+$("lbseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lbm = b.dataset.m; document.querySelectorAll("#lbseg button").forEach(x => x.classList.toggle("on", x === b)); renderLb(); });
+async function renderLb() {
+  let rows;
+  if (LOCAL || isMgr()) rows = D.members.map(m => { const s = stats(m.user_id); return { name: m.name || m.email || "?", u: s.wonM, s: s.wonC, a: s.calls7, me: m.user_id === ME.id }; });
+  else { const { data, error } = await sb.rpc("team_stats"); rows = error || !data ? [] : data.map(r => ({ name: r.name || "?", u: Number(r.won_month) || 0, s: r.won_count || 0, a: r.calls_7d || 0, me: r.user_id === ME.id })); }
+  $("lbl-lb").textContent = lbm === "a" ? "letzte 7 Tage" : "dieser Monat";
+  rows.sort((a, b) => b[lbm] - a[lbm]);
+  $("lb").innerHTML = rows.length > 1 ? rows.map((r, j) => `<div class="lbr${r.me ? " me" : ""}"><span class="n">${j + 1}</span><b>${esc(r.name)}${r.me ? " (du)" : ""}</b><span class="v">${lbm === "u" ? eur(r.u) : r[lbm] + (lbm === "s" ? (r.s === 1 ? " Abschluss" : " Abschlüsse") : " Anrufe")}</span></div>`).join("") : '<p class="sm mute">Sobald Kollegen in deiner Firma mitmachen, siehst du hier die Rangliste.</p>';
+}
+
+/* ======================= Team (Vertriebsleiter) ======================= */
+let tmSel = null, tmTeam = "";
+$("tm-team").addEventListener("change", e => { tmTeam = e.target.value; tmSel = null; renderTeam(); });
+function renderTeam() {
+  header();
+  const teams = [...new Set(D.members.map(m => m.team).filter(Boolean))];
+  $("tm-team").hidden = !teams.length; $("tm-team").innerHTML = `<option value="">Alle Teams</option>` + teams.map(t => `<option${t === tmTeam ? " selected" : ""}>${esc(t)}</option>`).join("");
+  const mem = D.members.filter(m => !tmTeam || m.team === tmTeam), ids = mem.map(m => m.user_id), os = D.opportunities.filter(o => ids.includes(o.owner_id)), won = os.filter(o => o.stage === "won"), lost = os.filter(o => o.stage === "lost"), m = day().slice(0, 7), calls = ids.reduce((s, u) => s + week(0, u).a, 0), op = openOf(os), wr = q(won.length, won.length + lost.length);
+  $("tm-h").textContent = tmSel ? mname(tmSel) : (tmTeam || (ORG && ORG.name) || "Team");
+  if (tmSel) return renderRepDrill(tmSel);
+  $("tm-kp").innerHTML = [["Team-Pipeline", eur(sum(op))], ["Gewichteter Forecast", eur(weighted(os))], ["Gewonnen im Monat", eur(sum(won.filter(o => (o.closed || "").startsWith(m))))], ["Win-Rate", wr === null ? "–" : wr + " %"], ["Anrufe 7 Tage", calls], ["Überfällige Deals", op.filter(oppLate).length], ["Deals mit Methoden-Lücken", op.filter(o => gaps(o).length).length], ["Verkäufer", mem.length]].map(([l, v]) => `<div><b>${v}</b><span class="sm mute">${l}</span></div>`).join("");
+  const reps = mem.map(mm => ({ mm, s: stats(mm.user_id) })).sort((a, b) => b.s.wonM - a.s.wonM || b.s.pipe - a.s.pipe);
+  const risk = op.filter(o => gaps(o).length || daysSince(lastTouch(o)) > 10 || oppLate(o)).sort((a, b) => b.wert - a.wert).slice(0, 8);
+  let h = `<div class="grid2"><div class="card"><div class="row"><h3>Verkäufer</h3><span class="lbl">nach Umsatz im Monat</span></div>${reps.map(({ mm, s }) => `<button class="rec" type="button" data-rep="${mm.user_id}" style="box-shadow:none;background:var(--bg)"><div class="rep"><b>${esc(mm.name || mm.email || "?")}${mm.user_id === ME.id ? " (du)" : ""}</b><span class="st">${ROLES[mm.role] || ""}${mm.team ? " · " + esc(mm.team) : ""}</span><div class="nums"><span>Gewonnen <b>${eur(s.wonM)}</b></span><span>Pipeline <b>${eur(s.pipe)}</b></span><span>Anrufe 7T <b>${s.calls7}</b></span><span>Aktivitäten 7T <b>${s.akt7}</b></span>${s.late ? `<span class="late">${s.late} überfällig</span>` : ""}${s.gaps ? `<span class="late">${s.gaps} mit Lücken</span>` : ""}</div></div></button>`).join("")}</div>`;
+  h += `<div class="card"><div class="row"><h3>Deals mit Risiko</h3><span class="lbl">${risk.length}</span></div>${risk.map(o => { const why = [gaps(o).length ? "Lücke: " + gaps(o).map(CL).join(", ") : "", oppLate(o) ? "überfällig" : "", daysSince(lastTouch(o)) > 10 ? daysSince(lastTouch(o)) + " Tage ohne Aktivität" : ""].filter(Boolean).join(" · "); return oppCard(o).replace("</button>", `<div class="s late">${esc(why)}</div></button>`); }).join("") || '<p class="sm mute">Keine Risiko-Deals. Stark.</p>'}</div></div>`;
+  const ins = insights(os); if (ins.length) h += `<div class="card"><h3>Muster im Team</h3><div style="margin-top:6px">${ins.map(t => `<div class="ak"><span class="ti">${svg("aufgabe")}</span><span>${esc(t)}</span></div>`).join("")}</div></div>`;
+  h += `<div class="card"><div class="row"><h3>Mitglieder und Einladungen</h3><span class="lbl">${D.members.length} aktiv</span></div><div style="margin-top:6px">${D.members.map(mm => `<div class="mrow"><div><b>${esc(mm.name || mm.email || "?")}</b><div class="sm mute">${esc(mm.email || "")}${mm.team ? " · " + esc(mm.team) : ""}</div></div>${isAdmin() && mm.role !== "owner" && mm.user_id !== ME.id ? `<span style="display:flex;gap:6px"><select data-role="${mm.user_id}" aria-label="Rolle">${opt(Object.entries(ROLES).filter(([k]) => k !== "owner"), mm.role)}</select><button class="btn red" type="button" data-rm="${mm.user_id}" style="min-height:40px;padding:6px 8px">Entfernen</button></span>` : `<span class="st">${ROLES[mm.role] || ""}</span>`}</div>`).join("")}</div>
+  ${D.invites.length ? `<div class="ph" style="margin-left:0">Offene Einladungen</div>${D.invites.map(i => `<div class="mrow"><div><b>${esc(i.email)}</b><div class="sm mute">${ROLES[i.role] || ""}${i.team ? " · " + esc(i.team) : ""}</div></div><span style="display:flex;gap:6px"><button class="btn" type="button" data-copy="${esc(i.token)}" style="min-height:40px;padding:6px 10px">Link kopieren</button><button class="btn red" type="button" data-inv="${i.id}" style="min-height:40px;padding:6px 8px">Löschen</button></span></div>`).join("")}` : ""}
+  <form id="invf" style="margin-top:10px"><div class="ph" style="margin-left:0">Kollegen einladen</div><div class="f"><label for="iv-mail">E-Mail</label><input id="iv-mail" type="email" required></div><div class="two"><div class="f"><label for="iv-role">Rolle</label><select id="iv-role">${opt(Object.entries(ROLES).filter(([k]) => k === "rep" || (isAdmin() && k !== "owner")), "rep")}</select></div>${inp("iv-team", "Team (optional)", "", "text", 'placeholder="z. B. Nord"')}</div><button class="btn pri full" style="margin-top:14px">Einladung erstellen</button></form><div id="invout"></div></div>`;
+  $("tm-body").innerHTML = h;
+  $("invf").onsubmit = async e => {
+    e.preventDefault(); const email = val("iv-mail").toLowerCase(), role = val("iv-role"), team = nz(val("iv-team"));
+    let token = uid().replace(/-/g, "");
+    if (!LOCAL) { const { data, error } = await sb.from("invites").insert({ email, role, team, org_id: ORG.id, created_by: ME.id }).select().single(); if (error) return toast("Einladung hat nicht geklappt."); token = data.token; D.invites.push(data); }
+    else D.invites.push({ id: uid(), email, role, team, token });
+    lsave(); renderTeam(); showInvite(token, email);
+  };
+}
+function inviteLink(t) { return location.origin + location.pathname + "?invite=" + t; }
+function showInvite(t, email) {
+  const l = inviteLink(t);
+  $("invout").innerHTML = `<p class="sm" style="margin:12px 0 0">Schick diesen Link an <b>${esc(email || "")}</b>. Die Person registriert sich mit genau dieser E-Mail und landet direkt in deinem Team.</p><div class="code"><span style="flex:1">${esc(l)}</span><button class="btn" type="button" data-copy="${esc(t)}" style="min-height:36px;padding:6px 10px">Kopieren</button></div>${LOCAL ? '<p class="sm mute">Im lokalen Demo-Modus funktioniert der Link nicht, erst in der Server-Version.</p>' : ""}`;
+}
+$("tm-body").addEventListener("click", async e => {
+  const r = e.target.closest("[data-rep]"); if (r) { tmSel = r.dataset.rep; renderTeam(); window.scrollTo(0, 0); return; }
+  const c = e.target.closest("[data-copy]"); if (c) { try { await navigator.clipboard.writeText(inviteLink(c.dataset.copy)); toast("Link kopiert."); } catch (err) { toast("Kopieren nicht möglich. Markier den Link und kopier ihn von Hand."); } return; }
+  const iv = e.target.closest("[data-inv]"); if (iv) { const id = iv.dataset.inv; D.invites = D.invites.filter(x => x.id !== id); if (!LOCAL) await sb.from("invites").delete().eq("id", id); lsave(); renderTeam(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { if (rm.textContent !== "Sicher?") { rm.textContent = "Sicher?"; return; } const u = rm.dataset.rm; if (!LOCAL) { const { error } = await sb.from("members").delete().eq("user_id", u); if (error) return toast("Entfernen hat nicht geklappt."); } D.members = D.members.filter(x => x.user_id !== u); lsave(); renderTeam(); toast("Mitglied entfernt."); }
+});
+$("tm-body").addEventListener("change", async e => {
+  const s = e.target.closest("[data-role]"); if (!s) return; const u = s.dataset.role, mm = D.members.find(x => x.user_id === u); if (!mm) return;
+  if (!LOCAL) { const { error } = await sb.from("members").update({ role: s.value }).eq("user_id", u); if (error) { toast("Rolle konnte nicht geändert werden."); return renderTeam(); } }
+  mm.role = s.value; lsave(); toast("Rolle geändert.");
+});
+function renderRepDrill(u) {
+  const s = stats(u), os = D.opportunities.filter(o => o.owner_id === u), op = openOf(os), ci = D.checkins.filter(x => x.user_id === u).sort((a, b) => a.day < b.day ? 1 : -1)[0], xs = D.activities.filter(x => x.owner_id === u && x.day >= ago(6)).sort((a, b) => (b.day || "") < (a.day || "") ? -1 : 1).slice(0, 15);
+  $("tm-kp").innerHTML = [["Pipeline", eur(s.pipe)], ["Gewichtet", eur(s.w)], ["Gewonnen im Monat", eur(s.wonM)], ["Win-Rate", s.wr === null ? "–" : s.wr + " %"], ["Anrufe 7 Tage", s.calls7], ["Aktivitäten 7 Tage", s.akt7], ["Überfällig", s.late], ["Methoden-Lücken", s.gaps]].map(([l, v]) => `<div><b>${v}</b><span class="sm mute">${l}</span></div>`).join("");
+  $("tm-body").innerHTML = `<button class="btn ghost" type="button" id="tmback" style="padding-left:0;margin-top:8px">← Alle Verkäufer</button><div class="grid2"><div><div class="ph">Offene Deals</div>${op.sort((a, b) => b.wert - a.wert).map(oppCard).join("") || '<p class="sm mute">Keine offenen Deals.</p>'}</div><div>${ci ? `<div class="card"><div class="lbl">Letzter Tagesabschluss · ${rel(ci.day)}</div><p class="sm" style="margin:6px 0 0">${ci.a ?? 0} Anrufe · ${ci.t ?? 0} Termine · ${ci.s ?? 0} Abschlüsse</p>${ci.gut ? `<p style="margin:8px 0 0"><b>Gut:</b> ${esc(ci.gut)}</p>` : ""}${ci.hakt ? `<p style="margin:4px 0 0"><b>Gehakt:</b> ${esc(ci.hakt)}</p>` : ""}${ci.fb ? `<p class="brief sm mute" style="margin:8px 0 0">${esc(ci.fb)}</p>` : ""}</div>` : ""}<div class="ph">Aktivitäten, letzte 7 Tage</div><div class="card" style="padding:4px 16px">${xs.map(aktRow).join("") || '<p class="sm mute" style="margin:12px 0">Keine Aktivitäten.</p>'}</div></div></div>`;
+  $("tmback").onclick = () => { tmSel = null; renderTeam(); };
+}
+
+/* ======================= Erinnerungen ======================= */
+function remFlag(k) { const key = "vs-r-" + k + "-" + day(); try { if (localStorage.getItem(key)) return true; localStorage.setItem(key, "1"); } catch (e) { } return false; }
+function checkRem() {
+  if (!ME.id) return;
+  { const m = M(), n0 = new Date(), hm0 = String(n0.getHours()).padStart(2, "0") + ":" + String(n0.getMinutes()).padStart(2, "0");
+    if (m.ciTime && hm0 >= m.ciTime && !myCi(day()) && $("flow").hidden && !remFlag("ci")) { toast("Zeit für deinen Tagesabschluss.", openCi); return; }
+    if (m.planTime && hm0 >= m.planTime && hm0 < "12:00" && $("flow").hidden && !remFlag("plan")) { toast("Dein Tagesplan ist da.", () => go("heute")); return; } } const n = new Date(), hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
+  const xs = openAkt(mineX()).filter(x => x.day === day() && x.time && String(x.time).slice(0, 5) <= hm && !x.nt); if (!xs.length) return;
+  xs.forEach(x => upd("activities", x, { nt: true })); const x = xs[0], t = (xs.length > 1 ? xs.length + " Aufgaben fällig, zuerst: " : "Jetzt fällig: ") + x.title;
+  toast(t, () => { stack = []; openRec("akt", x.id); });
+  try { if (window.Notification && Notification.permission === "granted") new Notification("Verkaufsschlager", { body: t }); } catch (e) { }
+}
+$("pnot").addEventListener("click", async () => { let ok = false; try { if (window.Notification) ok = (await Notification.requestPermission()) === "granted"; } catch (e) { } $("pnots").textContent = ok ? "Benachrichtigungen sind an, solange die App geöffnet ist." : "Dieser Browser erlaubt keine Benachrichtigungen. Fällige Aufgaben melden sich als Hinweis in der App."; });
+
+/* ======================= Profil ======================= */
+function openProf() {
+  const p = P();
+  $("pinfo").innerHTML = [["Name", p.name], ["E-Mail", ME.email], ["Firma", ORG && ORG.name], ["Rolle", MEM && ROLES[MEM.role]], ["Verkäufertyp", TYPES[M().typ] ? TYPES[M().typ].n : ""], ["Verkauft", p.prod], ["Ziel", p.goal], ["Schwäche", p.weak], ["Anrufe pro Tag", M().calls]].filter(([, v]) => v).map(([l, x]) => `<div class="row" style="padding:6px 0"><span class="mute">${l}</span><b style="text-align:right">${esc(x)}</b></div>`).join("");
+  $("p-rate").value = p.rate ?? 10; $("p-ziel").value = p.ziel ?? 3000; $("p-pt").value = M().planTime || "08:00"; $("p-ct").value = M().ciTime || "17:30";
+  document.querySelectorAll("[data-logout]").forEach(b => b.hidden = LOCAL);
+  $("prof").classList.add("on");
+}
+$("me").addEventListener("click", openProf);
+$("pedit").addEventListener("click", () => { $("prof").classList.remove("on"); openFlow(true); });
+$("psave").addEventListener("click", () => { D.profile = Object.assign(D.profile || {}, { rate: Math.max(0, parseFloat(($("p-rate").value || "0").replace(",", ".")) || 0), ziel: Math.max(0, parseInt(($("p-ziel").value || "0").replace(/\D/g, ""), 10) || 0), meta: Object.assign({}, M(), { planTime: $("p-pt").value || "08:00", ciTime: $("p-ct").value || "17:30" }) }); saveProfile(); toast("Gespeichert."); refresh(); });
+document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if ((e.target === s) || e.target.closest("[data-close]")) { s.classList.remove("on"); if (s.id === "rec") { stack = []; cur = null; } } }));
+document.addEventListener("click", e => { if (e.target.closest("[data-logout]")) { if (sb) sb.auth.signOut().then(() => location.replace(location.pathname)); } });
+document.querySelector(".qa").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.q; if (k === "ci") return openCi(); if (k === "log") return openForm("akt"); if (k === "deb") return openDeb(); go("coach"); setC("chat"); pickRp(); });
+
+
+/* ======================= Einrichtung (wie bei Meditations-Apps) ======================= */
+const CHAN = { telefon: "Telefon", vorort: "vor Ort beim Kunden", video: "Video-Calls", laden: "Laden oder Showroom" };
+const MARKET = { b2b: "Firmen", b2c: "Privatkunden", beides: "Firmen und Privatkunden" };
+const TYPES = {
+  beziehung: { n: "Der Beziehungsmensch", s: "Menschen gewinnen", d: "Du gewinnst Menschen, bevor du ihnen etwas verkaufst. Phase 1 aus dem Buch liegt dir im Blut. Deine Aufgabe: den Rollenwechsel zum Verhandler sauber hinbekommen, sobald es um Zahlen geht." },
+  jaeger: { n: "Der Jäger", s: "Dranbleiben", d: "Ein Nein hält dich nicht auf, Beständigkeit ist deine Stärke. Deine Aufgabe: im Gespräch mehr fragen und zuhören, damit aus vielen Kontakten mehr Abschlüsse werden." },
+  analytiker: { n: "Der Stratege", s: "Gute Vorbereitung", d: "Du gehst vorbereitet in jedes Gespräch und kennst deine Zahlen. Deine Aufgabe: spontaner werden und früher nach dem Abschluss fragen, statt alles perfekt zu planen." },
+  macher: { n: "Der Abschlussmacher", s: "Schnell zum Abschluss", d: "Du kommst schnell zum Punkt und scheust das Nein nicht. Deine Aufgabe: den Bedarf erst vollständig verstehen, damit deine Abschlüsse halten und größer werden." }
+};
+const WEAK = [["Einstieg und Kaltakquise", "Die ersten Sekunden am Telefon oder an der Tür"], ["Bedarfsanalyse", "Die richtigen Fragen stellen und zuhören"], ["Einwände", "Zu teuer, kein Interesse, schicken Sie Infos"], ["Preis verhandeln", "Den Preis halten, ohne Rabatt"], ["Abschluss", "Nach dem Auftrag fragen"], ["Nachfassen", "Dranbleiben, bis eine Entscheidung fällt"]];
+const GOALS = [["Mehr Abschlüsse", ""], ["Höhere Provision", ""], ["Mehr Termine aus der Kaltakquise", ""], ["Bester im Team werden", ""], ["Teamleiter werden", ""]];
+const FLOW = [
+  { k: "welcome" },
+  { k: "name", q: "Wie heißt du?", t: "text", ph: "Dein Vorname" },
+  { k: "prod", q: "Was verkaufst du, und an wen?", t: "text", ph: "z. B. Software an Steuerberater", sub: "Je genauer, desto besser kann dein Coach helfen." },
+  { k: "channels", q: "Wie verkaufst du hauptsächlich?", t: "multi", sub: "Mehrere Antworten möglich.", o: Object.entries(CHAN).map(([k, v]) => [k, v.charAt(0).toUpperCase() + v.slice(1), ""]) },
+  { k: "market", q: "Wer sind deine Kunden?", t: "one", o: [["b2b", "Firmen", "B2B"], ["b2c", "Privatkunden", "B2C"], ["beides", "Beides", ""]] },
+  { k: "exp", q: "Wie lange verkaufst du schon?", t: "one", o: [["0", "Unter einem Jahr", "Ich lerne noch die Grundlagen"], ["1", "1 bis 3 Jahre", "Ich kenne das Handwerk"], ["3", "3 bis 7 Jahre", "Ich bin erfahren"], ["7", "Über 7 Jahre", "Ich will den Feinschliff"]] },
+  { k: "goal", q: "Was willst du in den nächsten drei Monaten erreichen?", t: "one", o: GOALS.map(([g, d]) => [g, g, d]) },
+  { k: "t1", q: "Was fällt dir im Verkauf am leichtesten?", t: "one", o: [["beziehung", "Menschen für mich gewinnen", "Ich baue schnell Vertrauen auf"], ["jaeger", "Dranbleiben, auch nach einem Nein", "Absagen werfen mich nicht um"], ["analytiker", "Mich gut vorbereiten", "Ich kenne Kunde und Zahlen"], ["macher", "Schnell zum Abschluss kommen", "Ich rede nicht lange drum herum"]] },
+  { k: "t2", q: "Ein Kunde sagt: „Ich muss noch überlegen.“ Was machst du?", t: "one", o: [["beziehung", "Ich frage, was ihn beschäftigt", "Und höre erst mal zu"], ["jaeger", "Ich bleibe dran", "Ich melde mich in zwei Tagen wieder, und wieder"], ["analytiker", "Ich schicke eine saubere Übersicht", "Mit Zahlen, Vergleich und Nutzen"], ["macher", "Ich frage direkt nach", "„Was fehlt Ihnen für ein Ja heute?“"]] },
+  { k: "t3", q: "Was gibt dir nach einem Arbeitstag das beste Gefühl?", t: "one", o: [["beziehung", "Ein Kunde, der mir vertraut", ""], ["jaeger", "Viele Gespräche und neue Termine", ""], ["analytiker", "Ein Plan, der aufgegangen ist", ""], ["macher", "Ein unterschriebener Vertrag", ""]] },
+  { k: "weak", q: "Und wo hakt es am meisten?", t: "one", sub: "Ehrlich sein lohnt sich, genau hier setzt dein Coach an.", o: WEAK.map(([w, d]) => [w, w, d]) },
+  { k: "tone", q: "Wie soll dein Coach mit dir reden?", t: "one", o: [["hart", "Direkt und fordernd", "Klare Ansagen, keine Watte"], ["ruhig", "Ruhig und unterstützend", "Ermutigend, Schritt für Schritt"], ["fakten", "Mit Zahlen und Fakten", "Analytisch und nüchtern"]] },
+  { k: "nums", q: "Deine Ziele in Zahlen", t: "nums", sub: "Lieber realistisch als heldenhaft. Beständigkeit schlägt Talent." },
+  { k: "build" }, { k: "result" }
+];
+let fl = { i: 0, a: {}, edit: false }, flT = 0;
+function typeOf(a) { const c = { beziehung: 0, jaeger: 0, analytiker: 0, macher: 0 }; [a.t1, a.t2, a.t3].forEach(x => { if (x in c) c[x]++; }); const order = Object.keys(c).sort((x, y) => c[y] - c[x] || (y === a.t1) - (x === a.t1)); return { typ: c[order[0]] ? order[0] : "beziehung", typ2: c[order[1]] ? order[1] : "" }; }
+const tick = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
+function openFlow(edit) {
+  const p = P(), m = M();
+  fl = { i: edit ? 1 : 0, edit, a: { name: p.name || (MEM && MEM.name) || "", prod: p.prod || "", goal: p.goal || "", weak: p.weak || "", rate: p.rate ?? 10, ziel: p.ziel ?? 3000, channels: m.channels || [], market: m.market || "", exp: m.exp || "", t1: m.t1 || m.strength || "", t2: m.t2 || "", t3: m.t3 || "", tone: m.tone || "", calls: m.calls || 20, planTime: m.planTime || "08:00", ciTime: m.ciTime || "17:30" } };
+  $("flow").hidden = false; drawFlow();
+}
+function flOk() { const s = FLOW[fl.i], v = fl.a[s.k]; if (s.t === "text") return String(v || "").trim().length >= 2; if (s.t === "one") return !!v; if (s.t === "multi") return (v || []).length > 0; return true; }
+function drawFlow() {
+  clearTimeout(flT);
+  const s = FLOW[fl.i], a = fl.a, qs = FLOW.filter(x => x.q), n = FLOW.slice(0, fl.i + 1).filter(x => x.q).length;
+  $("flp").style.width = (s.k === "welcome" ? 0 : s.q ? n / qs.length * 100 : 100) + "%";
+  $("flback").style.visibility = s.q && fl.i > (fl.edit ? 1 : 0) ? "visible" : "hidden";
+  let h = "", btn = "Weiter";
+  if (s.k === "welcome") { h = `<div class="fl-hero"><div class="logo">V</div><h1>Lass uns deinen Coach auf dich einstellen.</h1><p class="sub">Ein paar Fragen zu dir, deinem Vertrieb und deinen Zielen. Dauert zwei Minuten.</p></div>`; btn = "Los geht's"; }
+  else if (s.t === "text") h = `<h1>${s.q}</h1>${s.sub ? `<p class="sub">${s.sub}</p>` : ""}<input type="text" id="flin" value="${esc(a[s.k])}" placeholder="${esc(s.ph || "")}" autocomplete="off">`;
+  else if (s.t === "one" || s.t === "multi") { const sel = s.t === "multi" ? (a[s.k] || []) : [a[s.k]]; h = `<h1>${s.q}</h1>${s.sub ? `<p class="sub">${s.sub}</p>` : ""}<div class="fos">${s.o.map(([k, l, d]) => `<button class="fo${sel.includes(k) ? " on" : ""}" type="button" data-o="${esc(k)}"><div><b>${esc(l)}</b>${d ? `<span>${esc(d)}</span>` : ""}</div><span class="dot">${tick}</span></button>`).join("")}</div>`; }
+  else if (s.t === "nums") h = `<h1>${s.q}</h1><p class="sub">${s.sub}</p><div class="f" style="margin-top:22px"><label for="flr">Anrufe oder Kontakte pro Tag</label></div><div class="bign" id="flv" style="margin-top:4px">${a.calls}</div><input type="range" id="flr" min="5" max="80" step="5" value="${a.calls}" aria-label="Anrufe pro Tag"><div class="two"><div class="f"><label for="flrate">Provision in %</label><input type="number" id="flrate" value="${esc(a.rate)}" min="0" max="100" step="0.5" inputmode="decimal" style="margin-top:0"></div><div class="f"><label for="flziel">Ziel pro Monat in €</label><input type="number" id="flziel" value="${esc(a.ziel)}" min="0" step="100" inputmode="numeric" style="margin-top:0"></div></div>`;
+  else if (s.t === "range") h = `<h1>${s.q}</h1><p class="sub">${s.sub}</p><div class="bign" id="flv">${a.calls}</div><p class="sub" style="text-align:center;margin-top:4px">pro Tag</p><input type="range" id="flr" min="5" max="80" step="5" value="${a.calls}" aria-label="Anrufe pro Tag">`;
+  else if (s.t === "money") h = `<h1>${s.q}</h1><p class="sub">${s.sub}</p><div class="f"><label for="flrate">Provision in Prozent vom Umsatz</label><input type="number" id="flrate" value="${esc(a.rate)}" min="0" max="100" step="0.5" inputmode="decimal"></div><div class="f"><label for="flziel">Dein Provisionsziel pro Monat in €</label><input type="number" id="flziel" value="${esc(a.ziel)}" min="0" step="100" inputmode="numeric"></div>`;
+  else if (s.t === "times") h = `<h1>${s.q}</h1><p class="sub">Morgens bekommst du deinen Plan, abends den Tagesabschluss. Erinnerungen kommen, solange die App offen ist.</p><div class="f"><label for="flpt">Tagesplan am Morgen</label><input type="time" id="flpt" value="${esc(a.planTime)}"></div><div class="f"><label for="flct">Tagesabschluss am Abend</label><input type="time" id="flct" value="${esc(a.ciTime)}"></div>`;
+  else if (s.k === "build") {
+    const t = TONE[a.tone] ? { hart: "direkt und fordernd", ruhig: "ruhig und unterstützend", fakten: "mit Zahlen und Fakten" }[a.tone] : "";
+    h = `<div class="fl-hero" style="padding-top:4vh"><h1>Dein Coach stellt sich auf dich ein …</h1></div><div class="build">${[`Methode aus dem Buch auf „${a.weak}“ abgestimmt`, `Coach-Stil: ${t}`, `Tagesziel: ${a.calls} Anrufe`, `Provisionsziel: ${eur(a.ziel)} im Monat`, "Deine erste Woche ist geplant"].map((x, i) => `<div style="animation-delay:${0.4 + i * 0.5}s"><span class="chk">${tick}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
+    btn = ""; flT = setTimeout(() => { fl.i++; drawFlow(); }, 3300);
+  }
+  else if (s.k === "result") {
+    const tt = typeOf(a), ty = TYPES[tt.typ], ty2 = TYPES[tt.typ2], f = FALLBACK[a.weak] || FALLBACK.Abschluss;
+    h = `<div class="typ"><div class="l">Dein Verkäufertyp</div><h2>${ty.n}</h2>${ty2 ? `<div class="l" style="margin-top:6px">mit einem Schuss ${ty2.n.replace(/^Der /, "")}</div>` : ""}<p>${ty.d}</p></div><div class="card"><div class="sumr"><span>Deine Stärke</span><b>${ty.s}${ty2 ? " und " + ty2.s.charAt(0).toLowerCase() + ty2.s.slice(1) : ""}</b></div><div class="sumr"><span>Deine Baustelle</span><b>${esc(a.weak)}</b></div><div class="sumr"><span>Fokus Woche 1</span><b>${esc(f[0])}</b></div><div class="sumr"><span>Tagesziel</span><b>${a.calls} Anrufe</b></div><div class="sumr"><span>Ziel</span><b>${esc(a.goal)}</b></div></div>`;
+    btn = "Los geht's";
+  }
+  $("flb").innerHTML = h; $("flnext").hidden = !btn; $("flnext").textContent = btn; $("flnext").disabled = !!s.q && !flOk();
+  const ti = $("flin"); if (ti) { ti.oninput = () => { a[s.k] = ti.value; $("flnext").disabled = !flOk(); }; ti.onkeydown = e => { if (e.key === "Enter" && flOk()) flGo(); }; setTimeout(() => ti.focus(), 350); }
+  const r = $("flr"); if (r) r.oninput = () => { a.calls = Number(r.value); $("flv").textContent = r.value; };
+  if ($("flrate")) { $("flrate").oninput = e => a.rate = e.target.value; $("flziel").oninput = e => a.ziel = e.target.value; }
+  if ($("flpt")) { $("flpt").oninput = e => a.planTime = e.target.value; $("flct").oninput = e => a.ciTime = e.target.value; }
+}
+function flGo() { const s = FLOW[fl.i]; if (s.q && !flOk()) return; if (s.k === "result") return finishFlow(); fl.i++; drawFlow(); }
+$("flnext").addEventListener("click", flGo);
+$("flback").addEventListener("click", () => { if (fl.i > 0) { fl.i--; if (FLOW[fl.i].k === "build") fl.i--; drawFlow(); } });
+$("flb").addEventListener("click", e => {
+  const b = e.target.closest("[data-o]"); if (!b) return; const s = FLOW[fl.i], k = b.dataset.o;
+  if (s.t === "multi") { const l = fl.a[s.k] || []; fl.a[s.k] = l.includes(k) ? l.filter(x => x !== k) : l.concat(k); b.classList.toggle("on"); $("flnext").disabled = !flOk(); }
+  else { fl.a[s.k] = k; document.querySelectorAll("#flb .fo").forEach(x => x.classList.toggle("on", x === b)); $("flnext").disabled = false; }
+});
+function finishFlow() {
+  const a = fl.a, ch = P().weak !== a.weak || P().prod !== a.prod;
+  D.profile = Object.assign(D.profile || {}, { name: a.name.trim(), prod: a.prod.trim(), goal: a.goal, weak: a.weak, rate: Math.max(0, parseFloat(String(a.rate).replace(",", ".")) || 0), ziel: Math.max(0, parseInt(a.ziel, 10) || 0), meta: Object.assign({ channels: a.channels, market: a.market, exp: a.exp, t1: a.t1, t2: a.t2, t3: a.t3, tone: a.tone, calls: a.calls, planTime: a.planTime, ciTime: a.ciTime }, typeOf(a)) });
+  saveProfile();
+  if (MEM) { MEM.name = D.profile.name; if (!LOCAL) sb.from("members").update({ name: MEM.name }).eq("user_id", ME.id).then(() => { }); else lsave(); }
+  if (ch || !fl.edit) D.plan = null;
+  $("flow").hidden = true; go("heute"); makePlan();
+}
+
+/* ======================= Navigation ======================= */
+const VIEWS = { heute: renderHeute, crm: renderCrm, coach: renderCoach, rep: renderRep, team: renderTeam };
+let view = "heute";
+function refresh() { if (!ME.id) return; (VIEWS[view] || renderHeute)(); renderDemo(); }
+function go(v) {
+  if (!VIEWS[v] || (v === "team" && !isMgr())) v = "heute"; view = v;
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("inbar").style.display = v === "coach" && cmode === "chat" ? "block" : "none";
+  VIEWS[v](); renderDemo(); if (location.hash !== "#" + v) history.replaceState(null, "", location.pathname + location.search + "#" + v);
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { go(b.dataset.v); if (b.dataset.v !== "coach") window.scrollTo(0, 0); } });
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== view) go(v); });
+function show(id) { ["auth", "newpw", "setup", "main"].forEach(x => { $(x).hidden = x !== id; }); }
+function enterApp() {
+  show("main");
+  const tb = document.querySelector('#tabs [data-v="team"]'); tb.hidden = !isMgr();
+  $("tabs").style.gridTemplateColumns = `repeat(${isMgr() ? 5 : 4},minmax(0,1fr))`;
+  go(location.hash.slice(1) || "heute");
+  if (!P().prod) openFlow(false);
+  setInterval(checkRem, 30000); setTimeout(checkRem, 2000);
+}
+
+/* ======================= Demo-Daten ======================= */
+function renderDemo() { $("demob").hidden = !D.demo; $("demot").textContent = LOCAL ? "Demo-Modus: Daten nur in diesem Browser, Firmen erfunden" : "Demo-Daten in deinem Konto"; }
+function buildDemo() {
+  let r = 7; const rnd = (a, b) => { r = (r * 9301 + 49297) % 233280; return a + Math.floor(r / 233280 * (b - a + 1)); };
+  const AC = [["Hartmann Metallbau GmbH", "Metallbau", "85", "12 Mio. €", "Hanau"], ["Brandt Logistik GmbH", "Logistik", "140", "28 Mio. €", "Frankfurt"], ["Keller & Söhne Elektrotechnik", "Elektrotechnik", "60", "9 Mio. €", "Offenbach"], ["Nordwerk Maschinenbau AG", "Maschinenbau", "210", "46 Mio. €", "Rüsselsheim"], ["Vogt Gebäudetechnik GmbH", "Gebäudetechnik", "95", "14 Mio. €", "Wiesbaden"], ["Lindner Druck GmbH", "Druck", "45", "6 Mio. €", "Mainz"], ["Schäfer Facility Services", "Facility Management", "180", "19 Mio. €", "Darmstadt"], ["Becker Bau GmbH", "Bau", "70", "15 Mio. €", "Bad Homburg"], ["Rheinblick Hotels GmbH", "Hotellerie", "120", "11 Mio. €", "Wiesbaden"], ["Albrecht Medizintechnik GmbH", "Medizintechnik", "110", "22 Mio. €", "Langen"], ["Kraus Spedition GmbH", "Spedition", "65", "10 Mio. €", "Groß-Gerau"], ["Weber Haustechnik GmbH", "Haustechnik", "40", "5 Mio. €", "Friedberg"], ["Sommer Gastro Service", "Gastronomie", "30", "3 Mio. €", "Frankfurt"], ["Fischer Anlagenbau GmbH", "Anlagenbau", "150", "31 Mio. €", "Aschaffenburg"]];
+  const own = (o, u = ME.id) => Object.assign(o, { owner_id: u, org_id: ORG ? ORG.id : null });
+  const accounts = AC.map(([name, branche, ma, umsatz, ort], i) => own({ id: uid(), name, branche, ma, umsatz, ort, tel: "069 " + (400000 + i * 7311), created: ago(60 - i) }));
+  const CO = [[0, "Thomas", "Hartmann", "Geschäftsführer", 1], [0, "Sandra", "Kühn", "Personalleiterin"], [1, "Markus", "Brandt", "Geschäftsführer", 1], [1, "Julia", "Wendt", "Leiterin Einkauf"], [2, "Stefan", "Keller", "Inhaber", 1], [3, "Andreas", "Roth", "Leiter Produktion"], [3, "Claudia", "Neumann", "Einkauf", 1], [4, "Michael", "Vogt", "Geschäftsführer", 1], [5, "Peter", "Lindner", "Inhaber", 1], [6, "Nadine", "Schäfer", "Bereichsleiterin", 1], [7, "Frank", "Becker", "Geschäftsführer", 1], [8, "Elena", "Marković", "Hoteldirektorin", 1], [9, "Jan", "Albrecht", "Kaufmännischer Leiter", 1], [10, "Uwe", "Kraus", "Inhaber", 1], [11, "Tobias", "Weber", "Geschäftsführer", 1], [12, "Lisa", "Sommer", "Inhaberin", 1], [13, "Ralf", "Fischer", "Werksleiter", 1]];
+  const contacts = CO.map(([a, vor, nach, rolle, dm], i) => own({ id: uid(), account_id: accounts[a].id, vor, nach, rolle, dm: !!dm, tel: "0171 " + (5550000 + i * 913), mail: vor.toLowerCase() + "@" + AC[a][0].split(" ")[0].toLowerCase().replace(/[^a-z]/g, "") + ".example", created: ago(55 - i) }));
+  const cOf = a => (contacts.find(c => c.account_id === accounts[a].id && c.dm) || contacts.find(c => c.account_id === accounts[a].id) || {}).id || null;
+  const OP = [[7, "Zeiterfassung 70 MA", 8400, "lead", "Erstanruf Geschäftsführer", 0, -3, {}], [12, "Schichtplanung Küche", 4800, "lead", "Ansprechpartner bestätigen", 1, -2, {}], [10, "Fahrer-Zeiterfassung", 14400, "lead", "Erstanruf Inhaber", 2, -5, {}],
+    [5, "Zeiterfassung Produktion", 7200, "kontakt", "Rückruf wie vereinbart", -1, -9, {}], [11, "Monteure mobil erfassen", 6000, "kontakt", "Termin vereinbaren", 0, -6, {}], [8, "Hotel Wiesbaden", 18000, "kontakt", "Zweitgespräch Hoteldirektorin", 3, -12, {}],
+    [4, "Rollout alle Standorte", 21600, "bedarf", "Demo vor Ort", 2, -18, { bedarf: true, entscheider: true }], [6, "Objektteams 180 MA", 32400, "bedarf", "Workshop mit Bereichsleitern", 5, -21, { entscheider: true, budget: true }], [13, "Werk Aschaffenburg", 12000, "bedarf", "Zusammenfassung schicken", -2, -16, {}],
+    [3, "Konzernlizenz Produktion", 48000, "angebot", "Angebot nachfassen", 0, -30, { bedarf: true, budget: true, zeitplan: true, preis: true }], [9, "Ausbau 110 Lizenzen", 26400, "angebot", "Angebot mit Kaufm. Leiter besprechen", 1, -24, { bedarf: true, entscheider: true, budget: true }], [1, "Alle Lager", 36000, "angebot", "Rückfrage Einkauf klären", 4, -27, { entscheider: true, preis: true }],
+    [2, "Komplettpaket", 19200, "verh", "Rabattforderung klären", 1, -33, { bedarf: true, entscheider: true, budget: true, preis: true }], [0, "Zeiterfassung + Schichtplan", 28800, "verh", "Vertrag final mit Geschäftsführer", 2, -38, { bedarf: true, entscheider: true, budget: true, zeitplan: true, preis: true }]];
+  const opportunities = OP.map(([a, name, wert, stage, next, dd, cr, chk]) => own({ id: uid(), account_id: accounts[a].id, contact_id: cOf(a), name, wert, stage, next, due: ahead(dd), created: ago(-cr), close: ahead(dd + rnd(10, 40)), chk }));
+  [[13, "Erweiterung Montage", 9600, 40, 5], [9, "Pilot 20 Lizenzen", 7200, 35, 3], [1, "Standort Hanau", 15600, 50, 12], [8, "Hotel Mainz", 8400, 70, 38], [4, "Pilot Werkstatt", 4800, 80, 55]].forEach(([a, name, wert, cr, cl]) => opportunities.push(own({ id: uid(), account_id: accounts[a].id, contact_id: cOf(a), name, wert, stage: "won", created: ago(cr), closed: ago(cl), chk: {} })));
+  [[5, "Druckerei Erweiterung", 12000, 45, 15, "Preis zu hoch"], [11, "Servicetechniker App", 6000, 40, 25, "Wettbewerber gewählt"], [12, "Filialen", 5400, 30, 8, "Kein Budget"]].forEach(([a, name, wert, cr, cl, lost]) => opportunities.push(own({ id: uid(), account_id: accounts[a].id, contact_id: cOf(a), name, wert, stage: "lost", lost, created: ago(cr), closed: ago(cl), chk: {} })));
+  const byName = n => opportunities.find(o => o.name === n).id;
+  const activities = []; const ad = (type, a, on, title, d, done, res, time) => activities.push(own({ id: uid(), type, account_id: accounts[a].id, contact_id: cOf(a), opportunity_id: on ? byName(on) : null, title, day: ago(-d), done, res: res || "", time: time || null, nt: false }));
+  ad("aufgabe", 3, "Konzernlizenz Produktion", "Angebot Nordwerk nachfassen", 0, false, "", "10:00"); ad("aufgabe", 2, "Komplettpaket", "Referenzkunde für Keller raussuchen", 0, false, "", "16:00"); ad("anruf", 5, "Zeiterfassung Produktion", "Rückruf Peter Lindner", -1, false); ad("mail", 13, "Werk Aschaffenburg", "Zusammenfassung Bedarfsanalyse an Fischer", -2, false); ad("termin", 4, "Rollout alle Standorte", "Demo vor Ort bei Vogt", 2, false, "", "09:30"); ad("aufgabe", 6, "Objektteams 180 MA", "Workshop Schäfer vorbereiten", 4, false); ad("anruf", 11, "Monteure mobil erfassen", "Termin mit Tobias Weber vereinbaren", 0, false, "", "14:30");
+  ad("termin", 0, "Zeiterfassung + Schichtplan", "Verhandlung mit Thomas Hartmann", -1, true, "Will 10 % Rabatt. Preis gehalten, dafür Einführung in zwei Phasen angeboten. Er prüft bis Dienstag.");
+  ad("anruf", 2, "Komplettpaket", "Keller fordert Rabatt", -2, true, "Einwand: Wettbewerber 15 % günstiger. Nachgefragt: Es geht eigentlich um die Einführungskosten.");
+  ad("termin", 3, "Konzernlizenz Produktion", "Präsentation Nordwerk", -6, true, "Produktion überzeugt, Einkauf will drei Angebote vergleichen."); ad("mail", 3, "Konzernlizenz Produktion", "Angebot an Nordwerk geschickt", -4, true);
+  ad("termin", 9, "Ausbau 110 Lizenzen", "Bedarfsanalyse Albrecht", -8, true, "Kaufmännischer Leiter will Ausbau auf alle Abteilungen nach erfolgreichem Pilot."); ad("anruf", 8, "Hotel Wiesbaden", "Erstgespräch Rheinblick", -5, true, "Hoteldirektorin offen, will zweites Gespräch mit Küchenchef."); ad("termin", 4, "Rollout alle Standorte", "Bedarfsanalyse Vogt", -3, true, "Drei Standorte, Papierzettel, viel Nacharbeit in der Lohnbuchhaltung.");
+  ad("notiz", 6, "Objektteams 180 MA", "Budget für nächstes Jahr ist freigegeben, Entscheidung bis Ende Januar.", -7, true); ad("notiz", 1, "Alle Lager", "Einkauf will Staffelpreise ab 100 Lizenzen sehen.", -2, true);
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (d.getDay() === 0 || d.getDay() === 6) continue; for (let j = 0; j < rnd(3, 5); j++) { const a = rnd(0, 13), op = opportunities.find(o => o.account_id === accounts[a].id && SG(o.stage).ph < 3); ad("anruf", a, op ? op.name : null, ["Kaltakquise", "Nachfassen", "Rückruf", "Terminbestätigung"][rnd(0, 3)] + " " + AC[a][0].split(" ")[0], -i, true); } }
+  const kpis = []; for (let i = 0; i < 21; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (d.getDay() === 0 || d.getDay() === 6) continue; kpis.push({ user_id: ME.id, day: day(d), a: i === 0 ? 9 : rnd(14, 26), t: rnd(1, 3), s: 0 }); }
+  opportunities.filter(o => o.stage === "won").forEach(o => { const k = kpis.find(x => x.day === o.closed); if (k) k.s++; });
+  const objections = [["Das ist zu teuer.", "„Zu teuer im Vergleich zu was genau?“ Dann schweigen. Meist geht es nicht um den Preis, sondern um ein Risiko oder die Einführungskosten.", 7, "Buch"], ["Schicken Sie mir mal Unterlagen.", "„Gern. Damit ich Ihnen das Richtige schicke: Was müsste unbedingt drinstehen?“ Danach einen festen Termin zum Besprechen vereinbaren.", 5, "Buch"], ["Wir sind mit unserem Anbieter zufrieden.", "„Das freut mich. Was müsste passieren, damit Sie trotzdem einmal vergleichen würden?“", 4, "Buch"], ["Ich muss das mit meinem Chef besprechen.", "„Natürlich. Welche Frage wird er Ihnen als Erstes stellen?“ Dann einen gemeinsamen Termin mit dem Chef vorschlagen.", 3, "Nordwerk Maschinenbau AG"], ["Der Wettbewerber ist 15 % günstiger.", "„Wenn der Preis gleich wäre, mit wem würden Sie lieber arbeiten?“ Bei Keller ging es um die Einführungskosten: Einführung in zwei Phasen, Lizenzpreis gehalten.", 2, "Keller & Söhne Elektrotechnik"]].map(([e, a, n, src]) => own({ id: uid(), e, a, n, src, created: day() }));
+  const checkins = [[1, "Verhandlung bei Hartmann: Preis gehalten.", "Bei Keller zu schnell über Rabatt gesprochen.", "Stark, dass du bei Hartmann den Preis gehalten hast. Genau das ist der Rollenwechsel. Bei Keller hast du zu früh über Rabatt geredet, statt nachzufragen. Morgen: Bei Keller zuerst klären, was hinter dem Preis-Einwand steckt."]].map(([d, gut, hakt, fb]) => { const k = kpis.find(x => x.day === ago(d)) || { a: 0, t: 0, s: 0 }; return { user_id: ME.id, day: ago(d), a: k.a, t: k.t, s: k.s, gut, hakt, fb }; });
+  const res = { accounts, contacts, opportunities, activities, objections, kpis, checkins, members: [] };
+  if (LOCAL) {
+    const COL = [["Sarah Klein", "rep", "Nord"], ["Mehmet Aydin", "rep", "Nord"], ["Jonas Berger", "rep", "Süd"], ["Laura Schmidt", "manager", "Süd"]];
+    COL.forEach(([name, role, team], i) => {
+      const u = "demo-" + i; res.members.push({ user_id: u, role, team, name, email: name.split(" ")[0].toLowerCase() + "@firma.example" });
+      for (let j = 0; j < 4 + i % 2; j++) { const a = rnd(0, 13), st = OPEN[rnd(0, 4)].k; res.opportunities.push(own({ id: uid(), account_id: accounts[a].id, contact_id: cOf(a), name: ["Rahmenvertrag", "Erweiterung", "Pilotprojekt", "Neues Werk", "Service-Paket"][j % 5], wert: rnd(4, 40) * 1200, stage: st, next: "Nachfassen", due: ahead(rnd(-4, 6)), created: ago(rnd(5, 40)), chk: st === "verh" || st === "angebot" ? (rnd(0, 1) ? { bedarf: true } : { bedarf: true, entscheider: true, budget: true, zeitplan: true, preis: true }) : {} }, u)); }
+      for (let j = 0; j < [3, 2, 1, 4][i]; j++) { const a = rnd(0, 13); res.opportunities.push(own({ id: uid(), account_id: accounts[a].id, contact_id: cOf(a), name: "Abschluss " + (j + 1), wert: rnd(4, 14) * 1200, stage: "won", created: ago(rnd(20, 50)), closed: ago(rnd(0, Math.max(0, new Date().getDate() - 1))), chk: {} }, u)); }
+      for (let d = 0; d < 14; d++) { const dt = new Date(); dt.setDate(dt.getDate() - d); if (dt.getDay() === 0 || dt.getDay() === 6) continue; res.kpis.push({ user_id: u, day: day(dt), a: rnd(10, 28), t: rnd(0, 3), s: 0 }); }
+      res.checkins.push({ user_id: u, day: ago(1), a: rnd(12, 24), t: rnd(1, 3), s: 0, gut: "Zwei gute Erstgespräche.", hakt: "Preisdiskussion im Angebot.", fb: "Gute Gespräche in Phase 1. Morgen: Beim nächsten Angebot Preis nennen und schweigen." });
+      res.activities.push(own({ id: uid(), type: "anruf", account_id: accounts[rnd(0, 13)].id, title: "Nachfassen", day: ago(rnd(0, 4)), done: true, res: "", nt: false }, u));
+    });
+  }
+  return res;
+}
+async function loadDemo() {
+  const d = buildDemo();
+  if (LOCAL) {
+    Object.assign(D, { accounts: d.accounts, contacts: d.contacts, opportunities: d.opportunities, activities: d.activities, objections: d.objections, kpis: d.kpis, checkins: d.checkins, demo: true, invites: [] });
+    D.members = [MEM].concat(d.members); D.profile = Object.assign({ name: "Philipp", prod: "Zeiterfassungs-Software an Mittelständler", goal: "Höhere Provision", weak: "Preis verhandeln", rate: 10, ziel: 3000, meta: { channels: ["telefon", "vorort"], market: "b2b", exp: "3", t1: "beziehung", t2: "beziehung", t3: "macher", typ: "beziehung", typ2: "macher", tone: "hart", calls: 20, planTime: "08:00", ciTime: "17:30" } }, D.profile && D.profile.prod ? D.profile : {});
+    D.plan = { day: day(), data: { briefing: "Heute zählt Phase 2. Nordwerk liegt seit vier Tagen auf dem Tisch, und bei Keller wartet ein Rabatt-Einwand. Halt den Preis und frag nach, statt nachzugeben.", tasks: [{ t: "Angebot Nordwerk nachfassen", x: "Frag nach dem Stand im Einkauf und vereinbare einen festen Entscheidungstermin.", b: "Pipeline" }, { t: "Bei Keller den Rabatt-Einwand klären", x: "Erst fragen: Worum geht es Ihnen beim Preis genau? Kein Rabatt im ersten Satz.", b: "Preis verhandeln" }, { t: "Rückruf Lindner nachholen", x: "Überfällig seit gestern. Ruf vor 10 Uhr an.", b: "Beständigkeit", done: true }] } };
+    D.messages = [{ r: "u", t: "Keller sagt, der Wettbewerber ist 15 % günstiger. Was soll ich sagen?" }, { r: "c", t: "Nicht verteidigen, erst verstehen. Frag: „Wenn der Preis gleich wäre, mit wem würden Sie lieber arbeiten?“ Wenn er dich nennt, frag: „Was genau müsste passen, damit der Unterschied für Sie gerechtfertigt ist?“ Bei ihm geht es um die Einführungskosten. Biete eine Einführung in zwei Phasen an, aber bleib beim Lizenzpreis. Dann schweigen." }];
+    MEM.name = D.profile.name; lsave(); return;
+  }
+  toast("Demo-Daten werden geladen …");
+  try {
+    for (const t of ["accounts", "contacts", "opportunities", "activities", "objections"]) { const rows = d[t].map(clean); for (let i = 0; i < rows.length; i += 200) { const { error } = await sb.from(t).insert(rows.slice(i, i + 200)); if (error) throw error; } }
+    const k = await sb.from("kpis").upsert(d.kpis, { onConflict: "user_id,day" }); if (k.error) throw k.error;
+    const c = await sb.from("checkins").upsert(d.checkins, { onConflict: "user_id,day" }); if (c.error) throw c.error;
+    try { localStorage.setItem("vs-demo-ids", JSON.stringify({ accounts: d.accounts.map(x => x.id), objections: d.objections.map(x => x.id) })); } catch (e) { }
+    await loadAll(); D.demo = true; toast("Demo-Daten geladen.");
+  } catch (e) { fail(e); }
+}
+$("demol").addEventListener("click", async () => { const b = $("demol"); if (!LOCAL && b.textContent !== "Wirklich Demo-Daten in mein Konto laden?") { b.textContent = "Wirklich Demo-Daten in mein Konto laden?"; return; } b.textContent = "Demo-Daten laden"; $("prof").classList.remove("on"); await loadDemo(); go("heute"); });
+$("demox").addEventListener("click", async e => {
+  const b = e.target; if (b.textContent !== "Wirklich leeren?") { b.textContent = "Wirklich leeren?"; return; } b.textContent = "Leeren";
+  if (LOCAL) { Object.assign(D, { accounts: [], contacts: [], opportunities: [], activities: [], objections: [], kpis: [], checkins: [], invites: [], plan: null, messages: [], review: null, demo: false }); D.members = [MEM]; lsave(); go("heute"); makePlan(); return; }
+  let ids = {}; try { ids = JSON.parse(localStorage.getItem("vs-demo-ids") || "{}"); } catch (err) { }
+  if (ids.accounts && ids.accounts.length) await sb.from("accounts").delete().in("id", ids.accounts);
+  if (ids.objections && ids.objections.length) await sb.from("objections").delete().in("id", ids.objections);
+  localStorage.removeItem("vs-demo-ids"); await loadAll(); D.demo = false; go("heute");
+});
+
+/* ======================= Start, Login ======================= */
+const inviteTok = new URLSearchParams(location.search).get("invite"); if (inviteTok) try { sessionStorage.setItem("vs-invite", inviteTok); } catch (e) { }
+function initAI() {
+  if (!LOCAL) { aiMode = "server"; setupDictation(null); makePlan(); return; }
+  const cl = window.claude;
+  if (cl && cl.use) { cl.use("sample").then(s => { if (s) { sample = s; aiMode = "claude"; } makePlan(); }).catch(() => makePlan()); cl.use("dictation").then(d => setupDictation(d)).catch(() => setupDictation(null)); }
+  else { makePlan(); setupDictation(null); }
+}
+let amode = "in";
+$("aseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; amode = b.dataset.m; document.querySelectorAll("#aseg button").forEach(x => x.classList.toggle("on", x === b)); $("ago").textContent = amode === "in" ? "Anmelden" : "Konto erstellen"; $("a-pw").autocomplete = amode === "in" ? "current-password" : "new-password"; $("amsg").textContent = ""; });
+const authErr = e => { const m = (e && e.message) || ""; if (/Invalid login/i.test(m)) return "E-Mail oder Passwort stimmt nicht."; if (/not confirmed/i.test(m)) return "Bitte bestätige zuerst deine E-Mail über den Link, den wir dir geschickt haben."; if (/already registered/i.test(m)) return "Diese E-Mail ist schon registriert. Melde dich an."; if (/Password/i.test(m)) return "Das Passwort muss mindestens 8 Zeichen haben."; return m || "Das hat nicht geklappt."; };
+$("af").addEventListener("submit", async e => {
+  e.preventDefault(); const email = $("a-mail").value.trim(), password = $("a-pw").value; $("ago").disabled = true; $("amsg").textContent = "";
+  if (amode === "in") { const { data, error } = await sb.auth.signInWithPassword({ email, password }); $("ago").disabled = false; if (error) { $("amsg").textContent = authErr(error); return; } afterLogin(data.user); }
+  else { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname + (inviteTok ? "?invite=" + inviteTok : "") } }); $("ago").disabled = false; if (error) { $("amsg").textContent = authErr(error); return; } if (data.session) afterLogin(data.user); else $("amsg").textContent = "Fast geschafft: Bestätige deine E-Mail über den Link, den wir dir gerade geschickt haben."; }
+});
+$("aforgot").addEventListener("click", async () => { const email = $("a-mail").value.trim(); if (!email) { $("amsg").textContent = "Gib zuerst deine E-Mail ein."; return; } const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); $("amsg").textContent = error ? authErr(error) : "Wir haben dir einen Link zum Zurücksetzen geschickt."; });
+$("npf").addEventListener("submit", async e => { e.preventDefault(); const { data, error } = await sb.auth.updateUser({ password: $("np").value }); if (error) { $("npmsg").textContent = authErr(error); return; } history.replaceState(null, "", location.pathname); afterLogin(data.user); });
+function setupScreen() {
+  let tok = null; try { tok = sessionStorage.getItem("vs-invite"); } catch (e) { } tok = inviteTok || tok;
+  show("setup");
+  if (tok) { $("st-h").textContent = "Einladung annehmen"; $("st-p").textContent = "Du wurdest in ein Vertriebsteam eingeladen. Es muss die E-Mail sein, an die die Einladung ging: " + ME.email; $("st-orgf").hidden = true; }
+  $("stf").onsubmit = async e => {
+    e.preventDefault(); const nm = $("st-name").value.trim(); $("stgo").disabled = true; $("stmsg").textContent = "";
+    const r = tok ? await sb.rpc("accept_invite", { p_token: tok, p_user_name: nm }) : await sb.rpc("create_org", { p_name: $("st-org").value.trim() || nm, p_user_name: nm });
+    $("stgo").disabled = false;
+    if (r.error) { const m = r.error.message || ""; $("stmsg").textContent = /wrong_email/.test(m) ? "Die Einladung gilt für eine andere E-Mail-Adresse." : /invite_invalid/.test(m) ? "Die Einladung ist ungültig oder schon benutzt." : /already_member/.test(m) ? "Du bist schon in einer Firma." : "Das hat nicht geklappt: " + m; return; }
+    try { sessionStorage.removeItem("vs-invite"); } catch (err) { }
+    history.replaceState(null, "", location.pathname);
+    const { data: { user } } = await sb.auth.getUser(); afterLogin(user);
+  };
+}
+async function afterLogin(user) {
+  if (!user) { show("auth"); return; }
+  ME = { id: user.id, email: user.email || "" };
+  const { data: m, error } = await sb.from("members").select("*").eq("user_id", ME.id).maybeSingle();
+  if (error) { console.error(error); toast("Verbindung zum Server fehlgeschlagen."); }
+  if (!m) { setupScreen(); return; }
+  MEM = m; const { data: o } = await sb.from("orgs").select("*").eq("id", m.org_id).maybeSingle(); ORG = o || { id: m.org_id, name: "" };
+  await loadAll(); try { D.demo = !!localStorage.getItem("vs-demo-ids"); } catch (e) { }
+  enterApp(); realtime(); initAI();
+}
+async function start() {
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { });
+  if (LOCAL) {
+    lload(); ME = { id: "local", email: "" }; ORG = { id: "local", name: "Demo" };
+    if (!D.members.length) D.members = [{ user_id: "local", role: "owner", name: (D.profile && D.profile.name) || "Du" }];
+    MEM = D.members.find(m => m.user_id === "local");
+    if (!D.accounts.length && !D.seen) { D.seen = true; await loadDemo(); }
+    enterApp(); initAI(); return;
+  }
+  try {
+    const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = mod.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  } catch (e) { show("auth"); $("amsg").textContent = "Keine Verbindung. Prüf dein Internet und lade neu."; return; }
+  sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") show("newpw"); });
+  const { data: { session } } = await sb.auth.getSession();
+  if (location.hash.includes("type=recovery")) { show("newpw"); return; }
+  if (!session) { show("auth"); return; }
+  afterLogin(session.user);
+}
+start();
+
+</script>
+</body>
+</html>
