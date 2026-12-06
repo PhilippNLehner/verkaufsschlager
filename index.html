@@ -256,6 +256,10 @@ input[type=date],input[type=time]{min-height:52px;line-height:1.2}
 input::-webkit-date-and-time-value{margin:0}
 .two .f{min-width:0;overflow:hidden;padding-right:1px}
 
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tiles button{border:0;background:var(--soft);color:var(--ink);border-radius:14px;padding:12px;text-align:left;min-height:64px}
+.tiles b{display:block;color:var(--blue);font-size:15px}.tiles span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -595,7 +599,7 @@ window.addEventListener("storage", e => { if (LOCAL && e.key === LKEY) { lload()
 
 /* ======================= KI ======================= */
 let aiMode = "none", sample = null;
-async function ask(prompt, tier = "quick") {
+async function ask(prompt, tier = "quick", max) {
   if (aiMode === "server" && CFG.aiVia !== "function") {
     const { data, error } = await sb.rpc("coach", { p_prompt: prompt, p_tier: tier });
     if (error) throw new Error(/timeout/i.test(error.message || "") ? "ai_failed" : (error.message || "ai_failed"));
@@ -603,7 +607,7 @@ async function ask(prompt, tier = "quick") {
     return String((data && data.text) || "");
   }
   if (aiMode === "server") {
-    const { data, error } = await sb.functions.invoke(CFG.aiFunction || "coach", { body: { prompt, tier } });
+    const { data, error } = await sb.functions.invoke(CFG.aiFunction || "coach", { body: { prompt, tier, max } });
     if (error) { let code = "ai_failed"; try { const b = await error.context.json(); code = b.error || code; } catch (e) { } throw new Error(code); }
     if (data && data.error) throw new Error(data.error);
     return String((data && data.text) || "");
@@ -611,7 +615,12 @@ async function ask(prompt, tier = "quick") {
   if (aiMode === "claude") { const r = await sample(prompt, { modelTier: tier === "quick" ? "quick" : "default", cache: false }); return r.text; }
   throw new Error("ai_unavailable");
 }
-async function askJson(prompt) { const t = await ask(prompt + "\nAntworte ausschließlich mit gültigem JSON, ohne Text davor oder danach, ohne Markdown.", "default"); return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); }
+async function askJson(prompt) {
+  const P0 = prompt + "\nAntworte ausschließlich mit gültigem JSON, ohne Text davor oder danach, ohne Markdown. Halte dich kurz.";
+  const parse = t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  try { return parse(await ask(P0, "default", 2000)); }
+  catch (e) { if (e && e.message === "rate_limited") throw e; console.warn("askJson retry", e); return parse(await ask(P0 + " Maximal 3 Fragen und 2 Einwände, jeweils ein Satz.", "quick", 2000)); }
+}
 const aiOK = () => aiMode !== "none";
 const aiErr = e => e && e.message === "rate_limited" ? "Tageslimit für den Coach erreicht. Morgen geht es weiter." : "Der Coach antwortet gerade nicht. Versuch es gleich noch mal.";
 function pipeText() {
@@ -791,7 +800,7 @@ const mail = v => v ? `<a class="lnk" href="mailto:${esc(v)}">${esc(v)}</a>` : "
 const callRow = c => c && (c.tel || c.mail) ? `<div class="callrow">${c.tel ? `<a href="tel:${telh(c.tel)}">${svg("anruf")} Anrufen</a>` : "<span></span>"}${c.mail ? `<a href="mailto:${esc(c.mail)}">${svg("mail")} E-Mail</a>` : ""}</div>` : "";
 function timeline(f) { const xs = D.activities.filter(f).sort((a, b) => (!a.done && b.done) ? -1 : (a.done && !b.done) ? 1 : (b.day || "") < (a.day || "") ? -1 : 1); return `<div class="card" style="padding:4px 16px">${xs.map(aktRow).join("") || '<p class="sm mute" style="margin:12px 0">Noch keine Aktivitäten.</p>'}</div>`; }
 const chkScore = o => Math.round(CHK.filter(([k]) => (o.chk || {})[k]).length / CHK.length * 100);
-function chkCard(o) { if (SG(o.stage).ph === 3) return ""; const g = gaps(o); return `<div class="card"><div class="row"><div class="lbl">Methoden-Check aus dem Buch</div><b>${chkScore(o)} %</b></div>${g.length ? `<p class="sm late" style="margin:6px 0 0">Für die Phase ${SG(o.stage).n} fehlt noch: ${g.map(CL).join(", ")}.</p>` : ""}<div style="margin-top:6px">${CHK.map(([k, l]) => `<button class="cl${(o.chk || {})[k] ? " done" : ""}" type="button" data-chk="${k}"><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>${l}</span></button>`).join("")}</div></div>`; }
+function chkCard(o) { if (SG(o.stage).ph === 3) return ""; const g = gaps(o); return `<div class="card"><div class="row"><div class="lbl">Checkliste</div><b>${chkScore(o)} %</b></div>${g.length ? `<p class="sm late" style="margin:6px 0 0">Für die Phase ${SG(o.stage).n} fehlt noch: ${g.map(CL).join(", ")}.</p>` : ""}<div style="margin-top:6px">${CHK.map(([k, l]) => `<button class="cl${(o.chk || {})[k] ? " done" : ""}" type="button" data-chk="${k}"><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span>${l}</span></button>`).join("")}</div></div>`; }
 function prepCard(o) {
   if (o._prepLoading) return `<div class="card"><div class="lbl">Spickzettel wird erstellt …</div><div class="skel" style="width:90%"></div><div class="skel" style="width:60%"></div></div>`;
   if (!o.prep) return ""; const j = o.prep.j || {}, L = a => Array.isArray(a) ? a : [];
@@ -801,14 +810,15 @@ function openRec(k, id) {
   cur = { k, id }; const b = $("recb"); let h = `<div class="grab"></div>${stack.length ? '<button class="btn ghost" type="button" id="rback" style="padding-left:0">← Zurück</button>' : ""}`;
   if (k === "opp") {
     const o = O(id); if (!o) return closeRec(); const a = A(o.account_id) || {}, c = C(o.contact_id), s = SG(o.stage), i = STAGES.indexOf(s);
-    h += `<div class="lbl">Deal${o.owner_id !== ME.id ? " · " + esc(mname(o.owner_id)) : ""}</div><div class="row" style="align-items:flex-start"><div><h2 style="font-size:26px">${esc(o.name)}</h2><button class="rec flat" type="button" data-r="acc:${o.account_id}" style="margin-top:4px;color:var(--blue);font-weight:600">${esc(a.name || "Ohne Firma")}</button></div><div style="text-align:right"><div style="font-size:22px;font-weight:800;white-space:nowrap">${eur(o.wert)}</div><div class="sm mute">${s.p} % · ${eur(o.wert * s.p / 100)} gewichtet</div></div></div>
+    h += `<div class="lbl">${esc(s.n)}${o.owner_id !== ME.id ? " · " + esc(mname(o.owner_id)) : ""}</div><div class="row" style="align-items:flex-start"><div style="min-width:0"><button class="rec flat" type="button" data-r="acc:${o.account_id}" style="padding:0;text-align:left"><h2 style="font-size:26px;margin:0">${esc(a.name || "Ohne Firma")}</h2></button><div class="sm mute" style="margin-top:4px">${esc([cname(c), o.name && o.name !== "Neukunde" ? o.name : ""].filter(Boolean).join(" · "))}</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:800;white-space:nowrap">${eur(o.wert)}</div><div class="sm mute">${s.p} % · ${eur(o.wert * s.p / 100)} gewichtet</div></div></div>
     <div class="path">${STAGES.filter(x => x.k !== "lost" || o.stage === "lost").map((x, j) => `<button type="button" data-st="${x.k}" class="${x.k === o.stage ? "cur" : j < i && o.stage !== "lost" ? "past" : ""}">${x.n}</button>`).join("")}</div>
-    <div class="book"><div class="lbl">Aus dem Buch · ${s.c}</div><p style="margin:4px 0 0">${s.t}</p></div>
+    <div class="book"><div class="lbl">Tipp vom Coach</div><p style="margin:4px 0 0">${s.t}</p></div>
     <div class="card"><div class="lbl">Nächster Schritt</div><p style="margin:4px 0 0;font-weight:600">${esc(o.next || "Kein nächster Schritt")}</p>${o.due ? `<p class="sm ${oppLate(o) ? "late" : "mute"}" style="margin:2px 0 0">${oppLate(o) ? "Überfällig seit " : "Fällig "}${rel(o.due)}</p>` : ""}</div>
     <div class="card"><div class="flds">${F("Ansprechpartner", cname(c))}${F("Abschluss geplant", o.close ? fdate(o.close) : "")}${F("Erstellt", fdate(o.created))}${F("Abgeschlossen", o.closed ? fdate(o.closed) : "")}${F("Verlustgrund", o.lost)}${F("Beschreibung", o.descr)}</div>${callRow(c)}</div>
-    ${chkCard(o)}${prepCard(o)}
-    <div class="acts"><button class="btn" type="button" data-a="log">Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button><button class="btn pri" type="button" data-a="coach">Coach</button></div>
-    ${s.ph < 3 ? `<div class="two" style="margin-top:8px"><button class="btn" type="button" data-a="won" style="color:var(--good)">Gewonnen</button><button class="btn" type="button" data-a="lost" style="color:var(--mute)">Verloren</button></div><div class="acts"><button class="btn" type="button" data-a="prep">Vorbereiten</button><button class="btn" type="button" data-a="train">Üben</button><button class="btn" type="button" data-a="deb">Nachbereiten</button></div>` : ""}
+    <div class="card"><div class="lbl">Mit dem Coach</div><div class="tiles">${s.ph < 3 ? `<button type="button" data-a="prep"><b>Vorbereiten</b><span>Spickzettel fürs Gespräch</span></button><button type="button" data-a="train"><b>Üben</b><span>Gespräch durchspielen</span></button><button type="button" data-a="deb"><b>Nachbereiten</b><span>Gespräch auswerten</span></button>` : ""}<button type="button" data-a="coach"><b>Fragen</b><span>Rat zu diesem Kunden</span></button></div></div>
+    ${prepCard(o)}${chkCard(o)}
+    <div class="two" style="margin-top:10px"><button class="btn" type="button" data-a="log">+ Aktivität</button><button class="btn" type="button" data-a="edit">Bearbeiten</button></div>
+    ${s.ph < 3 ? `<div class="card" style="margin-top:10px"><div class="lbl">Ausgang</div><div class="two" style="margin-top:8px"><button class="btn" type="button" data-a="won" style="color:var(--good)">Gewonnen</button><button class="btn" type="button" data-a="lost" style="color:var(--bad)">Verloren</button></div></div>` : ""}
     <div class="rl"><h3>Aktivitäten</h3></div>${timeline(x => x.opportunity_id === o.id)}`;
   } else if (k === "acc") {
     const a = A(id); if (!a) return closeRec(); const cs = D.contacts.filter(c => c.account_id === id), os = D.opportunities.filter(o => o.account_id === id);
