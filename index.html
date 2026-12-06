@@ -252,6 +252,9 @@ input,textarea,select{width:100%;font-size:16px;border:1px solid var(--line);bor
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;display:block;text-align:left}
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
 .two>*{min-width:0}
+input[type=date],input[type=time]{min-height:52px;line-height:1.2}
+input::-webkit-date-and-time-value{margin:0}
+.two .f{min-width:0;overflow:hidden;padding-right:1px}
 
 </style>
 </head>
@@ -528,10 +531,14 @@ function week(off = 0, u = ME.id) { const t = { a: 0, t: 0, s: 0 }; for (let i =
 /* ======================= Speichern ======================= */
 const fail = e => { console.error(e); toast("Speichern hat nicht geklappt. Prüf deine Verbindung."); };
 const clean = r => { const o = {}; for (const k in r) if (!k.startsWith("_")) o[k] = r[k]; return o; };
-async function sIns(t, row) { if (LOCAL) return lsave(); const { error } = await sb.from(t).insert(clean(row)); if (error) throw error; }
-async function sUpd(t, id, patch) { if (LOCAL) return lsave(); const { error } = await sb.from(t).update(clean(patch)).eq("id", id); if (error) throw error; }
-async function sDel(t, id) { if (LOCAL) return lsave(); const { error } = await sb.from(t).delete().eq("id", id); if (error) throw error; }
-async function sUpsert(t, row, on) { if (LOCAL) return lsave(); const { error } = await sb.from(t).upsert(clean(row), { onConflict: on }); if (error) throw error; }
+/* Schreibzugriffe nacheinander senden: eine neue Firma muss auf dem Server sein, bevor Kontakt, Chance und Termin darauf verweisen */
+let wq = Promise.resolve();
+const queued = fn => { const p = wq.then(fn); wq = p.catch(() => { }); return p; };
+const chk = ({ error }) => { if (error) throw error; };
+async function sIns(t, row) { if (LOCAL) return lsave(); const r = clean(row); return queued(() => sb.from(t).insert(r).then(chk)); }
+async function sUpd(t, id, patch) { if (LOCAL) return lsave(); const r = clean(patch); return queued(() => sb.from(t).update(r).eq("id", id).then(chk)); }
+async function sDel(t, id) { if (LOCAL) return lsave(); return queued(() => sb.from(t).delete().eq("id", id).then(chk)); }
+async function sUpsert(t, row, on) { if (LOCAL) return lsave(); const r = clean(row); return queued(() => sb.from(t).upsert(r, { onConflict: on }).then(chk)); }
 function add(t, row) {
   row.id = row.id || uid(); row.owner_id = ME.id; if (ORG) row.org_id = ORG.id;
   if (["accounts", "contacts", "opportunities", "objections"].includes(t) && !row.created) row.created = day();
@@ -884,7 +891,7 @@ function openForm(k, o, pre = {}) {
       + `<div class="two">${inp("f-tel", "Telefon", "", "tel")}${inp("f-mail", "E-Mail", "", "email")}</div><div class="f"><label><input type="checkbox" id="f-dm" style="width:auto;margin-right:8px">Entscheidet selbst</label></div>`
       + `<h3 style="margin-top:18px">Nächster Schritt</h3><div class="f"><label for="f-type">Was steht an?</label><select id="f-type">${opt([["termin", "Termin"], ["anruf", "Anruf"], ["mail", "E-Mail"], ["aufgabe", "Aufgabe"], ["", "Noch nichts geplant"]], "termin")}</select></div>`
       + `<div id="f-nextw"><div class="two">${inp("f-day", "Datum", day(), "date")}${inp("f-time", "Uhrzeit", "", "time")}</div>${inp("f-title", "Worum geht es?", "Ersttermin")}</div>`
-      + `<h3 style="margin-top:18px">Pipeline</h3><div class="f"><label><input type="checkbox" id="f-deal" checked style="width:auto;margin-right:8px">Als Deal in die Pipeline aufnehmen</label></div>` + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"');
+      + `<h3 style="margin-top:18px">Pipeline</h3><div class="f"><label><input type="checkbox" id="f-deal" checked style="width:auto;margin-right:8px">Kontakt in die Pipeline legen</label><p class="sm mute" style="margin:4px 0 0 30px">Dann siehst du in der Pipeline, wie weit du bei diesem Kunden bist.</p></div>` + inp("f-wert", "Geschätzter Wert in € (optional)", "", "text", 'inputmode="numeric"');
   }
   else if (k === "lib") { $("frmt").textContent = o ? "Einwand bearbeiten" : "Neuer Einwand"; h = inp("f-e", "Einwand des Kunden", v.e, "text", "required") + `<div class="f"><label for="f-a">Deine beste Antwort</label><textarea id="f-a" rows="4">${esc(v.a ?? "")}</textarea></div>`; }
   else if (k === "lost") { $("frmt").textContent = "Deal verloren"; h = `<div class="f"><label for="f-lost">Grund</label><select id="f-lost">${opt(LOSTR.map(x => [x, x]), LOSTR[0])}</select></div><p class="sm mute">${esc(SG("lost").t)}</p>`; }
